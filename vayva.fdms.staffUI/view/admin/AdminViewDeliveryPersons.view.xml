@@ -1,3 +1,4 @@
+
 <mvc:View
     controllerName="vayvaFDMSStaffUI.controller.admin.AdminViewDeliveryPersons"
     xmlns:mvc="sap.ui.core.mvc"
@@ -5,136 +6,241 @@
     xmlns:core="sap.ui.core">
 
     <Page
-        title="Delivery Persons"
+        title="Delivery Workforce"
         showNavButton="true"
-        navButtonPress=".onNavBack">
+        navButtonPress=".onNavBack"
+        class="vayva-delivery-command">
 
         <content>
+            <VBox class="vdc-content">
 
-            <VBox class="sapUiResponsiveContentPadding">
+                <!-- HERO HEADER -->
+                <VBox class="vdc-hero">
+                    <HBox
+                        justifyContent="SpaceBetween"
+                        alignItems="Center"
+                        wrap="Wrap">
 
-                <HBox
-                    justifyContent="SpaceBetween"
-                    alignItems="Center"
-                    wrap="Wrap">
+                        <HBox
+                            alignItems="Center"
+                            class="vdc-hero-main">
 
-                    <VBox>
-                        <Title text="Delivery Persons" level="H2"/>
-                        <Text text="Monitor delivery staff performance, orders and COD collections."/>
+                            <VBox class="vdc-hero-icon">
+                                <core:Icon
+                                    src="sap-icon://shipping-status"
+                                    size="2.2rem"/>
+                            </VBox>
+
+                            <VBox class="vdc-hero-info">
+                                <Text
+                                    text="VAYVA OPERATIONS CONTROL"
+                                    class="vdc-eyebrow"/>
+
+                                <Title
+                                    text="Delivery Persons"
+                                    level="H1"
+                                    class="vdc-hero-title"/>
+
+                                <Text
+                                    text="Monitor delivery staff performance, orders and COD collections."
+                                    class="vdc-hero-description"/>
+                            </VBox>
+                        </HBox>
+
+                        <Button
+                            icon="sap-icon://refresh"
+                            text="Refresh Data"
+                            type="Emphasized"
+                            press=".onRefresh"
+                            class="vdc-refresh-button"/>
+                    </HBox>
+
+                    <HBox
+                        justifyContent="SpaceBetween"
+                        wrap="Wrap"
+                        class="vdc-hero-footer">
+
+                        <Text text="DELIVERY WORKFORCE MANAGEMENT"/>
+                        <Text text="Performance • Operations • Cash Monitoring"/>
+                    </HBox>
+                </VBox>
+
+                <!-- DIRECTORY INTRODUCTION -->
+                <VBox class="vdc-section">
+                    <HBox
+                        alignItems="Center"
+                        class="vdc-section-heading">
+
+                        <VBox class="vdc-section-icon">
+                            <core:Icon src="sap-icon://group"/>
+                        </VBox>
+
+                        <VBox>
+                            <Title text="Delivery Staff Directory" level="H3"/>
+                            <Text text="Select a delivery person to inspect their complete profile and performance"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- SEARCH -->
+                    <VBox class="vdc-search-card">
+                        <HBox
+                            alignItems="Center"
+                            wrap="Wrap"
+                            class="vdc-search-header">
+
+                            <VBox>
+                                <Text text="SEARCH WORKFORCE" class="vdc-search-label"/>
+                                <Text text="Find staff by name, mobile number or ID" class="vdc-search-caption"/>
+                            </VBox>
+
+                            <ObjectStatus
+                                text="Live Directory"
+                                state="Success"/>
+                        </HBox>
+
+                        <SearchField
+                            placeholder="Search delivery person by name, mobile or ID..."
+                            liveChange=".onSearch"
+                            class="vdc-search-field"/>
                     </VBox>
 
-                    <Button
-                        icon="sap-icon://refresh"
-                        text="Refresh"
-                        press=".onRefresh"/>
-                </HBox>
+                    <!-- DELIVERY PERSON TABLE -->
+                    <VBox class="vdc-table-card">
+                        <HBox
+                            alignItems="Center"
+                            justifyContent="SpaceBetween"
+                            wrap="Wrap"
+                            class="vdc-table-heading">
 
-                <SearchField
-                    placeholder="Search delivery person"
-                    liveChange=".onSearch"
-                    class="sapUiSmallMarginTop"/>
+                            <VBox>
+                                <Title text="Delivery Workforce" level="H3"/>
+                                <Text text="Staff performance and COD collection overview"/>
+                            </VBox>
 
-                <Table
-                    id="deliveryPersonsTable"
-                    items="{deliveryPersons>/items}"
-                    growing="true"
-                    growingThreshold="20"
-                    mode="None"
-                    class="sapUiSmallMarginTop">
+                            <ObjectStatus
+                                text="Select a row to view details"
+                                state="Information"/>
+                        </HBox>
 
-                    <columns>
+                        <Table
+                            id="deliveryPersonsTable"
+                            items="{deliveryPersons>/items}"
+                            growing="true"
+                            growingThreshold="20"
+                            mode="None"
+                            class="vdc-table">
 
-                        <Column>
-                            <Text text="Delivery Person"/>
-                        </Column>
+                            <columns>
+                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                    <Text text="Delivery Person"/>
+                                </Column>
 
-                        <Column>
-                            <Text text="Mobile"/>
-                        </Column>
+                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                    <Text text="Mobile"/>
+                                </Column>
 
-                        <Column hAlign="Center">
-                            <Text text="Assigned"/>
-                        </Column>
+                                <Column hAlign="Center">
+                                    <Text text="Assigned"/>
+                                </Column>
 
-                        <Column hAlign="Center">
-                            <Text text="Delivered"/>
-                        </Column>
+                                <Column hAlign="Center">
+                                    <Text text="Delivered"/>
+                                </Column>
 
-                        <Column hAlign="Center">
-                            <Text text="Out for Delivery"/>
-                        </Column>
+                                <Column hAlign="Center" minScreenWidth="Desktop" demandPopin="true">
+                                    <Text text="Out for Delivery"/>
+                                </Column>
 
-                        <Column hAlign="End">
-                            <Text text="Cash With Person"/>
-                        </Column>
+                                <Column hAlign="End">
+                                    <Text text="Cash With Person"/>
+                                </Column>
 
-                        <Column>
-                            <Text text="Status"/>
-                        </Column>
+                                <Column>
+                                    <Text text="Status"/>
+                                </Column>
 
-                        <Column hAlign="Center">
-                            <Text text="Action"/>
-                        </Column>
+                                <Column hAlign="Center">
+                                    <Text text="Action"/>
+                                </Column>
+                            </columns>
 
-                    </columns>
+                            <items>
+                                <ColumnListItem
+                                    type="Active"
+                                    press=".onViewPerson">
 
-                    <items>
+                                    <cells>
+                                        <VBox class="vdc-person-cell">
+                                            <Text
+                                                text="{deliveryPersons>fullName}"
+                                                wrapping="true"
+                                                class="vdc-person-name"/>
 
-                        <ColumnListItem
-                            type="Active"
-                            press=".onViewPerson">
+                                            <Text
+                                                text="ID: {deliveryPersons>id}"
+                                                class="vdc-person-id"/>
+                                        </VBox>
 
-                            <cells>
+                                        <Text text="{deliveryPersons>mobile}"/>
 
-                                <VBox>
-                                    <Text
-                                        text="{deliveryPersons>fullName}"
-                                        wrapping="true"/>
+                                        <ObjectNumber
+                                            number="{deliveryPersons>totalAssigned}"
+                                            class="vdc-table-number"/>
 
-                                    <Text
-                                        text="ID: {deliveryPersons>id}"
-                                        class="sapUiTinyMarginTop"/>
-                                </VBox>
+                                        <ObjectNumber
+                                            number="{deliveryPersons>delivered}"
+                                            state="Success"
+                                            class="vdc-table-number"/>
 
-                                <Text text="{deliveryPersons>mobile}"/>
+                                        <ObjectNumber
+                                            number="{deliveryPersons>outForDelivery}"
+                                            state="Information"
+                                            class="vdc-table-number"/>
 
-                                <ObjectNumber
-                                    number="{deliveryPersons>totalAssigned}"/>
+                                        <ObjectNumber
+                                            number="{deliveryPersons>cashWithPerson}"
+                                            unit="₹"
+                                            state="Warning"
+                                            class="vdc-table-number"/>
 
-                                <ObjectNumber
-                                    number="{deliveryPersons>delivered}"
-                                    state="Success"/>
+                                        <ObjectStatus
+                                            text="{deliveryPersons>status}"
+                                            state="{deliveryPersons>statusState}"/>
 
-                                <ObjectNumber
-                                    number="{deliveryPersons>outForDelivery}"
-                                    state="Information"/>
+                                        <Button
+                                            icon="sap-icon://detail-view"
+                                            tooltip="View Delivery Person Details"
+                                            type="Transparent"
+                                            press=".onViewPerson"
+                                            class="vdc-detail-button"/>
+                                    </cells>
 
-                                <ObjectNumber
-                                    number="{deliveryPersons>cashWithPerson}"
-                                    unit="₹"
-                                    state="Warning"/>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </VBox>
+                </VBox>
 
-                                <ObjectStatus
-                                    text="{deliveryPersons>status}"
-                                    state="{deliveryPersons>statusState}"/>
+                <!-- BRAND SIGNATURE -->
+                <VBox
+                    class="vdc-brand-signature"
+                    alignItems="Center">
 
-                                <Button
-                                    icon="sap-icon://detail-view"
-                                    tooltip="View Details"
-                                    press=".onViewPerson"/>
+                    <Text
+                        text="DEVELOPED &amp; MAINTAINED BY"
+                        class="vdc-brand-overline"/>
 
-                            </cells>
+                    <Title
+                        text="VAYVA"
+                        level="H1"
+                        class="vdc-brand-name"/>
 
-                        </ColumnListItem>
-
-                    </items>
-
-                </Table>
+                    <Text
+                        text="CRAFTING DIGITAL EXPERIENCES"
+                        class="vdc-brand-tagline"/>
+                </VBox>
 
             </VBox>
-
         </content>
-
     </Page>
-
 </mvc:View>

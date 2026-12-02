@@ -1,3 +1,4 @@
+
 <mvc:View
     controllerName="vayvaFDMSStaffUI.controller.admin.AdminManagerPersonDetails"
     xmlns:mvc="sap.ui.core.mvc"
@@ -6,303 +7,342 @@
     xmlns:l="sap.ui.layout">
 
     <Page
-        title="Manager Details"
+        title="Manager Intelligence"
         showNavButton="true"
-        navButtonPress=".onNavBack">
+        navButtonPress=".onNavBack"
+        class="vayva-manager-intel">
 
         <content>
+            <VBox class="vmi-content">
 
-            <VBox class="sapUiResponsiveContentPadding">
+                <!-- PROFILE HEADER -->
+                <VBox class="vmi-profile-card">
+                    <HBox
+                        justifyContent="SpaceBetween"
+                        alignItems="Center"
+                        wrap="Wrap">
 
-                <!-- PROFILE -->
+                        <HBox
+                            alignItems="Center"
+                            class="vmi-profile-main">
 
-                <HBox
-                    justifyContent="SpaceBetween"
-                    alignItems="Center"
-                    wrap="Wrap">
+                            <VBox class="vmi-avatar">
+                                <core:Icon
+                                    src="sap-icon://manager"
+                                    size="2rem"/>
+                            </VBox>
 
-                    <VBox>
-                        <Title
-                            text="{managerDetail>/profile/full_name}"
-                            level="H2"/>
+                            <VBox class="vmi-profile-info">
+                                <Text
+                                    text="MANAGEMENT PROFILE"
+                                    class="vmi-eyebrow"/>
 
-                        <Text
-                            text="Manager ID: {managerDetail>/profile/id}"/>
+                                <Title
+                                    text="{managerDetail>/profile/full_name}"
+                                    level="H2"
+                                    class="vmi-profile-name"/>
 
-                        <Text
-                            text="Mobile: {managerDetail>/profile/mobile}"/>
+                                <Text
+                                    text="Manager ID: {managerDetail>/profile/id}"
+                                    class="vmi-profile-meta"/>
+
+                                <Text
+                                    text="Mobile: {managerDetail>/profile/mobile}"
+                                    class="vmi-profile-meta"/>
+
+                                <ObjectStatus
+                                    text="{managerDetail>/profile/status}"
+                                    state="{managerDetail>/profile/statusState}"
+                                    class="vmi-profile-status"/>
+                            </VBox>
+                        </HBox>
+
+                        <Button
+                            icon="sap-icon://refresh"
+                            text="Refresh Data"
+                            type="Emphasized"
+                            press=".onRefresh"
+                            class="vmi-refresh-button"/>
+                    </HBox>
+
+                    <HBox
+                        justifyContent="SpaceBetween"
+                        wrap="Wrap"
+                        class="vmi-profile-footer">
+
+                        <Text text="VAYVA MANAGEMENT OPERATIONS"/>
+                        <Text text="Performance &amp; Financial Overview"/>
+                    </HBox>
+                </VBox>
+
+                <!-- MANAGER PERFORMANCE -->
+                <VBox class="vmi-section">
+                    <HBox
+                        alignItems="Center"
+                        class="vmi-section-heading">
+
+                        <VBox class="vmi-section-icon">
+                            <core:Icon src="sap-icon://business-objects-experience"/>
+                        </VBox>
+
+                        <VBox>
+                            <Title text="Manager Performance" level="H3"/>
+                            <Text text="Order management and operational results"/>
+                        </VBox>
+                    </HBox>
+
+                    <l:Grid
+                        defaultSpan="XL3 L3 M6 S12"
+                        class="vmi-grid">
+
+                        <VBox class="vmi-kpi-card vmi-navy">
+                            <Text text="TOTAL ASSIGNED" class="vmi-kpi-label"/>
+                            <ObjectNumber
+                                number="{managerDetail>/performance/totalAssigned}"
+                                class="vmi-kpi-number"/>
+                            <Text text="Orders under management" class="vmi-kpi-caption"/>
+                        </VBox>
+
+                        <VBox class="vmi-kpi-card vmi-blue">
+                            <Text text="CONFIRMED ORDERS" class="vmi-kpi-label"/>
+                            <ObjectNumber
+                                number="{managerDetail>/performance/confirmedOrders}"
+                                state="Information"
+                                class="vmi-kpi-number"/>
+                            <Text text="Orders confirmed" class="vmi-kpi-caption"/>
+                        </VBox>
+
+                        <VBox class="vmi-kpi-card vmi-gold">
+                            <Text text="OUT FOR DELIVERY" class="vmi-kpi-label"/>
+                            <ObjectNumber
+                                number="{managerDetail>/performance/outForDelivery}"
+                                state="Information"
+                                class="vmi-kpi-number"/>
+                            <Text text="Orders in transit" class="vmi-kpi-caption"/>
+                        </VBox>
+
+                        <VBox class="vmi-kpi-card vmi-success">
+                            <Text text="DELIVERED" class="vmi-kpi-label"/>
+                            <ObjectNumber
+                                number="{managerDetail>/performance/deliveredOrders}"
+                                state="Success"
+                                class="vmi-kpi-number"/>
+                            <Text text="Successfully completed" class="vmi-kpi-caption"/>
+                        </VBox>
+
+                        <VBox class="vmi-kpi-card vmi-danger">
+                            <Text text="RETURNED" class="vmi-kpi-label"/>
+                            <ObjectNumber
+                                number="{managerDetail>/performance/returnedOrders}"
+                                state="Error"
+                                class="vmi-kpi-number"/>
+                            <Text text="Returned orders" class="vmi-kpi-caption"/>
+                        </VBox>
+                    </l:Grid>
+                </VBox>
+
+                <!-- COD HANDOVER SUMMARY -->
+                <VBox class="vmi-section">
+                    <HBox
+                        alignItems="Center"
+                        class="vmi-section-heading">
+
+                        <VBox class="vmi-section-icon vmi-gold-icon">
+                            <core:Icon src="sap-icon://money-bills"/>
+                        </VBox>
+
+                        <VBox>
+                            <Title text="COD Handover Summary" level="H3"/>
+                            <Text text="Manager cash submission and receipt tracking"/>
+                        </VBox>
+                    </HBox>
+
+                    <l:Grid
+                        defaultSpan="XL4 L4 M6 S12"
+                        class="vmi-grid">
+
+                        <VBox class="vmi-cod-card vmi-cod-total">
+                            <Text text="TOTAL SUBMITTED" class="vmi-kpi-label"/>
+                            <ObjectNumber
+                                number="{managerDetail>/codSummary/totalSubmitted}"
+                                unit="₹"
+                                class="vmi-kpi-number"/>
+                            <Text text="Cash submitted to admin" class="vmi-kpi-caption"/>
+                        </VBox>
+
+                        <VBox class="vmi-cod-card vmi-cod-received">
+                            <Text text="TOTAL RECEIVED" class="vmi-kpi-label"/>
+                            <ObjectNumber
+                                number="{managerDetail>/codSummary/totalReceived}"
+                                unit="₹"
+                                state="Success"
+                                class="vmi-kpi-number"/>
+                            <Text text="Cash acknowledged" class="vmi-kpi-caption"/>
+                        </VBox>
+
+                        <VBox class="vmi-cod-card vmi-cod-pending">
+                            <Text text="PENDING HANDOVER" class="vmi-kpi-label"/>
+                            <ObjectNumber
+                                number="{managerDetail>/codSummary/pendingHandover}"
+                                unit="₹"
+                                state="Warning"
+                                class="vmi-kpi-number"/>
+                            <Text text="Awaiting admin receipt" class="vmi-kpi-caption"/>
+                        </VBox>
+                    </l:Grid>
+                </VBox>
+
+                <!-- MANAGER ORDERS -->
+                <VBox class="vmi-section vmi-table-section">
+                    <HBox
+                        alignItems="Center"
+                        justifyContent="SpaceBetween"
+                        wrap="Wrap"
+                        class="vmi-section-heading">
+
+                        <VBox>
+                            <Title text="Orders Assigned by Manager" level="H3"/>
+                            <Text text="Order allocation and delivery responsibility"/>
+                        </VBox>
 
                         <ObjectStatus
-                            text="{managerDetail>/profile/status}"
-                            state="{managerDetail>/profile/statusState}"/>
-                    </VBox>
-
-                    <Button
-                        icon="sap-icon://refresh"
-                        text="Refresh"
-                        press=".onRefresh"/>
-                </HBox>
-
-                <!-- PERFORMANCE -->
-
-                <Title
-                    text="Manager Performance"
-                    level="H3"
-                    class="sapUiMediumMarginTop"/>
-
-                <l:Grid defaultSpan="XL3 L3 M6 S6">
-
-                    <VBox class="dashboardKpiCard">
-                        <Label text="Total Assigned"/>
-                        <ObjectNumber
-                            number="{managerDetail>/performance/totalAssigned}"/>
-                    </VBox>
-
-                    <VBox class="dashboardKpiCard">
-                        <Label text="Confirmed Orders"/>
-                        <ObjectNumber
-                            number="{managerDetail>/performance/confirmedOrders}"
+                            text="Order Directory"
                             state="Information"/>
-                    </VBox>
-
-                    <VBox class="dashboardKpiCard">
-                        <Label text="Out for Delivery"/>
-                        <ObjectNumber
-                            number="{managerDetail>/performance/outForDelivery}"
-                            state="Information"/>
-                    </VBox>
-
-                    <VBox class="dashboardKpiCard">
-                        <Label text="Delivered"/>
-                        <ObjectNumber
-                            number="{managerDetail>/performance/deliveredOrders}"
-                            state="Success"/>
-                    </VBox>
-
-                    <VBox class="dashboardKpiCard">
-                        <Label text="Returned"/>
-                        <ObjectNumber
-                            number="{managerDetail>/performance/returnedOrders}"
-                            state="Error"/>
-                    </VBox>
-
-                </l:Grid>
-
-                <!-- COD -->
-
-                <Title
-                    text="COD Handover Summary"
-                    level="H3"
-                    class="sapUiMediumMarginTop"/>
-
-                <l:Grid defaultSpan="XL4 L4 M6 S6">
-
-                    <VBox class="dashboardKpiCard">
-                        <Label text="Total Submitted"/>
-                        <ObjectNumber
-                            number="{managerDetail>/codSummary/totalSubmitted}"
-                            unit="₹"/>
-                    </VBox>
-
-                    <VBox class="dashboardKpiCard">
-                        <Label text="Total Received"/>
-                        <ObjectNumber
-                            number="{managerDetail>/codSummary/totalReceived}"
-                            unit="₹"
-                            state="Success"/>
-                    </VBox>
-
-                    <VBox class="dashboardKpiCard">
-                        <Label text="Pending Handover"/>
-                        <ObjectNumber
-                            number="{managerDetail>/codSummary/pendingHandover}"
-                            unit="₹"
-                            state="Warning"/>
-                    </VBox>
-
-                </l:Grid>
-
-                <!-- ORDERS -->
-
-                <Title
-                    text="Orders Assigned by Manager"
-                    level="H3"
-                    class="sapUiMediumMarginTop"/>
-
-                <Table
-                    items="{managerDetail>/managerOrders}"
-                    growing="true" itemPress=".onViewOrder"
-                    growingThreshold="15">
-
-                    <columns>
-
-                        <Column>
-                            <Text text="Order"/>
-                        </Column>
-
-                        <Column>
-                            <Text text="Customer"/>
-                        </Column>
-
-                        <Column>
-                            <Text text="Phone"/>
-                        </Column>
-
-                        <Column hAlign="End">
-                            <Text text="Amount"/>
-                        </Column>
-
-                        <Column>
-                            <Text text="Payment"/>
-                        </Column>
-
-                        <Column>
-                            <Text text="Order Status"/>
-                        </Column>
-
-                        <Column>
-                            <Text text="Delivery Person"/>
-                        </Column>
-
-                        <Column>
-                            <Text text="Assignment"/>
-                        </Column>
-
-                    </columns>
-
-                    <items>
-
-                        <ColumnListItem
-                            type="Active"
-                            press=".onViewOrder">
-
-                            <cells>
-
-                                <Text
-                                    text="{managerDetail>order_number}"/>
-
-                                <Text
-                                    text="{managerDetail>customerName}"/>
-
-                                <Text
-                                    text="{managerDetail>contact_mobile}"/>
-
-                                <ObjectNumber
-                                    number="{managerDetail>grand_total}"
-                                    unit="₹"/>
-
-                                <Text
-                                    text="{managerDetail>payment_method}"/>
-
-                                <ObjectStatus
-                                    text="{managerDetail>order_status}"
-                                    state="{managerDetail>orderState}"/>
-
-                                <VBox>
-                                    <Text
-                                        text="{managerDetail>deliveryPersonName}"/>
-
-                                    <Text
-                                        text="{managerDetail>deliveryPersonMobile}"/>
-                                </VBox>
-
-                                <ObjectStatus
-                                    text="{managerDetail>assignment_status}"/>
-
-                            </cells>
-
-                        </ColumnListItem>
-
-                    </items>
-
-                </Table>
-
-                <!-- SETTLEMENTS -->
-
-                <Title
-                    text="Settlement History"
-                    level="H3"
-                    class="sapUiMediumMarginTop"/>
-
-                <Table
-                    items="{managerDetail>/settlementHistory}"
-                    growing="true"
-                    growingThreshold="10">
-
-                    <columns>
-
-                        <Column>
-                            <Text text="Settlement"/>
-                        </Column>
-
-                        <Column hAlign="End">
-                            <Text text="Submitted"/>
-                        </Column>
-
-                        <Column hAlign="End">
-                            <Text text="Received"/>
-                        </Column>
-
-                        <Column hAlign="End">
-                            <Text text="Difference"/>
-                        </Column>
-
-                        <Column>
-                            <Text text="Status"/>
-                        </Column>
-
-                        <Column>
-                            <Text text="Receipt"/>
-                        </Column>
-
-                        <Column>
-                            <Text text="Submitted Date"/>
-                        </Column>
-
-                    </columns>
-
-                    <items>
-
-                        <ColumnListItem>
-
-                            <cells>
-
-                                <Text
-                                    text="{managerDetail>settlement_number}"/>
-
-                                <ObjectNumber
-                                    number="{managerDetail>submitted_amount}"
-                                    unit="₹"/>
-
-                                <ObjectNumber
-                                    number="{managerDetail>received_amount}"
-                                    unit="₹"/>
-
-                                <ObjectNumber
-                                    number="{managerDetail>difference_amount}"
-                                    unit="₹"/>
-
-                                <ObjectStatus
-                                    text="{managerDetail>settlement_status}"/>
-
-                                <Text
-                                    text="{managerDetail>receipt_number}"/>
-
-                                <Text
-                                    text="{managerDetail>submitted_at}"/>
-
-                            </cells>
-
-                        </ColumnListItem>
-
-                    </items>
-
-                </Table>
+                    </HBox>
+
+                    <Table
+                        items="{managerDetail>/managerOrders}"
+                        growing="true"
+                        growingThreshold="15"
+                        class="vmi-table">
+
+                        <columns>
+                            <Column><Text text="Order"/></Column>
+                            <Column><Text text="Customer"/></Column>
+                            <Column><Text text="Phone"/></Column>
+                            <Column hAlign="End"><Text text="Amount"/></Column>
+                            <Column><Text text="Payment"/></Column>
+                            <Column><Text text="Order Status"/></Column>
+                            <Column><Text text="Delivery Person"/></Column>
+                            <Column><Text text="Assignment"/></Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem
+                                type="Active"
+                                press=".onViewOrder">
+
+                                <cells>
+                                    <Text text="{managerDetail>order_number}"/>
+                                    <Text text="{managerDetail>customerName}"/>
+                                    <Text text="{managerDetail>contact_mobile}"/>
+
+                                    <ObjectNumber
+                                        number="{managerDetail>grand_total}"
+                                        unit="₹"/>
+
+                                    <Text text="{managerDetail>payment_method}"/>
+
+                                    <ObjectStatus
+                                        text="{managerDetail>order_status}"
+                                        state="{managerDetail>orderState}"/>
+
+                                    <VBox class="vmi-delivery-person">
+                                        <Text
+                                            text="{managerDetail>deliveryPersonName}"/>
+                                        <Text
+                                            text="{managerDetail>deliveryPersonMobile}"/>
+                                    </VBox>
+
+                                    <ObjectStatus
+                                        text="{managerDetail>assignment_status}"/>
+                                </cells>
+
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </VBox>
+
+                <!-- SETTLEMENT HISTORY -->
+                <VBox class="vmi-section vmi-table-section">
+                    <HBox
+                        alignItems="Center"
+                        class="vmi-section-heading">
+
+                        <VBox class="vmi-section-icon">
+                            <core:Icon src="sap-icon://history"/>
+                        </VBox>
+
+                        <VBox>
+                            <Title text="Settlement History" level="H3"/>
+                            <Text text="COD submission, receipt and reconciliation records"/>
+                        </VBox>
+                    </HBox>
+
+                    <Table
+                        items="{managerDetail>/settlementHistory}"
+                        growing="true"
+                        growingThreshold="10"
+                        class="vmi-table">
+
+                        <columns>
+                            <Column><Text text="Settlement"/></Column>
+                            <Column hAlign="End"><Text text="Submitted"/></Column>
+                            <Column hAlign="End"><Text text="Received"/></Column>
+                            <Column hAlign="End"><Text text="Difference"/></Column>
+                            <Column><Text text="Status"/></Column>
+                            <Column><Text text="Receipt"/></Column>
+                            <Column><Text text="Submitted Date"/></Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{managerDetail>settlement_number}"/>
+
+                                    <ObjectNumber
+                                        number="{managerDetail>submitted_amount}"
+                                        unit="₹"/>
+
+                                    <ObjectNumber
+                                        number="{managerDetail>received_amount}"
+                                        unit="₹"/>
+
+                                    <ObjectNumber
+                                        number="{managerDetail>difference_amount}"
+                                        unit="₹"/>
+
+                                    <ObjectStatus
+                                        text="{managerDetail>settlement_status}"/>
+
+                                    <Text text="{managerDetail>receipt_number}"/>
+                                    <Text text="{managerDetail>submitted_at}"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </VBox>
+
+                <!-- VAYVA BRAND SIGNATURE -->
+                <VBox visible="false"
+                    class="vmi-brand-signature"
+                    alignItems="Center">
+
+                    <Text
+                        text="DEVELOPED &amp; MAINTAINED BY"
+                        class="vmi-brand-overline"/>
+
+                    <Title
+                        text="VAYVA"
+                        level="H1"
+                        class="vmi-brand-name"/>
+
+                    <Text
+                        text="CRAFTING DIGITAL EXPERIENCES"
+                        class="vmi-brand-tagline"/>
+                </VBox>
 
             </VBox>
-
         </content>
-
     </Page>
-
 </mvc:View>
