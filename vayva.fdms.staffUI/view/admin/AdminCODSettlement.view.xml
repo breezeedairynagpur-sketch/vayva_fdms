@@ -6,119 +6,302 @@
     xmlns:core="sap.ui.core">
 
     <Page
-        title="Admin COD Settlement"
-        showNavButton="true"
-        navButtonPress=".onNavBack">
+        class="vayvaACS-page"
+        showHeader="false"
+        enableScrolling="true">
 
         <content>
-            <VBox class="sapUiSmallMargin" width="100%">
+            <VBox class="vayvaACS-container" width="100%">
 
-                <!-- KPI CARDS -->
-                <HBox wrap="Wrap" justifyContent="SpaceBetween">
+                <!-- PREMIUM HEADER -->
+                <VBox class="vayvaACS-hero">
+                    <HBox
+                        alignItems="Center"
+                        justifyContent="SpaceBetween"
+                        wrap="Wrap">
 
-                    <VBox class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
-                        <Title text="Pending Settlements" level="H4"/>
-                        <ObjectNumber
-                            number="{summary>/pendingCount}"
-                            emphasized="true"/>
-                    </VBox>
+                        <VBox>
+                            <Text
+                                text="FINANCE MANAGEMENT"
+                                class="vayvaACS-eyebrow"/>
 
-                    <VBox class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
-                        <Title text="Submitted Amount" level="H4"/>
-                        <ObjectNumber
-                            number="{summary>/submittedAmount}"
-                            unit="₹"
-                            emphasized="true"/>
-                    </VBox>
+                            <Title
+                                text="COD Settlement"
+                                level="H1"
+                                class="vayvaACS-mainTitle"/>
 
-                    <VBox class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
-                        <Title text="Received Amount" level="H4"/>
-                        <ObjectNumber
-                            number="{summary>/receivedAmount}"
-                            unit="₹"/>
-                    </VBox>
+                            <Text
+                                text="Review and confirm manager cash handovers."
+                                class="vayvaACS-subtitle"/>
+                        </VBox>
 
-                </HBox>
+                        <Button
+                            text="Refresh Data"
+                            icon="sap-icon://refresh"
+                            type="Transparent"
+                            class="vayvaACS-refreshButton"
+                            press=".onRefresh"/>
+                    </HBox>
 
-                <Toolbar class="sapUiSmallMarginTop">
-                    <Title text="Manager Cash Handover"/>
-                    <ToolbarSpacer/>
+                    <HBox class="vayvaACS-heroMeta" alignItems="Center">
+                        <core:Icon
+                            src="sap-icon://shield"
+                            class="vayvaACS-heroIcon"/>
+                        <Text
+                            text="ADMINISTRATOR • CASH RECONCILIATION"
+                            class="vayvaACS-heroMetaText"/>
+                    </HBox>
+                </VBox>
 
-                    <Button
-                        text="Refresh"
-                        icon="sap-icon://refresh"
-                        press=".onRefresh"/>
-                </Toolbar>
+                <!-- KPI SECTION -->
+                <VBox class="vayvaACS-section">
+                    <HBox
+                        alignItems="Center"
+                        justifyContent="SpaceBetween"
+                        class="vayvaACS-sectionHeading">
 
-                <!-- PENDING SETTLEMENT TABLE -->
-                <Table
-                    id="settlementTable"
-                    items="{settlements>/items}"
-                    mode="None"
-                    growing="true"
-                    growingScrollToLoad="true"
-                    noDataText="No manager settlements found">
+                        <VBox>
+                            <Title
+                                text="Settlement Overview"
+                                level="H2"
+                                class="vayvaACS-sectionTitle"/>
+                            <Text
+                                text="Live cash handover summary"
+                                class="vayvaACS-sectionSubtitle"/>
+                        </VBox>
+                    </HBox>
 
-                    <columns>
-                        <Column>
-                            <Text text="Settlement No"/>
-                        </Column>
+                    <HBox
+                        class="vayvaACS-kpiGrid"
+                        wrap="Wrap">
 
-                        <Column>
-                            <Text text="Manager ID"/>
-                        </Column>
+                        <VBox class="vayvaACS-kpiCard vayvaACS-kpiPending">
+                            <HBox
+                                justifyContent="SpaceBetween"
+                                alignItems="Center">
+                                <Text
+                                    text="PENDING SETTLEMENTS"
+                                    class="vayvaACS-kpiLabel"/>
+                                <core:Icon
+                                    src="sap-icon://pending"
+                                    class="vayvaACS-kpiIcon"/>
+                            </HBox>
 
-                        <Column>
-                            <Text text="Submitted Amount"/>
-                        </Column>
+                            <ObjectNumber
+                                number="{summary>/pendingCount}"
+                                emphasized="true"
+                                class="vayvaACS-kpiNumber"/>
 
-                        <Column>
-                            <Text text="Received Amount"/>
-                        </Column>
+                            <Text
+                                text="Awaiting admin confirmation"
+                                class="vayvaACS-kpiHint"/>
+                        </VBox>
 
-                        <Column>
-                            <Text text="Status"/>
-                        </Column>
+                        <VBox class="vayvaACS-kpiCard vayvaACS-kpiSubmitted">
+                            <HBox
+                                justifyContent="SpaceBetween"
+                                alignItems="Center">
+                                <Text
+                                    text="SUBMITTED AMOUNT"
+                                    class="vayvaACS-kpiLabel"/>
+                                <core:Icon
+                                    src="sap-icon://wallet"
+                                    class="vayvaACS-kpiIcon"/>
+                            </HBox>
 
-                        <Column>
-                            <Text text="Submitted At"/>
-                        </Column>
+                            <ObjectNumber
+                                number="{summary>/submittedAmount}"
+                                unit="₹"
+                                emphasized="true"
+                                class="vayvaACS-kpiNumber"/>
 
-                        <Column>
-                            <Text text="Action"/>
-                        </Column>
-                    </columns>
+                            <Text
+                                text="Total amount submitted by managers"
+                                class="vayvaACS-kpiHint"/>
+                        </VBox>
 
-                    <items>
-                        <ColumnListItem>
-                            <cells>
+                        <VBox class="vayvaACS-kpiCard vayvaACS-kpiReceived">
+                            <HBox
+                                justifyContent="SpaceBetween"
+                                alignItems="Center">
+                                <Text
+                                    text="RECEIVED AMOUNT"
+                                    class="vayvaACS-kpiLabel"/>
+                                <core:Icon
+                                    src="sap-icon://money-bills"
+                                    class="vayvaACS-kpiIcon"/>
+                            </HBox>
 
-                                <Text text="{settlements>settlement_number}"/>
+                            <ObjectNumber
+                                number="{summary>/receivedAmount}"
+                                unit="₹"
+                                class="vayvaACS-kpiNumber"/>
 
-                                <Text text="{settlements>from_user_id}"/>
+                            <Text
+                                text="Cash confirmed by administration"
+                                class="vayvaACS-kpiHint"/>
+                        </VBox>
 
-                                <ObjectNumber
-                                    number="{settlements>submitted_amount}"
-                                    unit="₹"/>
+                    </HBox>
+                </VBox>
 
-                                <Text text="{settlements>received_amount}"/>
+                <!-- SETTLEMENT TABLE -->
+                <VBox class="vayvaACS-tableSection">
 
-                                <ObjectStatus
-                                    text="{settlements>settlement_status}"
-                                    state="Warning"/>
+                    <HBox
+                        class="vayvaACS-tableHeader"
+                        alignItems="Center"
+                        justifyContent="SpaceBetween"
+                        wrap="Wrap">
 
-                                <Text text="{settlements>submitted_at}"/>
+                        <VBox>
+                            <Title
+                                text="Manager Cash Handover"
+                                level="H2"
+                                class="vayvaACS-tableTitle"/>
+                            <Text
+                                text="Review submitted settlements and receive cash."
+                                class="vayvaACS-tableSubtitle"/>
+                        </VBox>
 
-                                <Button
-                                    text="Receive Cash"
-                                    type="Emphasized"
-                                    visible="{settlements>_pending}"
-                                    press=".onReceiveSettlement"/>
+                        <ObjectStatus
+                            text="Admin Verification"
+                            state="Information"
+                            icon="sap-icon://locked"
+                            class="vayvaACS-verificationStatus"/>
+                    </HBox>
 
-                            </cells>
-                        </ColumnListItem>
-                    </items>
-                </Table>
+                    <Table
+                        id="settlementTable"
+                        class="vayvaACS-table"
+                        items="{settlements>/items}"
+                        mode="None"
+                        growing="true"
+                        growingScrollToLoad="true"
+                        growingThreshold="20"
+                        sticky="ColumnHeaders"
+                        noDataText="No manager settlements found">
+
+                        <columns>
+                            <Column width="12rem">
+                                <Text text="SETTLEMENT NO"/>
+                            </Column>
+
+                            <Column width="9rem">
+                                <Text text="MANAGER ID"/>
+                            </Column>
+
+                            <Column width="10rem" hAlign="End">
+                                <Text text="SUBMITTED"/>
+                            </Column>
+
+                            <Column width="10rem" hAlign="End">
+                                <Text text="RECEIVED"/>
+                            </Column>
+
+                            <Column width="10rem">
+                                <Text text="STATUS"/>
+                            </Column>
+
+                            <Column width="12rem">
+                                <Text text="SUBMITTED AT"/>
+                            </Column>
+
+                            <Column width="11rem" hAlign="Center">
+                                <Text text="ACTION"/>
+                            </Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem class="vayvaACS-tableRow">
+                                <cells>
+
+                                    <VBox class="vayvaACS-settlementCell">
+                                        <Text
+                                            text="{settlements>settlement_number}"
+                                            class="vayvaACS-settlementNumber"/>
+                                        <Text
+                                            text="Cash handover"
+                                            class="vayvaACS-cellHint"/>
+                                    </VBox>
+
+                                    <Text
+                                        text="{settlements>from_user_id}"
+                                        class="vayvaACS-managerId"/>
+
+                                    <ObjectNumber
+                                        number="{settlements>submitted_amount}"
+                                        unit="₹"
+                                        emphasized="true"
+                                        class="vayvaACS-amount"/>
+
+                                    <ObjectNumber
+                                        number="{settlements>received_amount}"
+                                        unit="₹"
+                                        class="vayvaACS-amount"/>
+
+                                    <ObjectStatus
+                                        text="{settlements>settlement_status}"
+                                        state="Warning"
+                                        class="vayvaACS-status"/>
+
+                                    <Text
+                                        text="{settlements>submitted_at}"
+                                        class="vayvaACS-date"/>
+
+                                    <Button
+                                        text="Receive Cash"
+                                        icon="sap-icon://accept"
+                                        type="Emphasized"
+                                        visible="{settlements>_pending}"
+                                        class="vayvaACS-receiveButton"
+                                        press=".onReceiveSettlement"/>
+
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+
+                    <HBox
+                        class="vayvaACS-tableFooter"
+                        alignItems="Center"
+                        justifyContent="SpaceBetween"
+                        wrap="Wrap">
+
+                        <HBox alignItems="Center">
+                            <core:Icon
+                                src="sap-icon://shield"
+                                class="vayvaACS-footerIcon"/>
+                            <Text
+                                text="Only verified cash handovers should be confirmed."
+                                class="vayvaACS-footerNote"/>
+                        </HBox>
+
+                        <Text
+                            text="VAYVA FINANCE"
+                            class="vayvaACS-footerBrand"/>
+                    </HBox>
+
+                </VBox>
+
+                <!-- BRAND SIGNATURE -->
+                <VBox visible="false"
+                    class="vayvaACS-brandFooter"
+                    alignItems="Center">
+
+                    <Text
+                        text="DEVELOPED &amp; MAINTAINED BY"
+                        class="vayvaACS-brandCaption"/>
+
+                    <Title
+                        text="VAYVA"
+                        level="H2"
+                        class="vayvaACS-brandName"/>
+
+                    <Text
+                        text="Crafting Digital Experiences"
+                        class="vayvaACS-brandTagline"/>
+                </VBox>
 
             </VBox>
         </content>

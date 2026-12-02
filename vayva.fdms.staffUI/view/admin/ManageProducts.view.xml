@@ -1,147 +1,368 @@
 
-<!-- view/ManageProducts.view.xml -->
 <mvc:View
     controllerName="vayvaFDMSStaffUI.controller.admin.ManageProducts"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m"
     xmlns:core="sap.ui.core">
 
-    <Page class="adminDashboardPage" showHeader="false">
+    <Page
+        class="vayvaMP-page"
+        showHeader="false">
+
         <content>
-            <VBox class="adminContent" width="100%">
 
-                <Title text="Manage Products" level="H1"/>
-                <Text text="Create, update and manage your product catalogue."
-                      class="adminPageDescription"/>
+            <VBox class="vayvaMP-container" width="100%">
 
-                <Toolbar class="adminToolbar">
-                    <SearchField
-                        id="productsSearch"
-                        width="18rem"
-                        placeholder="Search products..."
-                        search=".onSearch"
-                        liveChange=".onSearch"/>
+                <!-- PAGE HERO -->
 
-                    <Select width="10rem"
-                            selectedKey="{products>/statusFilter}"
-                            change=".onStatusFilterChange">
-                        <items>
-                            <core:Item key="" text="All Status"/>
-                            <core:Item key="active" text="Active"/>
-                            <core:Item key="inactive" text="Inactive"/>
-                            <core:Item key="draft" text="Draft"/>
-                        </items>
-                    </Select>
+                <HBox
+                    class="vayvaMP-hero"
+                    alignItems="Center"
+                    justifyContent="SpaceBetween"
+                    wrap="Wrap">
 
-                    <ToolbarSpacer/>
+                    <VBox class="vayvaMP-heroInfo">
 
-                    <Button text="Refresh"
-                            icon="sap-icon://refresh"
-                            press=".onRefresh"/>
+                        <Text
+                            text="VAYVA CATALOGUE MANAGEMENT"
+                            class="vayvaMP-eyebrow"/>
 
-                    <Button text="Create Product"
-                            icon="sap-icon://add"
-                            type="Emphasized"
-                            press=".onCreateProduct"/>
-                </Toolbar>
+                        <Title
+                            text="Manage Products"
+                            level="H1"
+                            class="vayvaMP-heroTitle"/>
 
-                <Table
-                    id="productsTable"
-                    class="adminTable"
-                    items="{products>/items}"
-                    growing="true"
-                    growingScrollToLoad="true"
-                    growingThreshold="20"
-                    sticky="ColumnHeaders"
-                    noDataText="No products found">
+                        <Text
+                            text="Create, update and manage your product catalogue."
+                            class="vayvaMP-heroDescription"/>
 
-                    <columns>
-                        <Column width="5rem"><Text text="Image"/></Column>
-                        <Column><Text text="Product"/></Column>
-                        <Column width="8rem"><Text text="Code"/></Column>
-                        <Column width="9rem"><Text text="Category"/></Column>
-                        <Column width="8rem" hAlign="End"><Text text="Price"/></Column>
-                        <Column width="7rem"><Text text="Status"/></Column>
-                        <Column width="7rem"><Text text="Flags"/></Column>
-                        <Column width="10rem" hAlign="Center"><Text text="Actions"/></Column>
-                    </columns>
+                    </VBox>
 
-                    <items>
-                        <ColumnListItem>
-                            <cells>
-                                <Image
-                                   src="{
-        path: 'products>primary_image',
-        formatter: '.formatter.formatProductImage'
-    }"
-    
-                                    width="56px"
-                                    height="56px"
-                                    decorative="false"
-                                    alt="{products>product_name}"/>
+                    <VBox class="vayvaMP-heroBadge" alignItems="Center">
+                        <core:Icon
+                            src="sap-icon://product"
+                            class="vayvaMP-heroIcon"/>
+                        <Text text="PRODUCT CATALOGUE" class="vayvaMP-heroBadgeText"/>
+                    </VBox>
 
-                                <VBox>
-                                    <Title text="{products>product_name}" level="H5"/>
-                                    <Text text="{products>sku}" wrapping="false"/>
-                                </VBox>
-
-                                <Text text="{products>product_code}"/>
-                                <Text text="{products>category_name}"/>
-
-                                <ObjectNumber
-                                    number="{products>selling_price}"
-                                    unit="₹"/>
-
-                                <ObjectStatus
-                                    text="{products>status}"
-                                    state="{path:'products>status', formatter:'.statusState'}"/>
-
-                                <HBox gap="0.4rem">
-                                    <core:Icon
-                                        src="sap-icon://favorite"
-                                        color="{= ${products>is_featured} ? '#d69e2e' : '#cbd5e0' }"
-                                        tooltip="Featured"/>
-                                    <core:Icon
-                                        src="sap-icon://tag"
-                                        color="{= ${products>is_offer} ? '#16845b' : '#cbd5e0' }"
-                                        tooltip="Offer"/>
-                                </HBox>
-
-                                <HBox justifyContent="Center" alignItems="Center">
-                                    <Button
-                                        icon="sap-icon://display"
-                                        type="Transparent"
-                                        tooltip="View Product"
-                                        press=".onViewProduct"/>
-
-                                    <Button icon="sap-icon://edit"
-                                            tooltip="Edit"
-                                            type="Transparent"
-                                            press=".onEditProduct"/>
-
-                                    <Button icon="sap-icon://delete"
-                                            tooltip="Delete"
-                                            type="Transparent"
-                                            press=".onDeleteProduct"/>
-                                </HBox>
-                            </cells>
-                        </ColumnListItem>
-                    </items>
-                </Table>
-
-                <HBox justifyContent="End" alignItems="Center" class="sapUiSmallMarginTop">
-                    <Text text="{products>/paginationText}"/>
-                    <Button icon="sap-icon://navigation-left-arrow"
-                            type="Transparent"
-                            enabled="{products>/hasPrevious}"
-                            press=".onPreviousPage"/>
-                    <Button icon="sap-icon://navigation-right-arrow"
-                            type="Transparent"
-                            enabled="{products>/hasNext}"
-                            press=".onNextPage"/>
                 </HBox>
 
+                <!-- TOOLBAR -->
+
+                <VBox class="vayvaMP-toolbarCard">
+
+                    <HBox
+                        alignItems="Center"
+                        justifyContent="SpaceBetween"
+                        wrap="Wrap"
+                        class="vayvaMP-toolbarHeading">
+
+                        <VBox>
+                            <Title
+                                text="Product Inventory"
+                                level="H3"
+                                class="vayvaMP-sectionTitle"/>
+
+                            <Text
+                                text="Search, filter and manage your products"
+                                class="vayvaMP-sectionSubtitle"/>
+                        </VBox>
+
+                        <HBox alignItems="Center" class="vayvaMP-toolbarActions" wrap="Wrap">
+
+                            <Button
+                                text="Refresh"
+                                icon="sap-icon://refresh"
+                                press=".onRefresh"
+                                class="vayvaMP-button vayvaMP-buttonSecondary"/>
+
+                            <Button
+                                text="Create Product"
+                                icon="sap-icon://add"
+                                press=".onCreateProduct"
+                                class="vayvaMP-button vayvaMP-buttonGold"/>
+
+                        </HBox>
+
+                    </HBox>
+
+                    <Toolbar class="vayvaMP-filterToolbar">
+
+                        <SearchField
+                            id="productsSearch"
+                            width="18rem"
+                            placeholder="Search products..."
+                            search=".onSearch"
+                            liveChange=".onSearch"
+                            class="vayvaMP-search"/>
+
+                        <Select
+                            width="10rem"
+                            selectedKey="{products>/statusFilter}"
+                            change=".onStatusFilterChange"
+                            class="vayvaMP-statusFilter">
+
+                            <items>
+                                <core:Item key="" text="All Status"/>
+                                <core:Item key="active" text="Active"/>
+                                <core:Item key="inactive" text="Inactive"/>
+                                <core:Item key="draft" text="Draft"/>
+                            </items>
+
+                        </Select>
+
+                        <ToolbarSpacer/>
+
+                    </Toolbar>
+
+                </VBox>
+
+                <!-- PRODUCTS TABLE -->
+
+                <VBox class="vayvaMP-tableCard">
+
+                    <HBox
+                        alignItems="Center"
+                        justifyContent="SpaceBetween"
+                        class="vayvaMP-tableHeading"
+                        wrap="Wrap">
+
+                        <VBox>
+                            <Title
+                                text="Product Catalogue"
+                                level="H3"
+                                class="vayvaMP-sectionTitle"/>
+
+                            <Text
+                                text="All registered products and their current details"
+                                class="vayvaMP-sectionSubtitle"/>
+                        </VBox>
+
+                    </HBox>
+
+                    <Table
+                        id="productsTable"
+                        class="vayvaMP-table"
+                        items="{products>/items}"
+                        growing="true"
+                        growingScrollToLoad="true"
+                        growingThreshold="20"
+                        sticky="ColumnHeaders"
+                        noDataText="No products found">
+
+                        <columns>
+
+                            <Column width="6rem">
+                                <Text text="Image"/>
+                            </Column>
+
+                            <Column>
+                                <Text text="Product"/>
+                            </Column>
+
+                            <Column width="8rem">
+                                <Text text="Code"/>
+                            </Column>
+
+                            <Column width="9rem">
+                                <Text text="Category"/>
+                            </Column>
+
+                            <Column width="8rem" hAlign="End">
+                                <Text text="Price"/>
+                            </Column>
+
+                            <Column width="7rem">
+                                <Text text="Status"/>
+                            </Column>
+
+                            <Column width="7rem">
+                                <Text text="Flags"/>
+                            </Column>
+
+                            <Column width="10rem" hAlign="Center">
+                                <Text text="Actions"/>
+                            </Column>
+
+                        </columns>
+
+                        <items>
+
+                            <ColumnListItem class="vayvaMP-row">
+
+                                <cells>
+
+                                    <!-- PRODUCT IMAGE -->
+
+                                    <VBox class="vayvaMP-imageContainer">
+
+                                        <Image
+                                            src="{path: 'products>primary_image', formatter: '.formatter.formatProductImage'}"
+                                            width="56px"
+                                            height="56px"
+                                            decorative="false"
+                                            alt="{products>product_name}"
+                                            class="vayvaMP-productImage"/>
+
+                                    </VBox>
+
+                                    <!-- PRODUCT DETAILS -->
+
+                                    <VBox class="vayvaMP-productInfo">
+
+                                        <Title
+                                            text="{products>product_name}"
+                                            level="H5"
+                                            class="vayvaMP-productName"/>
+
+                                        <Text
+                                            text="{products>sku}"
+                                            wrapping="false"
+                                            class="vayvaMP-productSku"/>
+
+                                    </VBox>
+
+                                    <!-- PRODUCT CODE -->
+
+                                    <Text
+                                        text="{products>product_code}"
+                                        class="vayvaMP-cellText"/>
+
+                                    <!-- CATEGORY -->
+
+                                    <Text
+                                        text="{products>category_name}"
+                                        class="vayvaMP-categoryText"/>
+
+                                    <!-- PRICE -->
+
+                                    <ObjectNumber
+                                        number="{products>selling_price}"
+                                        unit="₹"
+                                        class="vayvaMP-price"/>
+
+                                    <!-- STATUS -->
+
+                                    <ObjectStatus
+                                        text="{products>status}"
+                                        state="{path:'products>status', formatter:'.statusState'}"
+                                        class="vayvaMP-status"/>
+
+                                    <!-- PRODUCT FLAGS -->
+
+                                    <HBox
+                                        alignItems="Center"
+                                        class="vayvaMP-flags">
+
+                                        <core:Icon
+                                            src="sap-icon://favorite"
+                                            color="{= ${products>is_featured} ? '#d69a20' : '#cbd5e1' }"
+                                            tooltip="Featured"
+                                            class="vayvaMP-flagIcon"/>
+
+                                        <core:Icon
+                                            src="sap-icon://tag"
+                                            color="{= ${products>is_offer} ? '#16845b' : '#cbd5e1' }"
+                                            tooltip="Offer"
+                                            class="vayvaMP-flagIcon"/>
+
+                                    </HBox>
+
+                                    <!-- ACTIONS -->
+
+                                    <HBox
+                                        justifyContent="Center"
+                                        alignItems="Center"
+                                        class="vayvaMP-rowActions">
+
+                                        <Button
+                                            icon="sap-icon://display"
+                                            type="Transparent"
+                                            tooltip="View Product"
+                                            press=".onViewProduct"
+                                            class="vayvaMP-iconButton"/>
+
+                                        <Button
+                                            icon="sap-icon://edit"
+                                            type="Transparent"
+                                            tooltip="Edit"
+                                            press=".onEditProduct"
+                                            class="vayvaMP-iconButton"/>
+
+                                        <Button
+                                            icon="sap-icon://delete"
+                                            type="Transparent"
+                                            tooltip="Delete"
+                                            press=".onDeleteProduct"
+                                            class="vayvaMP-iconButton vayvaMP-deleteButton"/>
+
+                                    </HBox>
+
+                                </cells>
+
+                            </ColumnListItem>
+
+                        </items>
+
+                    </Table>
+
+                    <!-- PAGINATION -->
+
+                    <HBox
+                        justifyContent="SpaceBetween"
+                        alignItems="Center"
+                        wrap="Wrap"
+                        class="vayvaMP-pagination">
+
+                        <Text
+                            text="{products>/paginationText}"
+                            class="vayvaMP-paginationText"/>
+
+                        <HBox alignItems="Center" class="vayvaMP-paginationButtons">
+
+                            <Button
+                                icon="sap-icon://navigation-left-arrow"
+                                type="Transparent"
+                                tooltip="Previous Page"
+                                enabled="{products>/hasPrevious}"
+                                press=".onPreviousPage"
+                                class="vayvaMP-pageButton"/>
+
+                            <Button
+                                icon="sap-icon://navigation-right-arrow"
+                                type="Transparent"
+                                tooltip="Next Page"
+                                enabled="{products>/hasNext}"
+                                press=".onNextPage"
+                                class="vayvaMP-pageButton"/>
+
+                        </HBox>
+
+                    </HBox>
+
+                </VBox>
+
+                <!-- BRAND FOOTER -->
+
+                <VBox visible="false"
+                    class="vayvaMP-footer"
+                    alignItems="Center"
+                    justifyContent="Center">
+
+                    <Text
+                        text="DEVELOPED &amp; MAINTAINED BY VAYVA"
+                        class="vayvaMP-footerBrand"/>
+
+                    <Text
+                        text="Crafting Digital Experiences"
+                        class="vayvaMP-footerTagline"/>
+
+                </VBox>
+
             </VBox>
+
         </content>
+
     </Page>
+
 </mvc:View>

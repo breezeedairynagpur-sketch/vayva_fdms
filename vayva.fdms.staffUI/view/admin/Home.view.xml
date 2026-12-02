@@ -350,9 +350,15 @@
                                         <Text
                                             text="{adminDashboard>payment_method}"/>
 
-                                        <ObjectStatus
-                                            text="{adminDashboard>order_status}"
-                                            state="{adminDashboard>statusState}"/>
+                                        <!-- <ObjectStatus
+                                            text="{path: 'adminDashboard>order_status', formatter: '._getStatusIcon'}"
+                                            state="{adminDashboard>statusState}"/> -->
+                                              <ObjectStatus
+    text="{path: 'adminDashboard>order_status', formatter: '._formatStatus'}"
+    state="{path: 'adminDashboard>order_status', formatter: '._getStatusState'}"
+    icon="{path: 'adminDashboard>order_status', formatter: '._getStatusIcon'}"
+    class="vayvaOrderStatus"/>
+
 
                                     </cells>
 

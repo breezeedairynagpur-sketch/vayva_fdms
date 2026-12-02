@@ -30,6 +30,60 @@ console.log("sPath:", sPath);
 
     return sBaseUrl + "/" + sPath.replace(/^\//, "");
 
+},
+_formatStatus: function (status) {
+   var mStates = {
+        order_placed: "Order Placed",
+        confirmed: "Confirmed",
+        processing: "Processing",
+        ready_for_dispatch: "Ready for Dispatch",
+        assigned: "Assigned",
+        accepted: "Accepted",
+        picked_up: "Picked Up",
+        shipped: "Shipped",
+        out_for_delivery: "Out for Delivery",
+        delivered: "Delivered",
+        cancelled: "Cancelled",
+        returned: "Returned"
+    };
+    return mStates[status] || "None";
+		
+},
+_getStatusState: function (status) {
+    var mStates = {
+        order_placed: "Information",
+        confirmed: "Information",
+        processing: "Warning",
+        ready_for_dispatch: "Warning",
+        assigned: "Information",
+        accepted: "Information",
+        picked_up: "Warning",
+        shipped: "Information",
+        out_for_delivery: "Warning",
+        delivered: "Success",
+        cancelled: "Error",
+        returned: "Error"
+    };
+    return mStates[status] || "None";
+},
+
+_getStatusIcon: function (status) {
+    var mIcons = {
+        order_placed: "sap-icon://cart",
+        confirmed: "sap-icon://accept",
+        processing: "sap-icon://synchronize",
+        ready_for_dispatch: "sap-icon://shipping-status",
+        assigned: "sap-icon://employee",
+        accepted: "sap-icon://accept",
+        picked_up: "sap-icon://shipping-status",
+        shipped: "sap-icon://shipping-status",
+        out_for_delivery: "sap-icon://journey-arrive",
+        delivered: "sap-icon://complete",
+        cancelled: "sap-icon://decline",
+        returned: "sap-icon://undo"
+    };
+    return mIcons[status] || "sap-icon://information";
 }
+
 	};
 });

@@ -6,101 +6,217 @@
     xmlns:core="sap.ui.core">
 
     <Page
-        title="Admin COD Settlement History"
-        showNavButton="true"
-        navButtonPress=".onNavBack">
+        class="vayvaACSH-page"
+        showHeader="false">
 
         <content>
-            <VBox class="sapUiSmallMargin">
+            <VBox class="vayvaACSH-container" width="100%">
 
-                <Toolbar>
-                    <Title text="Manager-to-Admin Settlement History"/>
-                    <ToolbarSpacer/>
+                <!-- HERO -->
+                <VBox class="vayvaACSH-hero">
+                    <HBox
+                        alignItems="Center"
+                        justifyContent="SpaceBetween"
+                        wrap="Wrap">
 
-                    <Button
-                        icon="sap-icon://refresh"
-                        text="Refresh"
-                        press=".onRefresh"/>
-                </Toolbar>
+                        <VBox>
+                            <Text
+                                text="FINANCE MANAGEMENT"
+                                class="vayvaACSH-eyebrow"/>
 
-                <Table
-                    id="historyTable"
-                    items="{history>/items}"
-                    growing="true"
-                    growingScrollToLoad="true"
-                    noDataText="No COD settlement history found">
+                            <Title
+                                text="COD Settlement History"
+                                level="H1"
+                                class="vayvaACSH-mainTitle"/>
 
-                    <columns>
+                            <Text
+                                text="Review completed manager-to-admin cash handovers."
+                                class="vayvaACSH-subtitle"/>
+                        </VBox>
 
-                        <Column>
-                            <Text text="Settlement No"/>
-                        </Column>
+                        <Button
+                            text="Refresh History"
+                            icon="sap-icon://refresh"
+                            type="Transparent"
+                            class="vayvaACSH-refreshButton"
+                            press=".onRefresh"/>
+                    </HBox>
 
-                        <Column>
-                            <Text text="Manager ID"/>
-                        </Column>
+                    <HBox
+                        alignItems="Center"
+                        class="vayvaACSH-heroMeta">
+                        <core:Icon
+                            src="sap-icon://history"
+                            class="vayvaACSH-heroIcon"/>
+                        <Text
+                            text="ADMINISTRATOR • SETTLEMENT AUDIT TRAIL"
+                            class="vayvaACSH-heroMetaText"/>
+                    </HBox>
+                </VBox>
 
-                        <Column>
-                            <Text text="Submitted"/>
-                        </Column>
+                <!-- HISTORY TABLE -->
+                <VBox class="vayvaACSH-tableSection">
 
-                        <Column>
-                            <Text text="Received"/>
-                        </Column>
+                    <HBox
+                        class="vayvaACSH-tableHeader"
+                        alignItems="Center"
+                        justifyContent="SpaceBetween"
+                        wrap="Wrap">
 
-                        <Column>
-                            <Text text="Difference"/>
-                        </Column>
+                        <VBox>
+                            <Title
+                                text="Manager-to-Admin Settlement History"
+                                level="H2"
+                                class="vayvaACSH-sectionTitle"/>
 
-                        <Column>
-                            <Text text="Status"/>
-                        </Column>
+                            <Text
+                                text="Completed and recorded cash settlement transactions"
+                                class="vayvaACSH-sectionSubtitle"/>
+                        </VBox>
 
-                        <Column>
-                            <Text text="Confirmed At"/>
-                        </Column>
+                        <ObjectStatus
+                            text="Historical Records"
+                            state="Information"
+                            icon="sap-icon://database"
+                            class="vayvaACSH-historyBadge"/>
+                    </HBox>
 
-                        <Column>
-                            <Text text="Details"/>
-                        </Column>
+                    <Table
+                        id="historyTable"
+                        class="vayvaACSH-table"
+                        items="{history>/items}"
+                        growing="true"
+                        growingScrollToLoad="true"
+                        growingThreshold="20"
+                        sticky="ColumnHeaders"
+                        noDataText="No COD settlement history found">
 
-                    </columns>
+                        <columns>
+                            <Column width="12rem">
+                                <Text text="SETTLEMENT NO"/>
+                            </Column>
 
-                    <items>
-                        <ColumnListItem>
-                            <cells>
+                            <Column width="9rem">
+                                <Text text="MANAGER ID"/>
+                            </Column>
 
-                                <Text text="{history>settlement_number}"/>
+                            <Column width="9rem" hAlign="End">
+                                <Text text="SUBMITTED"/>
+                            </Column>
 
-                                <Text text="{history>from_user_id}"/>
+                            <Column width="9rem" hAlign="End">
+                                <Text text="RECEIVED"/>
+                            </Column>
 
-                                <ObjectNumber
-                                    number="{history>submitted_amount}"
-                                    unit="₹"/>
+                            <Column width="9rem" hAlign="End">
+                                <Text text="DIFFERENCE"/>
+                            </Column>
 
-                                <ObjectNumber
-                                    number="{history>received_amount}"
-                                    unit="₹"/>
+                            <Column width="10rem">
+                                <Text text="STATUS"/>
+                            </Column>
 
-                                <ObjectNumber
-                                    number="{history>difference_amount}"
-                                    unit="₹"/>
+                            <Column width="12rem">
+                                <Text text="CONFIRMED AT"/>
+                            </Column>
 
-                                <ObjectStatus
-                                    text="{history>settlement_status}"
-                                    state="{history>_statusState}"/>
+                            <Column width="8rem" hAlign="Center">
+                                <Text text="DETAILS"/>
+                            </Column>
+                        </columns>
 
-                                <Text text="{history>confirmed_at}"/>
+                        <items>
+                            <ColumnListItem class="vayvaACSH-row">
+                                <cells>
 
-                                <Button
-                                    text="View"
-                                    icon="sap-icon://detail-view"
-                                    press=".onViewDetails"/>
+                                    <VBox>
+                                        <Text
+                                            text="{history>settlement_number}"
+                                            class="vayvaACSH-settlementNumber"/>
+                                        <Text
+                                            text="Cash settlement"
+                                            class="vayvaACSH-cellHint"/>
+                                    </VBox>
 
-                            </cells>
-                        </ColumnListItem>
-                    </items>
-                </Table>
+                                    <Text
+                                        text="{history>from_user_id}"
+                                        class="vayvaACSH-managerId"/>
+
+                                    <ObjectNumber
+                                        number="{history>submitted_amount}"
+                                        unit="₹"
+                                        class="vayvaACSH-amount"/>
+
+                                    <ObjectNumber
+                                        number="{history>received_amount}"
+                                        unit="₹"
+                                        class="vayvaACSH-amount"/>
+
+                                    <ObjectNumber
+                                        number="{history>difference_amount}"
+                                        unit="₹"
+                                        class="vayvaACSH-difference"/>
+
+                                    <ObjectStatus
+                                        text="{history>settlement_status}"
+                                        state="{history>_statusState}"
+                                        class="vayvaACSH-status"/>
+
+                                    <Text
+                                        text="{history>confirmed_at}"
+                                        class="vayvaACSH-date"/>
+
+                                    <Button
+                                        text="View"
+                                        icon="sap-icon://detail-view"
+                                        type="Transparent"
+                                        class="vayvaACSH-viewButton"
+                                        press=".onViewDetails"/>
+
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+
+                    <HBox
+                        class="vayvaACSH-tableFooter"
+                        alignItems="Center"
+                        justifyContent="SpaceBetween"
+                        wrap="Wrap">
+
+                        <HBox alignItems="Center">
+                            <core:Icon
+                                src="sap-icon://shield"
+                                class="vayvaACSH-footerIcon"/>
+                            <Text
+                                text="Settlement history is maintained for financial verification."
+                                class="vayvaACSH-footerNote"/>
+                        </HBox>
+
+                        <Text
+                            text="VAYVA FINANCE"
+                            class="vayvaACSH-footerBrand"/>
+                    </HBox>
+                </VBox>
+
+                <!-- BRAND FOOTER -->
+                <VBox visible="false"
+                    class="vayvaACSH-brandFooter"
+                    alignItems="Center">
+
+                    <Text
+                        text="DEVELOPED &amp; MAINTAINED BY"
+                        class="vayvaACSH-brandCaption"/>
+
+                    <Title
+                        text="VAYVA"
+                        level="H2"
+                        class="vayvaACSH-brandName"/>
+
+                    <Text
+                        text="Crafting Digital Experiences"
+                        class="vayvaACSH-brandTagline"/>
+                </VBox>
 
             </VBox>
         </content>
