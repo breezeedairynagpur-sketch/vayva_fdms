@@ -113,7 +113,7 @@ async function recordCOD({ orderId, deliveryPersonId, amount, method, remarks })
     // console.log(amount)
     // console.log(requiredAmount(amount))
     const collected = requiredAmount(amount);
-    // console.log("expected"+expected+"\n collected"+collected)
+    // // console.log("expected"+expected+"\n collected"+collected)
     if (collected > expected) throw httpError('Collected amount cannot exceed order amount');
     const prior = rows(await query('SELECT * FROM cod_collections WHERE order_id = ? FOR UPDATE', [order.id], conn));
     if (prior.length) throw httpError('COD collection already exists for this order');
