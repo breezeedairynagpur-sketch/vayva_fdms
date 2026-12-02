@@ -1,0 +1,140 @@
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.admin.AdminViewDeliveryPersons"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        title="Delivery Persons"
+        showNavButton="true"
+        navButtonPress=".onNavBack">
+
+        <content>
+
+            <VBox class="sapUiResponsiveContentPadding">
+
+                <HBox
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                    wrap="Wrap">
+
+                    <VBox>
+                        <Title text="Delivery Persons" level="H2"/>
+                        <Text text="Monitor delivery staff performance, orders and COD collections."/>
+                    </VBox>
+
+                    <Button
+                        icon="sap-icon://refresh"
+                        text="Refresh"
+                        press=".onRefresh"/>
+                </HBox>
+
+                <SearchField
+                    placeholder="Search delivery person"
+                    liveChange=".onSearch"
+                    class="sapUiSmallMarginTop"/>
+
+                <Table
+                    id="deliveryPersonsTable"
+                    items="{deliveryPersons>/items}"
+                    growing="true"
+                    growingThreshold="20"
+                    mode="None"
+                    class="sapUiSmallMarginTop">
+
+                    <columns>
+
+                        <Column>
+                            <Text text="Delivery Person"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Mobile"/>
+                        </Column>
+
+                        <Column hAlign="Center">
+                            <Text text="Assigned"/>
+                        </Column>
+
+                        <Column hAlign="Center">
+                            <Text text="Delivered"/>
+                        </Column>
+
+                        <Column hAlign="Center">
+                            <Text text="Out for Delivery"/>
+                        </Column>
+
+                        <Column hAlign="End">
+                            <Text text="Cash With Person"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Status"/>
+                        </Column>
+
+                        <Column hAlign="Center">
+                            <Text text="Action"/>
+                        </Column>
+
+                    </columns>
+
+                    <items>
+
+                        <ColumnListItem
+                            type="Active"
+                            press=".onViewPerson">
+
+                            <cells>
+
+                                <VBox>
+                                    <Text
+                                        text="{deliveryPersons>fullName}"
+                                        wrapping="true"/>
+
+                                    <Text
+                                        text="ID: {deliveryPersons>id}"
+                                        class="sapUiTinyMarginTop"/>
+                                </VBox>
+
+                                <Text text="{deliveryPersons>mobile}"/>
+
+                                <ObjectNumber
+                                    number="{deliveryPersons>totalAssigned}"/>
+
+                                <ObjectNumber
+                                    number="{deliveryPersons>delivered}"
+                                    state="Success"/>
+
+                                <ObjectNumber
+                                    number="{deliveryPersons>outForDelivery}"
+                                    state="Information"/>
+
+                                <ObjectNumber
+                                    number="{deliveryPersons>cashWithPerson}"
+                                    unit="₹"
+                                    state="Warning"/>
+
+                                <ObjectStatus
+                                    text="{deliveryPersons>status}"
+                                    state="{deliveryPersons>statusState}"/>
+
+                                <Button
+                                    icon="sap-icon://detail-view"
+                                    tooltip="View Details"
+                                    press=".onViewPerson"/>
+
+                            </cells>
+
+                        </ColumnListItem>
+
+                    </items>
+
+                </Table>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

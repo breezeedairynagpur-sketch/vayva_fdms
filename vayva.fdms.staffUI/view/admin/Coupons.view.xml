@@ -1,0 +1,251 @@
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.admin.Coupons"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        title="Coupon Management"
+        showHeader="true">
+
+        <content>
+
+            <VBox class="sapUiSmallMargin" width="100%">
+
+                <!-- KPI SECTION -->
+                <HBox
+                    wrap="Wrap"
+                    justifyContent="SpaceBetween"
+                    class="sapUiSmallMarginBottom">
+
+                    <VBox class="sapUiSmallMarginEnd">
+                        <Text text="Total Coupons"/>
+                        <ObjectNumber
+                            number="{coupon>/kpis/totalCoupons}"
+                            emphasized="true"/>
+                    </VBox>
+
+                    <VBox class="sapUiSmallMarginEnd">
+                        <Text text="Active Coupons"/>
+                        <ObjectNumber
+                            number="{coupon>/kpis/activeCoupons}"
+                            state="Success"/>
+                    </VBox>
+
+                    <VBox class="sapUiSmallMarginEnd">
+                        <Text text="Inactive Coupons"/>
+                        <ObjectNumber
+                            number="{coupon>/kpis/inactiveCoupons}"
+                            state="Error"/>
+                    </VBox>
+
+                    <VBox class="sapUiSmallMarginEnd">
+                        <Text text="Expired Coupons"/>
+                        <ObjectNumber
+                            number="{coupon>/kpis/expiredCoupons}"
+                            state="Warning"/>
+                    </VBox>
+
+                    <VBox class="sapUiSmallMarginEnd">
+                        <Text text="Total Usage"/>
+                        <ObjectNumber
+                            number="{coupon>/kpis/totalUsage}"/>
+                    </VBox>
+
+                    <VBox>
+                        <Text text="Total Discount"/>
+                        <ObjectNumber
+                            number="{coupon>/kpis/totalDiscount}"
+                            unit="₹"/>
+                    </VBox>
+
+                </HBox>
+
+                <!-- TOOLBAR -->
+                <Toolbar>
+                    <Title text="Coupons" level="H2"/>
+
+                    <ToolbarSpacer/>
+
+                    <Button
+                        text="Create Coupon"
+                        icon="sap-icon://add"
+                        type="Emphasized"
+                        press=".onCreateCoupon"/>
+                </Toolbar>
+
+                <!-- FILTERS -->
+                <HBox
+                    wrap="Wrap"
+                    alignItems="Center"
+                    class="sapUiSmallMarginBottom sapUiSmallMarginTop">
+
+                    <SearchField
+                        width="18rem"
+                        placeholder="Search coupon code"
+                        value="{coupon>/search}"
+                        search=".onSearch"/>
+
+                    <Select
+                        width="12rem"
+                        selectedKey="{coupon>/statusFilter}"
+                        change=".onFilterChange"
+                        class="sapUiSmallMarginBegin">
+
+                        <items>
+                            <core:Item key="" text="All Status"/>
+                            <core:Item key="active" text="Active"/>
+                            <core:Item key="inactive" text="Inactive"/>
+                            <core:Item key="expired" text="Expired"/>
+                            <core:Item key="scheduled" text="Scheduled"/>
+                        </items>
+                    </Select>
+
+                    <Select
+                        width="12rem"
+                        selectedKey="{coupon>/typeFilter}"
+                        change=".onFilterChange"
+                        class="sapUiSmallMarginBegin">
+
+                        <items>
+                            <core:Item key="" text="All Discount Types"/>
+                            <core:Item key="percentage" text="Percentage"/>
+                            <core:Item key="flat" text="Flat Amount"/>
+                        </items>
+                    </Select>
+
+                    <Button
+                        text="Clear"
+                        icon="sap-icon://clear-filter"
+                        press=".onClearFilters"
+                        class="sapUiSmallMarginBegin"/>
+                </HBox>
+
+                <!-- COUPON TABLE -->
+                <Table
+                    items="{coupon>/coupons}"
+                    growing="true"
+                    growingThreshold="20"
+                    sticky="ColumnHeaders,HeaderToolbar"
+                    mode="None">
+
+                    <columns>
+
+                        <Column>
+                            <Text text="Coupon Code"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Discount"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Min Order"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Start Date"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Expiry"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Usage"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Discount Given"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Status"/>
+                        </Column>
+
+                        <Column width="14rem">
+                            <Text text="Actions"/>
+                        </Column>
+
+                    </columns>
+
+                    <items>
+                        <ColumnListItem>
+
+                            <cells>
+
+                                <VBox>
+                                    <Text
+                                        text="{coupon>coupon_code}"
+                                        class="sapUiTinyMarginBottom"/>
+
+                                    <Text
+                                        text="{coupon>discount_type}"
+                                        class="sapUiTinyMarginBottom"/>
+                                </VBox>
+
+                                <Text
+                                    text="{path: 'coupon>discount_value', formatter: '.formatDiscount', parts: [{path:'coupon>discount_type'}, {path:'coupon>discount_value'}, {path:'coupon>max_discount'}]}"/>
+
+                                <Text
+                                    text="{coupon>min_order_amount}"/>
+
+                                <Text
+                                    text="{coupon>start_date}"/>
+
+                                <Text
+                                    text="{coupon>expiry_date}"/>
+
+                                <ObjectNumber
+                                    number="{coupon>total_usage}"/>
+
+                                <ObjectNumber
+                                    number="{coupon>total_discount}"
+                                    unit="₹"/>
+
+                                <ObjectStatus
+                                    text="{path:'coupon>status_label', formatter:'.formatCouponStatus'}"
+                                    state="{path:'coupon>status_label', formatter:'.formatStatusState'}"/>
+
+                                <HBox
+                                    alignItems="Center"
+                                    wrap="Wrap">
+
+                                    <Button
+                                        icon="sap-icon://history"
+                                        tooltip="Coupon Usage History"
+                                        press=".onCouponHistory"/>
+
+                                    <Button
+                                        icon="sap-icon://edit"
+                                        tooltip="Edit Coupon"
+                                        press=".onEditCoupon"
+                                        class="sapUiTinyMarginBegin"/>
+
+                                    <Button
+                                        icon="sap-icon://activate"
+                                        tooltip="Enable / Disable"
+                                        press=".onToggleCoupon"
+                                        class="sapUiTinyMarginBegin"/>
+
+                                    <Button
+                                        icon="sap-icon://delete"
+                                        tooltip="Delete"
+                                        press=".onDeleteCoupon"
+                                        class="sapUiTinyMarginBegin"/>
+                                </HBox>
+
+                            </cells>
+
+                        </ColumnListItem>
+                    </items>
+
+                </Table>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

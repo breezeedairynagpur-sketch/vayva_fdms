@@ -1,0 +1,116 @@
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.manager.ManagerDeliveryPersons"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <VBox class="sapUiContentPadding" width="100%">
+
+        <Title
+            text="Delivery Persons"
+            level="H1"/>
+
+        <Text
+            text="Review delivery workload and COD reconciliation."
+            class="managerSubtitle"/>
+
+        <Toolbar class="sectionToolbar  sapUiContentPadding">
+            <ToolbarSpacer/>
+
+            <SegmentedButton
+                selectedKey="{delivery>/period}"
+                selectionChange="onDeliveryPeriodChange">
+
+                <items>
+                    <SegmentedButtonItem
+                        key="today"
+                        text="Today"/>
+
+                    <SegmentedButtonItem
+                        key="7days"
+                        text="7 Days"/>
+
+                    <SegmentedButtonItem
+                        key="month"
+                        text="1 Month"/>
+                </items>
+            </SegmentedButton>
+
+            <Button
+                icon="sap-icon://refresh"
+                tooltip="Refresh"
+                press="onRefreshDeliveryPersons"/>
+        </Toolbar>
+
+      <Table
+    id="deliveryPersonsTable"
+    items="{delivery>/deliveryPersons}"
+    growing="true"
+    growingThreshold="20"
+    busy="{delivery>/loading}"
+    class="managerTable sapUiContentPadding"
+    width="100%">
+
+    <columns>
+        <Column><Text text="ID"/></Column>
+        <Column><Text text="Delivery Person"/></Column>
+        <Column><Text text="Phone"/></Column>
+        <Column><Text text="Assigned"/></Column>
+        <Column><Text text="Accepted"/></Column>
+        <Column><Text text="Out for Delivery"/></Column>
+        <Column><Text text="Delivered"/></Column>
+        <Column><Text text="Total COD"/></Column>
+        <Column><Text text="With Person"/></Column>
+        <Column><Text text="Handed Over"/></Column>
+        <Column><Text text="Not Collected"/></Column>
+        <Column><Text text="Action"/></Column>
+    </columns>
+
+    <items>
+        <ColumnListItem>
+            <cells>
+                <Text text="{delivery>delivery_person_id}"/>
+
+                <ObjectIdentifier
+                    title="{delivery>delivery_person_name}"
+                    text="{delivery>person_status}"/>
+
+                <Text text="{delivery>phone}"/>
+
+                <ObjectNumber number="{delivery>assigned}"/>
+
+                <ObjectNumber number="{delivery>accepted}"/>
+
+                <ObjectNumber number="{delivery>out_for_delivery}"/>
+
+                <ObjectNumber number="{delivery>delivered}"/>
+
+                <ObjectNumber
+                    number="{delivery>total_cod}"
+                    unit="INR"/>
+
+                <ObjectNumber
+                    number="{delivery>with_person}"
+                    unit="INR"/>
+
+                <ObjectNumber
+                    number="{delivery>handed_over}"
+                    unit="INR"/>
+
+                <ObjectNumber
+                    number="{delivery>not_collected}"
+                    unit="INR"/>
+
+                <Button
+                    text="View"
+                    icon="sap-icon://display"
+                    type="Emphasized"
+                    press="onOpenDeliveryPersonDetail"/>
+            </cells>
+        </ColumnListItem>
+    </items>
+</Table>
+
+    </VBox>
+
+</mvc:View>

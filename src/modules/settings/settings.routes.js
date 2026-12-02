@@ -6,6 +6,8 @@ const settingsController = require("./settings.controller");
 
 // GET all settings
 router.get("/", settingsController.getAppSettings);
+// GET homepage master data
+router.get( "/homepage-master-data",  settingsController.getHomePageMasterDataDetails);
 
 // GET setting by ID
 router.get("/:id", settingsController.getAppSettingById);
@@ -18,5 +20,6 @@ router.put("/:id", settingsController.updateAppSetting);
 
 // DELETE setting
 router.delete("/:id", settingsController.deleteAppSetting);
+
 
 module.exports = router;

@@ -1,0 +1,316 @@
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.admin.AdminDeliveryPersonDetails"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout">
+
+    <Page
+        title="Delivery Person Details"
+        showNavButton="true"
+        navButtonPress=".onNavBack">
+
+        <content>
+
+            <VBox class="sapUiResponsiveContentPadding">
+
+                <!-- PROFILE -->
+
+                <HBox
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                    wrap="Wrap">
+
+                    <VBox>
+                        <Title
+                            text="{deliveryDetail>/profile/fullName}"
+                            level="H2"/>
+
+                        <Text
+                            text="Delivery Person ID: {deliveryDetail>/profile/id}"/>
+
+                        <Text
+                            text="Mobile: {deliveryDetail>/profile/mobile}"/>
+
+                        <ObjectStatus
+                            text="{deliveryDetail>/profile/status}"
+                            state="{deliveryDetail>/profile/statusState}"/>
+                    </VBox>
+
+                    <Button
+                        icon="sap-icon://refresh"
+                        text="Refresh"
+                        press=".onRefresh"/>
+                </HBox>
+
+                <!-- PERFORMANCE -->
+
+                <Title
+                    text="Delivery Performance"
+                    level="H3"
+                    class="sapUiMediumMarginTop"/>
+
+                <l:Grid defaultSpan="XL4 L4 M6 S6">
+
+                    <VBox class="dashboardKpiCard">
+                        <Label text="Total Assigned"/>
+                        <ObjectNumber
+                            number="{deliveryDetail>/performance/totalAssigned}"/>
+                    </VBox>
+
+                    <VBox class="dashboardKpiCard">
+                        <Label text="Accepted"/>
+                        <ObjectNumber
+                            number="{deliveryDetail>/performance/accepted}"
+                            state="Information"/>
+                    </VBox>
+
+                    <VBox class="dashboardKpiCard">
+                        <Label text="Out for Delivery"/>
+                        <ObjectNumber
+                            number="{deliveryDetail>/performance/outForDelivery}"
+                            state="Information"/>
+                    </VBox>
+
+                    <VBox class="dashboardKpiCard">
+                        <Label text="Delivered"/>
+                        <ObjectNumber
+                            number="{deliveryDetail>/performance/delivered}"
+                            state="Success"/>
+                    </VBox>
+
+                    <VBox class="dashboardKpiCard">
+                        <Label text="Failed"/>
+                        <ObjectNumber
+                            number="{deliveryDetail>/performance/failed}"
+                            state="Warning"/>
+                    </VBox>
+
+                    <VBox class="dashboardKpiCard">
+                        <Label text="Returned"/>
+                        <ObjectNumber
+                            number="{deliveryDetail>/performance/returned}"
+                            state="Error"/>
+                    </VBox>
+
+                </l:Grid>
+
+                <!-- COD -->
+
+                <Title
+                    text="COD Collection Summary"
+                    level="H3"
+                    class="sapUiMediumMarginTop"/>
+
+                <l:Grid defaultSpan="XL4 L4 M6 S6">
+
+                    <VBox class="dashboardKpiCard">
+                        <Label text="Total COD"/>
+                        <ObjectNumber
+                            number="{deliveryDetail>/codSummary/totalCOD}"
+                            unit="₹"/>
+                    </VBox>
+
+                    <VBox class="dashboardKpiCard">
+                        <Label text="Collected"/>
+                        <ObjectNumber
+                            number="{deliveryDetail>/codSummary/collected}"
+                            unit="₹"
+                            state="Success"/>
+                    </VBox>
+
+                    <VBox class="dashboardKpiCard">
+                        <Label text="Cash With Person"/>
+                        <ObjectNumber
+                            number="{deliveryDetail>/codSummary/cashWithPerson}"
+                            unit="₹"
+                            state="Warning"/>
+                    </VBox>
+
+                    <VBox class="dashboardKpiCard">
+                        <Label text="Handed Over"/>
+                        <ObjectNumber
+                            number="{deliveryDetail>/codSummary/handedOver}"
+                            unit="₹"
+                            state="Success"/>
+                    </VBox>
+
+                    <VBox class="dashboardKpiCard">
+                        <Label text="Not Collected"/>
+                        <ObjectNumber
+                            number="{deliveryDetail>/codSummary/notCollected}"
+                            unit="₹"
+                            state="Error"/>
+                    </VBox>
+
+                </l:Grid>
+
+                <!-- ASSIGNED ORDERS -->
+
+                <Title
+                    text="Assigned Orders"
+                    level="H3"
+                    class="sapUiMediumMarginTop"/>
+
+                <Table
+                    items="{deliveryDetail>/assignedOrders}"
+                    growing="true"
+                    growingThreshold="10">
+
+                    <columns>
+
+                        <Column>
+                            <Text text="Order"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Customer"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Phone"/>
+                        </Column>
+
+                        <Column hAlign="End">
+                            <Text text="Amount"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Payment"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Order Status"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Assignment"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Assigned By"/>
+                        </Column>
+
+                    </columns>
+
+                    <items>
+
+                        <ColumnListItem
+                            type="Active"
+                            press=".onViewOrderDetails">
+
+                            <cells>
+
+                                <Text
+                                    text="{deliveryDetail>order_number}"/>
+
+                                <Text
+                                    text="{deliveryDetail>customerName}"/>
+
+                                <Text
+                                    text="{deliveryDetail>contact_mobile}"/>
+
+                                <ObjectNumber
+                                    number="{deliveryDetail>grand_total}"
+                                    unit="₹"/>
+
+                                <Text
+                                    text="{deliveryDetail>payment_method}"/>
+
+                                <ObjectStatus
+                                    text="{deliveryDetail>order_status}"
+                                    state="{deliveryDetail>orderState}"/>
+
+                                <ObjectStatus
+                                    text="{deliveryDetail>assignment_status}"/>
+
+                                <Text
+                                    text="{deliveryDetail>assignedByName}"/>
+
+                            </cells>
+
+                        </ColumnListItem>
+
+                    </items>
+
+                </Table>
+
+                <!-- DELIVERY HISTORY -->
+
+                <Title
+                    text="Delivery History"
+                    level="H3"
+                    class="sapUiMediumMarginTop"/>
+
+                <Table
+                    items="{deliveryDetail>/deliveryHistory}"
+                    growing="true"
+                    growingThreshold="15">
+
+                    <columns>
+
+                        <Column>
+                            <Text text="Order ID"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Event"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Attempt"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Failure Reason"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Remarks"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Event Date"/>
+                        </Column>
+
+                    </columns>
+
+                    <items>
+
+                        <ColumnListItem>
+
+                            <cells>
+
+                                <Text
+                                    text="{deliveryDetail>order_id}"/>
+
+                                <Text
+                                    text="{deliveryDetail>event_type}"/>
+
+                                <Text
+                                    text="{deliveryDetail>attempt_number}"/>
+
+                                <Text
+                                    text="{deliveryDetail>failure_reason}"/>
+
+                                <Text
+                                    text="{deliveryDetail>remarks}"/>
+
+                                <Text
+                                    text="{deliveryDetail>event_time}"/>
+
+                            </cells>
+
+                        </ColumnListItem>
+
+                    </items>
+
+                </Table>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

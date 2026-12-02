@@ -1,0 +1,92 @@
+
+<Dialog
+    xmlns="sap.m"
+    title="Employee Profile"
+    contentWidth="650px"
+    stretchOnPhone="true">
+
+    <content>
+
+        <VBox class="sapUiMediumMargin" width="100%">
+
+            <Title
+                text="{employee>/selectedEmployee/full_name}"
+                level="H2"/>
+
+            <ObjectStatus
+                text="{employee>/selectedEmployee/display_status}"
+                class="sapUiSmallMarginBottom"/>
+
+            <Title text="Personal Information" level="H4"/>
+
+            <Label text="Employee Code"/>
+            <Text text="{employee>/selectedEmployee/employee_code}"/>
+
+            <Label text="Mobile"/>
+            <Text text="{employee>/selectedEmployee/mobile}"/>
+
+            <Label text="Email"/>
+            <Text text="{employee>/selectedEmployee/email}"/>
+
+            <Label text="Alternate Mobile"/>
+            <Text text="{employee>/selectedEmployee/alternate_mobile}"/>
+
+            <Label text="Address"/>
+            <Text
+                text="{employee>/selectedEmployee/address}"
+                wrapping="true"/>
+
+            <Title
+                text="Employment"
+                level="H4"
+                class="sapUiMediumMarginTop"/>
+
+            <Label text="Role"/>
+            <Text text="{employee>/selectedEmployee/employee_role}"/>
+
+            <Label text="Designation"/>
+            <Text text="{employee>/selectedEmployee/designation}"/>
+
+            <Label text="Department"/>
+            <Text text="{employee>/selectedEmployee/department}"/>
+
+            <Label text="Joining Date"/>
+            <Text text="{employee>/selectedEmployee/joining_date}"/>
+
+            <Label text="Salary"/>
+            <Text text="{employee>/selectedEmployee/salary}"/>
+
+            <Label text="Employment Status"/>
+            <Text text="{employee>/selectedEmployee/employment_status}"/>
+
+            <Title
+                text="Account Information"
+                level="H4"
+                class="sapUiMediumMarginTop"/>
+
+            <Label text="User Role"/>
+            <Text text="{employee>/selectedEmployee/user_role}"/>
+
+            <Label text="Account Status"/>
+            <Text text="{employee>/selectedEmployee/user_status}"/>
+
+            <Label text="Account Type"/>
+            <Text text="{employee>/selectedEmployee/account_type}"/>
+
+            <Label text="Last Login"/>
+            <Text text="{employee>/selectedEmployee/auth_last_login}"/>
+
+            <Label text="Created At"/>
+            <Text text="{employee>/selectedEmployee/created_at}"/>
+
+        </VBox>
+
+    </content>
+
+    <endButton>
+        <Button
+            text="Close"
+            press=".onCloseDetails"/>
+    </endButton>
+
+</Dialog>

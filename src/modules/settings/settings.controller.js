@@ -95,10 +95,31 @@ const deleteAppSetting = async (req, res) => {
     }
 };
 
+// GET homepage master data
+const getHomePageMasterDataDetails = async (req, res) => {
+    try {
+        const result = await settingsService.getHomePageMasterDataDetails();
+
+        return res.status(200).json({
+            success: true,
+            message: "Homepage master data fetched successfully",
+            data: result
+        });
+
+    } catch (error) {
+        console.error("Homepage Master Data Error:", error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to fetch homepage master data"
+        });
+    }
+};
 module.exports = {
     getAppSettings,
     getAppSettingById,
     createAppSetting,
     updateAppSetting,
-    deleteAppSetting
+    deleteAppSetting,
+    getHomePageMasterDataDetails
 };

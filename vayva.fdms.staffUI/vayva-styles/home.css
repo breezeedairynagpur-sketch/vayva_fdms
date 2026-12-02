@@ -1,0 +1,26 @@
+.homeBrand {
+    display: flex;
+    align-items: center;
+}
+
+.homeBrandLogo {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .homeBrandLogo {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+/* Laptop and desktop */
+@media (min-width: 1024px) {
+    .homeBrandLogo {
+        width: 120px;
+        height: 120px;
+    }
+}

@@ -1,0 +1,309 @@
+
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+
+    <Dialog
+        id="assignedOrderDetailsDialog"
+        title="Order Details"
+        contentWidth="60rem"
+        contentHeight="85%"
+        resizable="true"
+        draggable="true"
+        stretchOnPhone="true">
+
+        <content>
+
+            <VBox class="sapUiMediumMargin" width="96%">
+
+                <!-- ORDER HEADER -->
+
+                <HBox
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                    wrap="Wrap">
+
+                    <VBox>
+                        <Title
+                            text="{detail>/order_number}"
+                            level="H2"/>
+
+                        <Text
+                            text="{detail>/orderDate}"/>
+
+                        <Text text="Assigned Delivery Order"/>
+                    </VBox>
+
+                    <ObjectStatus
+                        text="{detail>/orderStatus}"
+                        state="{detail>/statusState}"/>
+                </HBox>
+
+                <Toolbar class="sapUiMediumMarginTop">
+                    <Title text="Customer Information" level="H3"/>
+                </Toolbar>
+
+                <Panel>
+                    <VBox class="sapUiSmallMargin">
+
+                        <ObjectIdentifier
+                            title="{detail>/customerName}"
+                            text="{detail>/customerPhone}"/>
+
+                        <Label text="Alternative Phone"/>
+                        <Text text="{detail>/alternatePhone}"/>
+
+                    </VBox>
+                </Panel>
+
+                <!-- DELIVERY ADDRESS -->
+
+                <Toolbar>
+                    <Title text="Delivery Address" level="H3"/>
+                </Toolbar>
+
+                <Panel>
+                    <VBox class="sapUiSmallMargin">
+
+                        <Text
+                            text="{detail>/deliveryAddress}"
+                            wrapping="true"/>
+
+                        <Text
+                            text="{detail>/landmark}"
+                            wrapping="true"/>
+
+                        <Text
+                            text="{detail>/city}"/>
+
+                        <Text
+                            text="{detail>/state}"/>
+
+                        <Text
+                            text="{detail>/pincode}"/>
+
+                        <Text
+                            text="{detail>/country}"/>
+
+                        <Button
+                            text="Get Directions"
+                            icon="sap-icon://map"
+                            type="Emphasized"
+                            press=".onGetDirections"
+                            class="sapUiSmallMarginTop"/>
+
+                    </VBox>
+                </Panel>
+
+               
+
+                <!-- PAYMENT -->
+
+                <Toolbar>
+                    <Title text="Payment Information" level="H3"/>
+                </Toolbar>
+
+                <Panel>
+                    <VBox class="sapUiSmallMargin">
+
+                        <HBox justifyContent="SpaceBetween">
+                            <Text text="Payment Method"/>
+                            <ObjectStatus
+                                text="{detail>/paymentMethod}"/>
+                        </HBox>
+
+                        <HBox justifyContent="SpaceBetween">
+                            <Text text="Payment Status"/>
+                            <ObjectStatus
+                                text="{detail>/paymentStatus}"
+                                state="Success"/>
+                        </HBox>
+
+                        <HBox justifyContent="SpaceBetween">
+                            <Text text="Subtotal"/>
+                            <ObjectNumber
+                                number="{detail>/subtotal}"
+                                unit="INR"/>
+                        </HBox>
+
+                        <HBox justifyContent="SpaceBetween">
+                            <Text text="Discount"/>
+                            <ObjectNumber
+                                number="{detail>/discount}"
+                                unit="INR"/>
+                        </HBox>
+
+                        <HBox justifyContent="SpaceBetween">
+                            <Text text="Delivery Charge"/>
+                            <ObjectNumber
+                                number="{detail>/deliveryCharge}"
+                                unit="INR"/>
+                        </HBox>
+
+                        <HBox justifyContent="SpaceBetween">
+                            <Text text="COD Amount"/>
+                            <ObjectNumber
+                                number="{detail>/codAmount}"
+                                unit="INR"/>
+                        </HBox>
+
+                        <HBox justifyContent="SpaceBetween">
+                            <Text text="Paid Amount"/>
+                            <ObjectNumber
+                                number="{detail>/paidAmount}"
+                                unit="INR"/>
+                        </HBox>
+
+                        <HBox justifyContent="SpaceBetween">
+                            <Text text="Pending Amount"/>
+                            <ObjectNumber
+                                number="{detail>/pendingAmount}"
+                                unit="INR"/>
+                        </HBox>
+
+                        <Toolbar>
+                            <Title text="Grand Total" level="H3"/>
+                            <ToolbarSpacer/>
+                            <ObjectNumber
+                                number="{detail>/totalAmount}"
+                                unit="INR"
+                                emphasized="true"/>
+                        </Toolbar>
+
+                    </VBox>
+                </Panel>
+
+                <!-- CUSTOMER INSTRUCTIONS -->
+
+                <Toolbar>
+                    <Title text="Delivery Instructions" level="H3"/>
+                </Toolbar>
+
+                <Panel>
+                    <VBox class="sapUiSmallMargin">
+                        <Text
+                            text="{detail>/remarks}"
+                            wrapping="true"/>
+                    </VBox>
+                </Panel>
+
+                <!-- DELIVERY ACTIONS -->
+
+                <Toolbar class="sapUiMediumMarginTop">
+                    <Title text="Delivery Actions" level="H3"/>
+                </Toolbar>
+
+                <Panel>
+                    <VBox class="sapUiMediumMargin" alignItems="Stretch">
+
+                        <ObjectStatus
+                            text="{detail>/orderStatus}"
+                            state="{detail>/statusState}"
+                            class="sapUiSmallMarginBottom"/>
+
+                        <!-- ASSIGNED -->
+
+                        <Button
+                            text="Accept Order"
+                            icon="sap-icon://accept"
+                            type="Accept"
+                            visible="{detail>/showAccept}"
+                            press=".onDetailAcceptOrder"
+                            class="sapUiSmallMarginBottom"/>
+
+                        <!-- ACCEPTED -->
+
+                        <Button
+                            text="Pickup Order"
+                            icon="sap-icon://shipping-status"
+                            type="Emphasized"
+                            visible="{detail>/showPickup}"
+                            press=".onDetailPickupOrder"
+                            class="sapUiSmallMarginBottom"/>
+
+                        <!-- PICKED UP -->
+
+                        <Button
+                            text="Out for Delivery"
+                            icon="sap-icon://locate-me"
+                            type="Emphasized"
+                            visible="{detail>/showOutForDelivery}"
+                            press=".onDetailOutForDelivery"
+                            class="sapUiSmallMarginBottom"/>
+
+                        <!-- OUT FOR DELIVERY -->
+
+                        <!-- <Button
+                            text="Mark Delivered"
+                            icon="sap-icon://complete"
+                            type="Accept"
+                            visible="{detail>/showDelivered}"
+                            press=".onDetailDelivered"
+                            class="sapUiSmallMarginBottom"/> -->
+<Button
+    text="{= ${detail>/payment_method} === 'cod' ? 'Amount Received and Delivered' : 'Mark Delivered' }"
+    icon="sap-icon://complete"
+    type="Accept"
+    visible="{detail>/showDelivered}"
+    press=".onDetailDelivered"
+    class="sapUiSmallMarginBottom"/>
+                        <Button
+                            text="Delivery Attempted"
+                            icon="sap-icon://warning"
+                            type="Attention"
+                            visible="{detail>/showDeliveryAttempted}"
+                            press=".onDetailDeliveryAttempted"
+                            class="sapUiSmallMarginBottom"/>
+
+                        <!-- DELIVERY ATTEMPTED -->
+
+                        <Button
+                            text="Reschedule Delivery"
+                            icon="sap-icon://appointment-2"
+                            type="Emphasized"
+                            visible="{detail>/showReschedule}"
+                            press=".onDetailReschedule"
+                            class="sapUiSmallMarginBottom"/>
+
+                        <Button
+                            text="Initiate Return"
+                            icon="sap-icon://undo"
+                            type="Reject"
+                            visible="{detail>/showInitiateReturn}"
+                            press=".onDetailInitiateReturn"
+                            class="sapUiSmallMarginBottom"/>
+
+                        <!-- RETURN INITIATED -->
+
+                        <Button
+                            text="Mark Returned"
+                            icon="sap-icon://undo"
+                            type="Reject"
+                            visible="{detail>/showMarkReturned}"
+                            press=".onDetailMarkReturned"
+                            class="sapUiSmallMarginBottom"/>
+
+                        <!-- COMPLETED -->
+
+                        <ObjectStatus
+                            text="Delivery process completed"
+                            state="Success"
+                            visible="{= ${detail>/orderStatus} === 'delivered' || ${detail>/orderStatus} === 'returned' }"/>
+
+                    </VBox>
+                </Panel>
+
+            </VBox>
+
+        </content>
+
+        <beginButton>
+            <Button
+                text="Close"
+                icon="sap-icon://decline"
+                press=".onCloseOrderDetails"/>
+        </beginButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

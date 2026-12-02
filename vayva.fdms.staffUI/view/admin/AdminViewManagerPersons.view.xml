@@ -1,0 +1,146 @@
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.admin.AdminViewManagerPersons"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        title="Manager Persons"
+        showNavButton="true"
+        navButtonPress=".onNavBack">
+
+        <content>
+
+            <VBox class="sapUiResponsiveContentPadding">
+
+                <HBox
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                    wrap="Wrap">
+
+                    <VBox>
+                        <Title text="Managers" level="H2"/>
+                        <Text text="Monitor manager operations, orders and COD handovers."/>
+                    </VBox>
+
+                    <Button
+                        icon="sap-icon://refresh"
+                        text="Refresh"
+                        press=".onRefresh"/>
+                </HBox>
+
+                <SearchField
+                    placeholder="Search manager"
+                    liveChange=".onSearch"
+                    class="sapUiSmallMarginTop"/>
+
+                <Table
+                    id="managerPersonsTable"
+                    items="{managerPersons>/items}"
+                    growing="true"
+                    growingThreshold="20"
+                    class="sapUiSmallMarginTop">
+
+                    <columns>
+
+                        <Column>
+                            <Text text="Manager"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Mobile"/>
+                        </Column>
+
+                        <Column hAlign="Center">
+                            <Text text="Assigned Orders"/>
+                        </Column>
+
+                        <Column hAlign="Center">
+                            <Text text="Confirmed"/>
+                        </Column>
+
+                        <Column hAlign="Center">
+                            <Text text="Out for Delivery"/>
+                        </Column>
+
+                        <Column hAlign="Center">
+                            <Text text="Delivered"/>
+                        </Column>
+
+                        <Column hAlign="End">
+                            <Text text="Pending Handover"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Status"/>
+                        </Column>
+
+                        <Column hAlign="Center">
+                            <Text text="Action"/>
+                        </Column>
+
+                    </columns>
+
+                    <items>
+
+                        <ColumnListItem
+                            type="Active"
+                            press=".onViewManager">
+
+                            <cells>
+
+                                <VBox>
+                                    <Text
+                                        text="{managerPersons>fullName}"/>
+
+                                    <Text
+                                        text="ID: {managerPersons>id}"
+                                        class="sapUiTinyMarginTop"/>
+                                </VBox>
+
+                                <Text
+                                    text="{managerPersons>mobile}"/>
+
+                                <ObjectNumber
+                                    number="{managerPersons>assignedOrders}"/>
+
+                                <ObjectNumber
+                                    number="{managerPersons>confirmedOrders}"/>
+
+                                <ObjectNumber
+                                    number="{managerPersons>outForDelivery}"
+                                    state="Information"/>
+
+                                <ObjectNumber
+                                    number="{managerPersons>deliveredOrders}"
+                                    state="Success"/>
+
+                                <ObjectNumber
+                                    number="{managerPersons>pendingCODHandover}"
+                                    unit="₹"
+                                    state="Warning"/>
+
+                                <ObjectStatus
+                                    text="{managerPersons>status}"
+                                    state="{managerPersons>statusState}"/>
+
+                                <Button
+                                    icon="sap-icon://detail-view"
+                                    tooltip="View Manager"
+                                    press=".onViewManager"/>
+
+                            </cells>
+
+                        </ColumnListItem>
+
+                    </items>
+
+                </Table>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

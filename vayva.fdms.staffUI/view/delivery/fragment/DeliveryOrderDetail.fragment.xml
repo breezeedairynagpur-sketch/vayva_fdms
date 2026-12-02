@@ -1,0 +1,121 @@
+
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        id="deliveryOrderDetailDialog"
+        title="Delivery Order Details"
+        contentWidth="700px"
+        contentHeight="75%"
+        resizable="true"
+        draggable="true">
+
+        <content>
+            <VBox class="sapUiMediumMargin" gap="12px">
+
+                <ObjectHeader
+                    title="{detail>/orderId}"
+                    intro="{detail>/deliveryOrderId}"
+                    number="{detail>/totalAmount}"
+                    numberUnit="INR">
+                    <statuses>
+                        <ObjectStatus
+                            text="{detail>/deliveryStatus}"
+                            state="{detail>/deliveryStatusState}"/>
+                    </statuses>
+                </ObjectHeader>
+
+                <Panel headerText="Customer Details">
+                    <VBox class="sapUiSmallMargin" gap="6px">
+                        <Label text="Customer"/>
+                        <Text text="{detail>/customerName}"/>
+
+                        <Label text="Phone"/>
+                        <Text text="{detail>/customerPhone}"/>
+
+                        <Label text="Delivery Address"/>
+                        <Text text="{detail>/deliveryAddress}"/>
+                    </VBox>
+                </Panel>
+
+                <Panel headerText="Order Items">
+                    <Table items="{detail>/items}">
+                        <columns>
+                            <Column><Text text="Product"/></Column>
+                            <Column><Text text="Quantity"/></Column>
+                            <Column><Text text="Price"/></Column>
+                            <Column><Text text="Total"/></Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{detail>productName}"/>
+                                    <Text text="{detail>quantity}"/>
+                                    <ObjectNumber number="{detail>price}" unit="₹"/>
+                                    <ObjectNumber number="{detail>total}" unit="₹"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </Panel>
+
+                <Panel headerText="Payment Details">
+                    <VBox class="sapUiSmallMargin" gap="6px">
+                        <Label text="Subtotal"/>
+                        <ObjectNumber number="{detail>/subtotal}" unit="₹"/>
+
+                        <Label text="Delivery Fee"/>
+                        <ObjectNumber number="{detail>/deliveryFee}" unit="₹"/>
+
+                        <Label text="Total Amount"/>
+                        <ObjectNumber number="{detail>/totalAmount}" unit="₹"/>
+
+                        <Label text="Payment Method"/>
+                        <ObjectStatus text="{detail>/paymentMethod}"/>
+
+                        <Label text="Payment Status"/>
+                        <ObjectStatus text="{detail>/paymentStatus}"/>
+
+                        <Label text="COD Status"/>
+                        <ObjectStatus text="{detail>/codStatus}"/>
+
+                        <Label text="COD Amount"/>
+                        <ObjectNumber number="{detail>/codAmount}" unit="₹"/>
+                    </VBox>
+                </Panel>
+
+                <Panel headerText="Delivery Information">
+                    <VBox class="sapUiSmallMargin" gap="6px">
+                        <Label text="Accepted At"/>
+                        <Text text="{detail>/acceptedAt}"/>
+
+                        <Label text="Out for Delivery At"/>
+                        <Text text="{detail>/outForDeliveryAt}"/>
+
+                        <Label text="Delivered At"/>
+                        <Text text="{detail>/deliveredAt}"/>
+
+                        <Label text="Delay Reason"/>
+                        <Text text="{detail>/delayReason}"/>
+
+                        <Label text="Failed Reason"/>
+                        <Text text="{detail>/failedReason}"/>
+
+                        <Label text="Return Reason"/>
+                        <Text text="{detail>/returnReason}"/>
+
+                        <Label text="Delivery Notes"/>
+                        <Text text="{detail>/deliveryNotes}"/>
+                    </VBox>
+                </Panel>
+
+            </VBox>
+        </content>
+
+        <beginButton>
+            <Button text="Close" press=".onCloseOrderDetail"/>
+        </beginButton>
+
+    </Dialog>
+</core:FragmentDefinition>

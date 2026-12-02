@@ -1,0 +1,141 @@
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.manager.Home"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout">
+
+    <Page showHeader="false" class="sapUiContentPadding">
+
+        <VBox class="sapUiResponsiveContentPadding">
+
+            <HBox
+                justifyContent="SpaceBetween"
+                alignItems="Center"
+                wrap="Wrap">
+
+                <VBox>
+                    <Title text="Welcome to Your Dashboard!" level="H2"/>
+                    <Text text="Monitor orders, delivery operations, inventory and collections."/>
+                </VBox>
+
+                <Button
+                    icon="sap-icon://refresh"
+                    text="Refresh"
+                    press=".onRefresh"/>
+            </HBox>
+
+            <!-- ORDER OVERVIEW -->
+
+            <Title
+                text="Order Overview"
+                level="H3"
+                class="sapUiMediumMarginTop"/>
+
+            <l:Grid defaultSpan="XL3 L3 M6 S6">
+
+                <VBox class="dashboardKpiCard">
+                    <Label text="Total Orders"/>
+                    <ObjectNumber number="{managerDashboard>/orderOverview/totalOrders}"/>
+                    <Text text="All orders"/>
+                </VBox>
+
+                <VBox class="dashboardKpiCard">
+                    <Label text="Active Orders"/>
+                    <ObjectNumber
+                        number="{managerDashboard>/orderOverview/activeOrders}"
+                        state="Information"/>
+                    <Text text="In progress"/>
+                </VBox>
+
+                <VBox class="dashboardKpiCard">
+                    <Label text="Pending Confirmation"/>
+                    <ObjectNumber
+                        number="{managerDashboard>/orderOverview/pendingConfirmation}"
+                        state="Warning"/>
+                    <Text text="Needs attention"/>
+                </VBox>
+
+                <VBox class="dashboardKpiCard">
+                    <Label text="Confirmed Orders"/>
+                    <ObjectNumber
+                        number="{managerDashboard>/orderOverview/confirmedOrders}"/>
+                    <Text text="Confirmed"/>
+                </VBox>
+
+                <VBox class="dashboardKpiCard">
+                    <Label text="Out for Delivery"/>
+                    <ObjectNumber
+                        number="{managerDashboard>/orderOverview/outForDelivery}"
+                        state="Information"/>
+                    <Text text="On the way"/>
+                </VBox>
+
+                <VBox class="dashboardKpiCard">
+                    <Label text="Delivered Orders"/>
+                    <ObjectNumber
+                        number="{managerDashboard>/orderOverview/deliveredOrders}"
+                        state="Success"/>
+                    <Text text="Completed"/>
+                </VBox>
+
+                <VBox class="dashboardKpiCard">
+                    <Label text="Returned Orders"/>
+                    <ObjectNumber
+                        number="{managerDashboard>/orderOverview/returnedOrders}"
+                        state="Error"/>
+                    <Text text="Returned"/>
+                </VBox>
+
+            </l:Grid>
+
+            <!-- PAYMENT OVERVIEW -->
+
+            <Title
+                text="Payment Overview"
+                level="H3"
+                class="sapUiMediumMarginTop"/>
+
+            <l:Grid defaultSpan="XL3 L3 M6 S6">
+
+                <VBox class="dashboardKpiCard">
+                    <Label text="Total Payment Received"/>
+                    <ObjectNumber
+                        number="{managerDashboard>/paymentOverview/totalPaymentReceived}"
+                        unit="₹"
+                        state="Success"/>
+                    <Text text="All payment modes"/>
+                </VBox>
+
+                <VBox class="dashboardKpiCard">
+                    <Label text="Online Payments"/>
+                    <ObjectNumber
+                        number="{managerDashboard>/paymentOverview/onlinePayments}"
+                        unit="₹"/>
+                    <Text text="Online collections"/>
+                </VBox>
+
+                <VBox class="dashboardKpiCard">
+                    <Label text="COD Collected"/>
+                    <ObjectNumber
+                        number="{managerDashboard>/paymentOverview/codCollected}"
+                        unit="₹"/>
+                    <Text text="Cash on delivery"/>
+                </VBox>
+
+                <VBox class="dashboardKpiCard">
+                    <Label text="Pending Admin Handover"/>
+                    <ObjectNumber
+                        number="{managerDashboard>/paymentOverview/pendingAdminHandover}"
+                        unit="₹"
+                        state="Warning"/>
+                    <Text text="Requires settlement"/>
+                </VBox>
+
+            </l:Grid>
+
+        </VBox>
+
+    </Page>
+
+</mvc:View>

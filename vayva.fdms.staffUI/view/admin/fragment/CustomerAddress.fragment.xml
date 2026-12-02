@@ -1,0 +1,123 @@
+
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        title="Manage Customer Addresses"
+        contentWidth="750px"
+        contentHeight="80%"
+        resizable="true"
+        draggable="true">
+
+        <content>
+            <VBox class="sapUiSmallMargin">
+
+                <HBox justifyContent="SpaceBetween" alignItems="Center">
+                    <Title text="Saved Addresses" level="H3"/>
+
+                    <Button
+                        text="Add Address"
+                        icon="sap-icon://add"
+                        type="Emphasized"
+                        press="onAddAddress"/>
+                </HBox>
+
+                <List
+                    items="{addresses>/}"
+                    growing="true"
+                    growingThreshold="10">
+
+                    <CustomListItem>
+                        <VBox class="sapUiSmallMargin">
+
+                            <HBox
+                                justifyContent="SpaceBetween"
+                                alignItems="Center"
+                                wrap="Wrap">
+
+                                <Title
+                                    text="{addresses>address_type}"
+                                    level="H4"/>
+
+                                <ObjectStatus
+                                    text="Default Address"
+                                    state="Success"
+                                    visible="{addresses>is_default}"/>
+
+                            </HBox>
+
+                            <Text text="{addresses>contact_name}"/>
+                            <Text text="{addresses>contact_mobile}"/>
+
+                            <Text
+                                text="{addresses>address_line1}"
+                                wrapping="true"/>
+
+                            <Text
+                                text="{addresses>address_line2}"
+                                wrapping="true"/>
+
+                            <Text text="{addresses>landmark}"/>
+
+                            <Text
+                                text="{addresses>city} - {addresses>pincode}"/>
+
+                            <Text text="{addresses>state}"/>
+                            <Text text="{addresses>country}"/>
+
+                            <HBox
+                                alignItems="Center"
+                                wrap="Wrap"
+                                class="sapUiSmallMarginTop">
+
+                                <Button
+                                    text="Edit"
+                                    icon="sap-icon://edit"
+                                    type="Transparent"
+                                    press="onEditAddress"/>
+
+                                <Button
+                                    text="Set Default"
+                                    icon="sap-icon://accept"
+                                    type="Transparent"
+                                    press="onSetDefaultAddress"
+                                    enabled="{= !${addresses>is_default} &amp;&amp; ${addresses>status} === 1 }"/>
+
+                                <Button
+                                    text="Disable"
+                                    icon="sap-icon://delete"
+                                    type="Transparent"
+                                    press="onDisableAddress"
+                                    enabled="{= ${addresses>status} === 1 }"/>
+
+                            </HBox>
+
+                            <HBox
+                                alignItems="Center"
+                                class="sapUiSmallMarginTop"
+                                visible="{= !!${addresses>latitude} &amp;&amp; !!${addresses>longitude} }">
+
+                                <Text text="GPS location saved"/>
+                                <Button
+                                    text="Open Map"
+                                    icon="sap-icon://map"
+                                    type="Transparent"
+                                    press="onOpenAddressMap"/>
+
+                            </HBox>
+
+                        </VBox>
+                    </CustomListItem>
+                </List>
+
+            </VBox>
+        </content>
+
+        <endButton>
+            <Button text="Close" press="onCloseAddress"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

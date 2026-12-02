@@ -1,0 +1,126 @@
+
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.admin.AdminCODSettlement"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        title="Admin COD Settlement"
+        showNavButton="true"
+        navButtonPress=".onNavBack">
+
+        <content>
+            <VBox class="sapUiSmallMargin" width="100%">
+
+                <!-- KPI CARDS -->
+                <HBox wrap="Wrap" justifyContent="SpaceBetween">
+
+                    <VBox class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+                        <Title text="Pending Settlements" level="H4"/>
+                        <ObjectNumber
+                            number="{summary>/pendingCount}"
+                            emphasized="true"/>
+                    </VBox>
+
+                    <VBox class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+                        <Title text="Submitted Amount" level="H4"/>
+                        <ObjectNumber
+                            number="{summary>/submittedAmount}"
+                            unit="₹"
+                            emphasized="true"/>
+                    </VBox>
+
+                    <VBox class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+                        <Title text="Received Amount" level="H4"/>
+                        <ObjectNumber
+                            number="{summary>/receivedAmount}"
+                            unit="₹"/>
+                    </VBox>
+
+                </HBox>
+
+                <Toolbar class="sapUiSmallMarginTop">
+                    <Title text="Manager Cash Handover"/>
+                    <ToolbarSpacer/>
+
+                    <Button
+                        text="Refresh"
+                        icon="sap-icon://refresh"
+                        press=".onRefresh"/>
+                </Toolbar>
+
+                <!-- PENDING SETTLEMENT TABLE -->
+                <Table
+                    id="settlementTable"
+                    items="{settlements>/items}"
+                    mode="None"
+                    growing="true"
+                    growingScrollToLoad="true"
+                    noDataText="No manager settlements found">
+
+                    <columns>
+                        <Column>
+                            <Text text="Settlement No"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Manager ID"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Submitted Amount"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Received Amount"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Status"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Submitted At"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Action"/>
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+
+                                <Text text="{settlements>settlement_number}"/>
+
+                                <Text text="{settlements>from_user_id}"/>
+
+                                <ObjectNumber
+                                    number="{settlements>submitted_amount}"
+                                    unit="₹"/>
+
+                                <Text text="{settlements>received_amount}"/>
+
+                                <ObjectStatus
+                                    text="{settlements>settlement_status}"
+                                    state="Warning"/>
+
+                                <Text text="{settlements>submitted_at}"/>
+
+                                <Button
+                                    text="Receive Cash"
+                                    type="Emphasized"
+                                    visible="{settlements>_pending}"
+                                    press=".onReceiveSettlement"/>
+
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

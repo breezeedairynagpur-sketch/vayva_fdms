@@ -1,0 +1,272 @@
+
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.admin.Employees"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        title="Employee Management"
+        showNavButton="true"
+        navButtonPress=".onNavBack">
+
+        <content>
+
+            <VBox class="sapUiSmallMargin" width="100%">
+
+                <!-- KPI -->
+
+                <HBox
+                    wrap="Wrap"
+                    justifyContent="SpaceBetween"
+                    class="sapUiSmallMarginBottom">
+
+                    <VBox class="sapUiTinyMargin">
+                        <Title text="Total Employees" level="H5"/>
+                        <ObjectNumber
+                            number="{employee>/kpi/total_employees}"/>
+                    </VBox>
+
+                    <VBox class="sapUiTinyMargin">
+                        <Title text="Active" level="H5"/>
+                        <ObjectNumber
+                            number="{employee>/kpi/active_employees}"
+                            state="Success"/>
+                    </VBox>
+
+                    <VBox class="sapUiTinyMargin">
+                        <Title text="Inactive" level="H5"/>
+                        <ObjectNumber
+                            number="{employee>/kpi/inactive_employees}"/>
+                    </VBox>
+
+                    <VBox class="sapUiTinyMargin">
+                        <Title text="Blocked" level="H5"/>
+                        <ObjectNumber
+                            number="{employee>/kpi/blocked_employees}"
+                            state="Error"/>
+                    </VBox>
+
+                    <VBox class="sapUiTinyMargin">
+                        <Title text="Terminated" level="H5"/>
+                        <ObjectNumber
+                            number="{employee>/kpi/terminated_employees}"/>
+                    </VBox>
+
+                </HBox>
+
+                <!-- ROLE KPI -->
+
+                <HBox
+                    wrap="Wrap"
+                    justifyContent="SpaceBetween"
+                    class="sapUiSmallMarginBottom">
+
+                    <VBox>
+                        <Label text="Admins"/>
+                        <ObjectNumber number="{employee>/kpi/admins}"/>
+                    </VBox>
+
+                    <VBox>
+                        <Label text="Production"/>
+                        <ObjectNumber number="{employee>/kpi/production}"/>
+                    </VBox>
+
+                    <VBox>
+                        <Label text="Delivery"/>
+                        <ObjectNumber number="{employee>/kpi/delivery}"/>
+                    </VBox>
+
+                    <VBox>
+                        <Label text="Managers"/>
+                        <ObjectNumber number="{employee>/kpi/managers}"/>
+                    </VBox>
+
+                    <VBox>
+                        <Label text="Staff"/>
+                        <ObjectNumber number="{employee>/kpi/staff}"/>
+                    </VBox>
+
+                </HBox>
+
+                <!-- FILTERS -->
+
+                <Toolbar class="sapUiSmallMarginBottom">
+
+                    <SearchField
+                        width="18rem"
+                        placeholder="Search employee..."
+                        liveChange=".onSearch"/>
+
+                    <Select
+                        width="10rem"
+                        selectedKey="{employee>/filters/role}"
+                        change=".onFilterChange">
+
+                        <items>
+                            <core:Item key="all" text="All Roles"/>
+                            <core:Item key="admin" text="Admin"/>
+                            <core:Item key="production" text="Production"/>
+                            <core:Item key="delivery" text="Delivery"/>
+                            <core:Item key="manager" text="Manager"/>
+                            <core:Item key="staff" text="Staff"/>
+                        </items>
+                    </Select>
+
+                    <Select
+                        width="10rem"
+                        selectedKey="{employee>/filters/status}"
+                        change=".onFilterChange">
+
+                        <items>
+                            <core:Item key="all" text="All Status"/>
+                            <core:Item key="active" text="Active"/>
+                            <core:Item key="inactive" text="Inactive"/>
+                            <core:Item key="blocked" text="Blocked"/>
+                            <core:Item key="terminated" text="Terminated"/>
+                        </items>
+                    </Select>
+
+                    <ToolbarSpacer/>
+
+                    <Button
+                        text="Refresh"
+                        icon="sap-icon://refresh"
+                        press=".onRefresh"/>
+
+                    <Button
+                        text="Add Employee"
+                        icon="sap-icon://add"
+                        type="Emphasized"
+                        press=".onCreateEmployee"/>
+
+                </Toolbar>
+
+                <!-- EMPLOYEE TABLE -->
+
+                <Table
+                    id="employeeTable"
+                    items="{employee>/employees}"
+                    growing="true"
+                    growingThreshold="20"
+                    growingScrollToLoad="true"
+                    noDataText="No employees found">
+
+                    <columns>
+
+                        <Column>
+                            <Text text="Employee"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Code"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Mobile"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Role"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Department"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Status"/>
+                        </Column>
+
+                        <Column >
+                            <Text text="Actions"/>
+                            <!-- <hAlign>End</hAlign> -->
+                        </Column>
+
+                    </columns>
+
+                    <items>
+
+                        <ColumnListItem
+                            type="Inactive">
+
+                            <cells>
+
+                                <VBox>
+                                    <Text
+                                        text="{employee>full_name}"
+                                        class="sapUiTinyMarginBottom"/>
+
+                                    <Text
+                                        text="{employee>email}"
+                                        wrapping="false"/>
+                                </VBox>
+
+                                <Text
+                                    text="{employee>employee_code}"/>
+
+                                <Text
+                                    text="{employee>mobile}"/>
+
+                                <ObjectStatus
+                                    text="{employee>employee_role}"
+                                    state="Information"/>
+
+                                <Text
+                                    text="{employee>department}"/>
+
+                                <ObjectStatus
+                                    text="{employee>display_status}"
+                                    state="{employee>status_state}"/>
+
+                                <HBox
+                                    justifyContent="End"
+                                    wrap="Wrap">
+
+                                    <Button
+                                        icon="sap-icon://display"
+                                        tooltip="View"
+                                        type="Transparent"
+                                        press=".onViewEmployee"/>
+
+                                    <Button visible="{= ${employee>display_status} !== 'deleted' }"
+                                        icon="sap-icon://edit"
+                                        tooltip="Edit"
+                                        type="Transparent"
+                                        press=".onEditEmployee"/>
+
+                                    <Button visible="{= ${employee>display_status} !== 'deleted' }"
+                                        icon="sap-icon://key"
+                                        tooltip="Reset Password"
+                                        type="Transparent"
+                                        press=".onResetPassword"/>
+
+                                    <Button visible="{= ${employee>display_status} !== 'deleted' }"
+                                        icon="sap-icon://user-settings"
+                                        tooltip="Change Status"
+                                        type="Transparent"
+                                        press=".onChangeStatus"/>
+
+                                    <Button visible="{= ${employee>display_status} !== 'deleted' }"
+                                        icon="sap-icon://delete"
+                                        tooltip="Delete"
+                                        type="Transparent"
+                                        press=".onDeleteEmployee"/>
+
+                                </HBox>
+
+                            </cells>
+
+                        </ColumnListItem>
+
+                    </items>
+
+                </Table>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

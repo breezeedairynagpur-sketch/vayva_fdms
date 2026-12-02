@@ -1,0 +1,108 @@
+
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.admin.AdminCODSettlementHistory"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        title="Admin COD Settlement History"
+        showNavButton="true"
+        navButtonPress=".onNavBack">
+
+        <content>
+            <VBox class="sapUiSmallMargin">
+
+                <Toolbar>
+                    <Title text="Manager-to-Admin Settlement History"/>
+                    <ToolbarSpacer/>
+
+                    <Button
+                        icon="sap-icon://refresh"
+                        text="Refresh"
+                        press=".onRefresh"/>
+                </Toolbar>
+
+                <Table
+                    id="historyTable"
+                    items="{history>/items}"
+                    growing="true"
+                    growingScrollToLoad="true"
+                    noDataText="No COD settlement history found">
+
+                    <columns>
+
+                        <Column>
+                            <Text text="Settlement No"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Manager ID"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Submitted"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Received"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Difference"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Status"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Confirmed At"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Details"/>
+                        </Column>
+
+                    </columns>
+
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+
+                                <Text text="{history>settlement_number}"/>
+
+                                <Text text="{history>from_user_id}"/>
+
+                                <ObjectNumber
+                                    number="{history>submitted_amount}"
+                                    unit="₹"/>
+
+                                <ObjectNumber
+                                    number="{history>received_amount}"
+                                    unit="₹"/>
+
+                                <ObjectNumber
+                                    number="{history>difference_amount}"
+                                    unit="₹"/>
+
+                                <ObjectStatus
+                                    text="{history>settlement_status}"
+                                    state="{history>_statusState}"/>
+
+                                <Text text="{history>confirmed_at}"/>
+
+                                <Button
+                                    text="View"
+                                    icon="sap-icon://detail-view"
+                                    press=".onViewDetails"/>
+
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

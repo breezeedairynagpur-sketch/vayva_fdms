@@ -1,0 +1,159 @@
+
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.manager.ManagerCashHistory"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page  showHeader="false" class="sapUiContentPadding">
+
+        <content>
+            <VBox class="sapUiSmallMargin" width="100%">
+
+                <Toolbar>
+                    <Title text="Cash History" level="H2"/>
+                    <ToolbarSpacer/>
+                    <Button
+                        icon="sap-icon://refresh"
+                        text="Refresh"
+                        press=".onRefresh"/>
+                </Toolbar>
+
+                <HBox
+                    wrap="Wrap"
+                    class="sapUiSmallMarginTop sapUiSmallMarginBottom"
+                    justifyContent="SpaceBetween">
+
+                    <VBox
+                        class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+                        <Label text="Cash Received from Delivery"/>
+                        <Title
+                            text="₹ {history>/totalReceived}"
+                            level="H2"/>
+                    </VBox>
+
+                    <VBox
+                        class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+                        <Label text="Cash Submitted to Admin"/>
+                        <Title
+                            text="₹ {history>/totalSubmitted}"
+                            level="H2"/>
+                    </VBox>
+
+                </HBox>
+
+                <IconTabBar
+                    select=".onFilterChange"
+                    expandable="false">
+
+                    <items>
+
+                        <IconTabFilter
+                            key="all"
+                            text="All"
+                            icon="sap-icon://list"/>
+
+                        <IconTabFilter
+                            key="incoming"
+                            text="Received from Delivery"
+                            icon="sap-icon://inbox"/>
+
+                        <IconTabFilter
+                            key="outgoing"
+                            text="Submitted to Admin"
+                            icon="sap-icon://outbox"/>
+
+                    </items>
+                </IconTabBar>
+
+                <Table
+                    items="{history>/filteredHistory}"
+                    growing="true"
+                    growingScrollToLoad="true"
+                    noDataText="No cash settlement history found">
+
+                    <columns>
+
+                        <Column>
+                            <Text text="Settlement No"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Direction"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="From"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="To"/>
+                        </Column>
+
+                        <Column hAlign="End">
+                            <Text text="Submitted"/>
+                        </Column>
+
+                        <Column hAlign="End">
+                            <Text text="Received"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Status"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Submitted Date"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Details"/>
+                        </Column>
+
+                    </columns>
+
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+
+                                <Text
+                                    text="{history>settlement_number}"/>
+
+                                <Text
+                                    text="{path: 'history>settlement_type', formatter: '.formatDirection'}"/>
+
+                                <Text
+                                    text="{history>from_user_name}"/>
+
+                                <Text
+                                    text="{history>to_user_name}"/>
+
+                                <Text
+                                    text="{history>submitted_amount}"/>
+
+                                <Text
+                                    text="{history>received_amount}"/>
+
+                                <ObjectStatus
+                                    text="{history>settlement_status}"
+                                    state="{path: 'history>settlement_status', formatter: '.formatStatusState'}"/>
+
+                                <Text
+                                    text="{history>submitted_at}"/>
+
+                                <Button
+                                    icon="sap-icon://detail-view"
+                                    tooltip="View Details"
+                                    press=".onViewDetails"/>
+
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+
+                </Table>
+
+            </VBox>
+        </content>
+
+    </Page>
+</mvc:View>

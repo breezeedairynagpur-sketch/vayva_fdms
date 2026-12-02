@@ -1,0 +1,302 @@
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.delivery.DeliveryHistory"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        title="Delivery History"
+        showNavButton="true"
+        navButtonPress=".onNavBack">
+
+        <content>
+
+            <VBox class="sapUiSmallMargin" width="100%">
+
+                <!-- Header -->
+                <HBox
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                    wrap="Wrap">
+
+                    <VBox>
+                        <Title
+                            text="My Delivery History"
+                            level="H2"/>
+
+                        <Text
+                            text="Track all delivery activities and order events"/>
+                    </VBox>
+
+                    <Button
+                        icon="sap-icon://refresh"
+                        text="Refresh"
+                        press=".onRefresh"
+                        type="Transparent"/>
+                </HBox>
+
+                <!-- Filter -->
+                <HBox
+                    class="sapUiSmallMarginTop sapUiSmallMarginBottom"
+                    alignItems="Center"
+                    wrap="Wrap">
+
+                    <Label
+                        text="Period:"
+                        class="sapUiTinyMarginEnd"/>
+
+                    <Select
+                        selectedKey="{history>/period}"
+                        change=".onPeriodChange"
+                        width="12rem">
+
+                        <items>
+                            <core:Item
+                                key="week"
+                                text="This Week"/>
+
+                            <core:Item
+                                key="month"
+                                text="This Month"/>
+
+                            <core:Item
+                                key="all"
+                                text="All"/>
+                        </items>
+
+                    </Select>
+
+                </HBox>
+
+                <!-- KPI Tiles -->
+                <HBox
+                    wrap="Wrap"
+                    class="sapUiSmallMarginBottom">
+
+                    <GenericTile
+                        header="Total Events"
+                        subheader="History records"
+                        class="sapUiTinyMargin">
+
+                        <TileContent>
+                            <NumericContent
+                                value="{history>/kpis/total_events}"
+                                icon="sap-icon://history"/>
+                        </TileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        header="Accepted"
+                        subheader="Assignments accepted"
+                        class="sapUiTinyMargin">
+
+                        <TileContent>
+                            <NumericContent
+                                value="{history>/kpis/accepted}"
+                                icon="sap-icon://accept"/>
+                        </TileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        header="Picked Up"
+                        subheader="Orders collected"
+                        class="sapUiTinyMargin">
+
+                        <TileContent>
+                            <NumericContent
+                                value="{history>/kpis/picked_up}"
+                                icon="sap-icon://shipping-status"/>
+                        </TileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        header="Out for Delivery"
+                        subheader="Delivery started"
+                        class="sapUiTinyMargin">
+
+                        <TileContent>
+                            <NumericContent
+                                value="{history>/kpis/out_for_delivery}"
+                                icon="sap-icon://delivery"/>
+                        </TileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        header="Delivered"
+                        subheader="Successful deliveries"
+                        class="sapUiTinyMargin">
+
+                        <TileContent>
+                            <NumericContent
+                                value="{history>/kpis/delivered}"
+                                icon="sap-icon://sys-enter-2"/>
+                        </TileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        header="Delivery Attempted"
+                        subheader="Failed attempts"
+                        class="sapUiTinyMargin">
+
+                        <TileContent>
+                            <NumericContent
+                                value="{history>/kpis/delivery_attempted}"
+                                icon="sap-icon://warning"/>
+                        </TileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        header="Rescheduled"
+                        subheader="Delivery reschedules"
+                        class="sapUiTinyMargin">
+
+                        <TileContent>
+                            <NumericContent
+                                value="{history>/kpis/rescheduled}"
+                                icon="sap-icon://calendar"/>
+                        </TileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        header="Return Initiated"
+                        subheader="Return requests"
+                        class="sapUiTinyMargin">
+
+                        <TileContent>
+                            <NumericContent
+                                value="{history>/kpis/return_initiated}"
+                                icon="sap-icon://undo"/>
+                        </TileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        header="Returned"
+                        subheader="Orders returned"
+                        class="sapUiTinyMargin">
+
+                        <TileContent>
+                            <NumericContent
+                                value="{history>/kpis/returned}"
+                                icon="sap-icon://back"/>
+                        </TileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        header="Rejected"
+                        subheader="Assignments rejected"
+                        class="sapUiTinyMargin">
+
+                        <TileContent>
+                            <NumericContent
+                                value="{history>/kpis/rejected}"
+                                icon="sap-icon://decline"/>
+                        </TileContent>
+                    </GenericTile>
+
+                </HBox>
+
+                <!-- Search -->
+                <SearchField
+                    placeholder="Search order, event or remarks"
+                    liveChange=".onSearch"
+                    search=".onSearch"
+                    width="100%"
+                    class="sapUiSmallMarginBottom"/>
+
+                <!-- Table -->
+                <Table
+                    id="deliveryHistoryTable"
+                    items="{history>/filteredHistory}"
+                    growing="true"
+                    growingThreshold="20"
+                    growingScrollToLoad="true"
+                    noDataText="No delivery history found">
+
+                    <headerToolbar>
+                        <Toolbar>
+                            <Title
+                                text="History Records"
+                                level="H3"/>
+
+                            <ToolbarSpacer/>
+
+                            <Text
+                                text="{history>/filteredCount} records"/>
+                        </Toolbar>
+                    </headerToolbar>
+
+                    <columns>
+
+                        <Column>
+                            <Text text="Order"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Event"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Attempt"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Date &amp; Time"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Remarks"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Details"/>
+                        </Column>
+
+                    </columns>
+
+                    <items>
+
+                        <ColumnListItem
+                            type="Active"
+                            press=".onHistoryPress">
+
+                            <cells>
+
+                                <ObjectIdentifier
+                                    title="{history>orderDisplay}"
+                                    text="ID: {history>order_id}"/>
+
+                                <ObjectStatus
+                                    text="{history>eventDisplay}"
+                                    state="{history>eventState}"/>
+
+                                <Text
+                                    text="{history>attemptDisplay}"/>
+
+                                <Text
+                                    text="{history>eventDateDisplay}"/>
+
+                                <Text
+                                    text="{history>remarks}"
+                                    maxLines="2"/>
+
+                                <Button
+                                    icon="sap-icon://inspect"
+                                    type="Transparent"
+                                    tooltip="View details"
+                                    press=".onHistoryPress"/>
+
+                            </cells>
+
+                        </ColumnListItem>
+
+                    </items>
+
+                </Table>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

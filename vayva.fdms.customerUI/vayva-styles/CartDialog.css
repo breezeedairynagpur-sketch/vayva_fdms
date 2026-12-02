@@ -1,0 +1,375 @@
+/* =========================================================
+   VAYVA CART DIALOG
+   Premium Navy + Gold Theme
+   Scope: .vayvaCartDialog only
+========================================================= */
+
+.vayvaCartDialog {
+    --vayva-cart-navy: #173B74;
+    --vayva-cart-dark: #102B50;
+    --vayva-cart-midnight: #071A35;
+    --vayva-cart-gold: #EAB13B;
+    --vayva-cart-gold-soft: #F3C45C;
+    --vayva-cart-gold-muted: #D69A20;
+    --vayva-cart-cream: #FFFDF7;
+    --vayva-cart-bg: #F5F7FB;
+    --vayva-cart-border: #E5E9F0;
+    --vayva-cart-text: #475569;
+    --vayva-cart-muted: #64748B;
+}
+
+/* =========================================================
+   DIALOG
+========================================================= */
+
+.vayvaCartDialog .sapMDialog {
+    border-radius: 18px !important;
+    overflow: hidden;
+}
+
+.vayvaCartDialog .sapMDialogTitle,
+.vayvaCartDialog .sapMDialogTitleGroup {
+    background: var(--vayva-cart-navy) !important;
+}
+
+.vayvaCartDialog .sapMDialogTitle .sapMTitle,
+.vayvaCartDialog .sapMDialogTitleGroup .sapMTitle {
+    color: #FFFFFF !important;
+    font-weight: 700;
+}
+
+.vayvaCartDialog .sapMDialogScrollCont {
+    background: var(--vayva-cart-bg);
+}
+
+.vayvaCartDialog .sapMDialogFooter {
+    background: #FFFFFF;
+    border-top: 1px solid var(--vayva-cart-border);
+}
+
+.vayvaCartDialog .sapMDialogEndButton,
+.vayvaCartDialog .sapMDialogBeginButton {
+    padding: 8px 12px;
+}
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+
+.vayvaCartDialog .vayvaCart-content {
+    background: var(--vayva-cart-bg);
+    padding: 1rem;
+}
+
+/* =========================================================
+   CART LIST
+========================================================= */
+
+.vayvaCartDialog .vayvaCart-list {
+    background: transparent !important;
+    border: none !important;
+}
+
+.vayvaCartDialog .vayvaCart-list .sapMListUl {
+    background: transparent !important;
+}
+
+.vayvaCartDialog .vayvaCart-listItem {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+.vayvaCartDialog .vayvaCart-listItem .sapMLIBContent {
+    padding: 0 !important;
+}
+
+.vayvaCartDialog .vayvaCart-itemRow {
+    background: #FFFFFF;
+    border: 1px solid var(--vayva-cart-border);
+    border-radius: 14px;
+    padding: 1rem;
+    margin-bottom: 12px;
+    box-sizing: border-box;
+    gap: 1rem;
+    box-shadow: 0 4px 14px rgba(16, 43, 80, 0.04);
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                transform 0.2s ease;
+}
+
+.vayvaCartDialog .vayvaCart-itemRow:hover {
+    border-color: rgba(214, 154, 32, 0.6);
+    box-shadow: 0 6px 20px rgba(16, 43, 80, 0.08);
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   PRODUCT IMAGE
+========================================================= */
+
+.vayvaCartDialog .vayvaCart-productImage {
+    border-radius: 12px;
+    object-fit: cover;
+    background: var(--vayva-cart-bg);
+    border: 1px solid var(--vayva-cart-border);
+    flex-shrink: 0;
+}
+
+/* =========================================================
+   PRODUCT DETAILS
+========================================================= */
+
+.vayvaCartDialog .vayvaCart-itemInfo {
+    gap: 14px;
+    flex: 1;
+    min-width: 180px;
+}
+
+.vayvaCartDialog .vayvaCart-itemText {
+    gap: 5px;
+}
+
+.vayvaCartDialog .vayvaCart-productName {
+    color: var(--vayva-cart-dark);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.vayvaCartDialog .vayvaCart-priceText {
+    color: var(--vayva-cart-muted);
+    font-size: 0.875rem;
+}
+
+.vayvaCartDialog .vayvaCart-subtotal {
+    color: var(--vayva-cart-navy);
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-top: 3px;
+}
+
+/* =========================================================
+   QUANTITY CONTROL
+========================================================= */
+
+.vayvaCartDialog .vayvaCart-quantityControl {
+    gap: 6px;
+    padding: 5px;
+    background: var(--vayva-cart-cream);
+    border: 1px solid rgba(214, 154, 32, 0.25);
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.vayvaCartDialog .vayvaCart-quantityButton .sapMBtnInner {
+    min-width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 8px !important;
+    border: 1px solid var(--vayva-cart-border) !important;
+    background: #FFFFFF !important;
+    transition: all 0.2s ease;
+}
+
+.vayvaCartDialog .vayvaCart-quantityButton .sapMBtnIcon {
+    color: var(--vayva-cart-navy) !important;
+}
+
+.vayvaCartDialog .vayvaCart-quantityButton:hover .sapMBtnInner {
+    background: var(--vayva-cart-navy) !important;
+    border-color: var(--vayva-cart-navy) !important;
+}
+
+.vayvaCartDialog .vayvaCart-quantityButton:hover .sapMBtnIcon {
+    color: var(--vayva-cart-gold) !important;
+}
+
+.vayvaCartDialog .vayvaCart-quantity {
+    min-width: 28px;
+    text-align: center;
+    color: var(--vayva-cart-dark);
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+/* =========================================================
+   REMOVE BUTTON
+========================================================= */
+
+.vayvaCartDialog .vayvaCart-removeButton .sapMBtnInner {
+    min-width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 8px !important;
+}
+
+.vayvaCartDialog .vayvaCart-removeButton .sapMBtnIcon {
+    color: #DC2626 !important;
+}
+
+.vayvaCartDialog .vayvaCart-removeButton:hover .sapMBtnInner {
+    background: rgba(220, 38, 38, 0.08) !important;
+}
+
+/* =========================================================
+   CART SUMMARY
+========================================================= */
+
+.vayvaCartDialog .vayvaCart-summary {
+    background: #FFFFFF;
+    border: 1px solid var(--vayva-cart-border);
+    border-radius: 15px;
+    padding: 1.25rem;
+    margin-top: 0.75rem;
+    box-shadow: 0 4px 14px rgba(16, 43, 80, 0.04);
+}
+
+.vayvaCartDialog .vayvaCart-totalItemsRow {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--vayva-cart-border);
+}
+
+.vayvaCartDialog .vayvaCart-summaryLabel {
+    color: var(--vayva-cart-muted);
+    font-weight: 500;
+}
+
+.vayvaCartDialog .vayvaCart-totalItems {
+    color: var(--vayva-cart-navy);
+    font-weight: 700;
+    background: rgba(234, 177, 59, 0.14);
+    border-radius: 20px;
+    padding: 4px 12px;
+}
+
+/* =========================================================
+   GRAND TOTAL
+========================================================= */
+
+.vayvaCartDialog .vayvaCart-grandTotalRow {
+    padding-top: 14px;
+    gap: 12px;
+}
+
+.vayvaCartDialog .vayvaCart-grandTotalLabel {
+    color: var(--vayva-cart-dark);
+    font-weight: 700;
+}
+
+.vayvaCartDialog .vayvaCart-totalAmount {
+    color: var(--vayva-cart-navy);
+    font-weight: 800;
+}
+
+/* =========================================================
+   EMPTY CART
+========================================================= */
+
+.vayvaCartDialog .vayvaCart-list .sapMListNoData {
+    background: #FFFFFF;
+    border: 1px dashed var(--vayva-cart-border);
+    border-radius: 14px;
+    padding: 2rem 1rem;
+    color: var(--vayva-cart-muted);
+    text-align: center;
+}
+
+/* =========================================================
+   FOOTER BUTTONS
+========================================================= */
+
+.vayvaCartDialog .vayvaCart-continueButton .sapMBtnInner {
+    border-radius: 10px !important;
+    color: var(--vayva-cart-navy) !important;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.vayvaCartDialog .vayvaCart-continueButton:hover .sapMBtnInner {
+    background: rgba(23, 59, 116, 0.06) !important;
+}
+
+.vayvaCartDialog .vayvaCart-checkoutButton .sapMBtnInner {
+    background: var(--vayva-cart-navy) !important;
+    border-color: var(--vayva-cart-navy) !important;
+    border-radius: 10px !important;
+    color: #FFFFFF !important;
+    font-weight: 700;
+    min-width: 120px;
+    transition: all 0.2s ease;
+}
+
+.vayvaCartDialog .vayvaCart-checkoutButton .sapMBtnIcon {
+    color: var(--vayva-cart-gold) !important;
+}
+
+.vayvaCartDialog .vayvaCart-checkoutButton:hover .sapMBtnInner {
+    background: var(--vayva-cart-dark) !important;
+    border-color: var(--vayva-cart-dark) !important;
+}
+
+.vayvaCartDialog .vayvaCart-checkoutButton.sapMBtnDisabled .sapMBtnInner {
+    opacity: 0.5;
+}
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .vayvaCartDialog .vayvaCart-content {
+        padding: 0.5rem;
+    }
+
+    .vayvaCartDialog .vayvaCart-itemRow {
+        padding: 0.85rem;
+    }
+
+    .vayvaCartDialog .vayvaCart-summary {
+        padding: 1rem;
+    }
+
+}
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .vayvaCartDialog .vayvaCart-itemRow {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .vayvaCartDialog .vayvaCart-itemInfo {
+        width: 100%;
+    }
+
+    .vayvaCartDialog .vayvaCart-quantityControl {
+        justify-content: center;
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 10px;
+    }
+
+    .vayvaCartDialog .vayvaCart-grandTotalRow {
+        flex-wrap: wrap;
+    }
+
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vayvaCartDialog .vayvaCart-itemRow {
+        transition: none;
+    }
+
+    .vayvaCartDialog .vayvaCart-itemRow:hover {
+        transform: none;
+    }
+
+}

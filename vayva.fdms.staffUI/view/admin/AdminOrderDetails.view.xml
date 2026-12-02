@@ -1,0 +1,1040 @@
+
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.admin.AdminOrderDetails"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout">
+
+    <Page
+        title="Order Details"
+        showNavButton="true"
+        navButtonPress=".onNavBack">
+
+        <content>
+
+            <VBox class="sapUiSmallMargin" width="100%">
+
+                <!-- HEADER -->
+                <HBox
+                    alignItems="Center"
+                    justifyContent="SpaceBetween"
+                    wrap="Wrap">
+
+                    <VBox>
+                        <Title
+                            text="{order>/order/order_number}"
+                            level="H2"/>
+
+                        <Text
+                            text="Order ID: {order>/order/id}"
+                            class="sapUiTinyMarginTop"/>
+                    </VBox>
+
+                    <HBox
+                        alignItems="Center"
+                        wrap="Wrap">
+
+                        <ObjectStatus
+                            text="{order>/order/order_status}"
+                            state="Information"
+                            class="sapUiTinyMarginEnd"/>
+
+                        <ObjectStatus
+                            text="{order>/order/payment_status}"
+                            state="Success"/>
+                    </HBox>
+
+                </HBox>
+
+                <!-- ACTIONS -->
+                <HBox
+                    wrap="Wrap"
+                    alignItems="Center"
+                    class="sapUiSmallMarginTop">
+
+                    <Button
+                        text="Refresh"
+                        icon="sap-icon://refresh"
+                        press=".onRefresh"
+                        class="sapUiSmallMarginEnd"/>
+
+                    <Button
+                        text="Inspect Payment"
+                        icon="sap-icon://money-bills"
+                        press=".onInspectPayment"
+                        class="sapUiSmallMarginEnd"/>
+
+                    <!-- <Button
+                        text="Assign Delivery"
+                        icon="sap-icon://shipping-status"
+                        press=".onAssignDelivery"
+                        visible="{= !['delivered','cancelled','returned','return_initiated','refund_initiated','refunded'].includes(String(${order>/order/order_status} || '').toLowerCase()) }"
+                        class="sapUiSmallMarginEnd"/>
+
+                    <Button
+                        text="Cancel Order"
+                        icon="sap-icon://decline"
+                        type="Negative"
+                        press=".onCancelOrder"
+                        visible="{= !['delivered','cancelled','returned','return_initiated','refund_initiated','refunded'].includes(String(${order>/order/order_status} || '').toLowerCase()) }"/> -->
+
+                </HBox>
+
+                <!-- TABS -->
+                <IconTabBar
+                    expandable="false"
+                    selectedKey="overview"
+                    class="sapUiMediumMarginTop">
+
+                    <items>
+
+                        <!-- OVERVIEW -->
+                        <IconTabFilter
+                            key="overview"
+                            text="Overview"
+                            icon="sap-icon://detail">
+
+                            <VBox class="sapUiMediumMargin">
+
+                                <!-- CUSTOMER -->
+                                <Panel
+                                    headerText="Customer Information"
+                                    expandable="true"
+                                    expanded="true">
+
+                                    <l:Grid
+                                        defaultSpan="XL4 L4 M6 S12"
+                                        hSpacing="1"
+                                        vSpacing="1">
+
+                                        <VBox>
+                                            <Label text="Customer Name"/>
+                                            <Text
+                                                text="{order>/order/contact_name}"/>
+                                        </VBox>
+
+                                        <VBox>
+                                            <Label text="Mobile"/>
+                                            <Text
+                                                text="{order>/order/contact_mobile}"/>
+                                        </VBox>
+
+                                        <VBox>
+                                            <Label text="Order Number"/>
+                                            <Text
+                                                text="{order>/order/order_number}"/>
+                                        </VBox>
+
+                                        <VBox>
+                                            <Label text="Order Status"/>
+                                            <ObjectStatus
+                                                text="{order>/order/order_status}"/>
+                                        </VBox>
+
+                                        <VBox>
+                                            <Label text="Order Date"/>
+                                            <Text
+                                                text="{order>/order/order_date}"/>
+                                        </VBox>
+
+                                        <VBox>
+                                            <Label text="Payment Method"/>
+                                            <Text
+                                                text="{order>/order/payment_method}"/>
+                                        </VBox>
+
+                                    </l:Grid>
+
+                                </Panel>
+
+                                <!-- ADDRESS -->
+                                <Panel
+                                    headerText="Delivery Address"
+                                    expandable="true"
+                                    expanded="true"
+                                    class="sapUiSmallMarginTop">
+
+                                    <VBox class="sapUiSmallMargin">
+
+                                        <Text
+                                            text="{order>/order/address_snapshot}"
+                                            wrapping="true"/>
+
+                                        <Text
+                                            text="{order>/order/address_line1}"
+                                            wrapping="true"/>
+
+                                        <Text
+                                            text="{order>/order/address_line2}"
+                                            wrapping="true"/>
+
+                                        <Text
+                                            text="{order>/order/landmark}"
+                                            wrapping="true"/>
+
+                                        <Text
+                                            text="{order>/order/city}"
+                                            wrapping="true"/>
+
+                                        <Text
+                                            text="{order>/order/state}"
+                                            wrapping="true"/>
+
+                                        <Text
+                                            text="{order>/order/country}"
+                                            wrapping="true"/>
+
+                                        <Text
+                                            text="{order>/order/pincode}"/>
+
+                                        <Link
+                                            text="Open Location in Google Maps"
+                                            href="{order>/order/map_location_url}"
+                                            target="_blank"
+                                            visible="{= !!${order>/order/map_location_url} }"/>
+
+                                        <Text
+                                            text="{order>/order/delivery_instructions}"
+                                            wrapping="true"/>
+
+                                    </VBox>
+
+                                </Panel>
+
+                                <!-- ORDER AMOUNT -->
+                                <Panel
+                                    headerText="Order Amount"
+                                    expandable="true"
+                                    expanded="true"
+                                    class="sapUiSmallMarginTop">
+
+                                    <l:Grid
+                                        defaultSpan="XL4 L4 M6 S12"
+                                        hSpacing="1"
+                                        vSpacing="1">
+
+                                        <VBox>
+                                            <Label text="Subtotal"/>
+                                            <ObjectNumber
+                                                number="{order>/order/subtotal}"
+                                                unit="₹"/>
+                                        </VBox>
+
+                                        <VBox>
+                                            <Label text="Discount"/>
+                                            <ObjectNumber
+                                                number="{order>/order/discount_amount}"
+                                                unit="₹"/>
+                                        </VBox>
+
+                                        <VBox>
+                                            <Label text="Delivery Charge"/>
+                                            <ObjectNumber
+                                                number="{order>/order/delivery_charge}"
+                                                unit="₹"/>
+                                        </VBox>
+
+                                        <VBox>
+                                            <Label text="Grand Total"/>
+                                            <ObjectNumber
+                                                number="{order>/order/grand_total}"
+                                                unit="₹"/>
+                                        </VBox>
+
+                                        <VBox>
+                                            <Label text="COD Amount"/>
+                                            <ObjectNumber
+                                                number="{order>/order/cod_amount}"
+                                                unit="₹"/>
+                                        </VBox>
+
+                                        <VBox>
+                                            <Label text="Payment Due"/>
+                                            <ObjectNumber
+                                                number="{order>/order/payment_due_amount}"
+                                                unit="₹"/>
+                                        </VBox>
+
+                                    </l:Grid>
+
+                                </Panel>
+
+                            </VBox>
+
+                        </IconTabFilter>
+
+                        <!-- DELIVERY -->
+                        <IconTabFilter
+                            key="delivery"
+                            text="Delivery"
+                            icon="sap-icon://shipping-status">
+
+                            <VBox class="sapUiMediumMargin">
+
+                                <!-- ASSIGNMENTS -->
+                                <Panel
+                                    headerText="Delivery Assignments">
+
+                                    <Table
+                                        items="{order>/assignments}"
+                                        noDataText="No delivery assignments">
+
+                                        <columns>
+
+                                            <Column>
+                                                <Text text="Assignment"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Delivery Person"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Mobile"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Assigned By"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Status"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Assigned At"/>
+                                            </Column>
+
+                                        </columns>
+
+                                        <items>
+
+                                            <ColumnListItem>
+
+                                                <cells>
+
+                                                    <Text
+                                                        text="{order>assignment_number}"/>
+
+                                                    <Text
+                                                        text="{order>deliveryPersonName}"/>
+
+                                                    <Text
+                                                        text="{order>deliveryPersonMobile}"/>
+
+                                                    <VBox>
+                                                        <Text
+                                                            text="{order>assignedByName}"/>
+                                                        <Text
+                                                            text="{order>assignedByMobile}"/>
+                                                    </VBox>
+
+                                                    <ObjectStatus
+                                                        text="{order>assignment_status}"/>
+
+                                                    <Text
+                                                        text="{order>assigned_at}"/>
+
+                                                </cells>
+
+                                            </ColumnListItem>
+
+                                        </items>
+
+                                    </Table>
+
+                                </Panel>
+
+                                <!-- DELIVERY EVENTS -->
+                                <Panel
+                                    headerText="Delivery Events"
+                                    class="sapUiSmallMarginTop">
+
+                                    <Table
+                                        items="{order>/deliveryHistory}"
+                                        noDataText="No delivery events">
+
+                                        <columns>
+
+                                            <Column>
+                                                <Text text="Event"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Delivery Person"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Remarks"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Time"/>
+                                            </Column>
+
+                                        </columns>
+
+                                        <items>
+
+                                            <ColumnListItem>
+
+                                                <cells>
+
+                                                    <ObjectStatus
+                                                        text="{order>event_type}"/>
+
+                                                    <Text
+                                                        text="{order>deliveryPersonName}"/>
+
+                                                    <Text
+                                                        text="{order>remarks}"
+                                                        wrapping="true"/>
+
+                                                    <Text
+                                                        text="{order>event_time}"/>
+
+                                                </cells>
+
+                                            </ColumnListItem>
+
+                                        </items>
+
+                                    </Table>
+
+                                </Panel>
+
+                            </VBox>
+
+                        </IconTabFilter>
+
+                        <!-- PAYMENT -->
+                        <IconTabFilter
+                            key="payment"
+                            text="Payment"
+                            icon="sap-icon://money-bills">
+
+                            <VBox class="sapUiMediumMargin">
+
+                                <!-- PAYMENT INFORMATION -->
+                                <Panel
+                                    headerText="Payment Information"
+                                    expandable="true"
+                                    expanded="true">
+
+                                    <l:Grid
+                                        defaultSpan="XL4 L4 M6 S12"
+                                        hSpacing="1"
+                                        vSpacing="1">
+
+                                        <VBox>
+                                            <Label text="Payment Method"/>
+                                            <Text
+                                                text="{order>/order/payment_method}"/>
+                                        </VBox>
+
+                                        <VBox>
+                                            <Label text="Payment Status"/>
+                                            <ObjectStatus
+                                                text="{order>/order/payment_status}"/>
+                                        </VBox>
+
+                                        <VBox>
+                                            <Label text="Order Amount"/>
+                                            <ObjectNumber
+                                                number="{order>/order/grand_total}"
+                                                unit="₹"/>
+                                        </VBox>
+
+                                        <VBox>
+                                            <Label text="COD Amount"/>
+                                            <ObjectNumber
+                                                number="{order>/order/cod_amount}"
+                                                unit="₹"/>
+                                        </VBox>
+
+                                        <VBox>
+                                            <Label text="COD Collected"/>
+                                            <ObjectNumber
+                                                number="{order>/codCollected}"
+                                                unit="₹"/>
+                                        </VBox>
+
+                                        <VBox>
+                                            <Label text="Payment Received"/>
+                                            <ObjectNumber
+                                                number="{order>/order/payment_received_amount}"
+                                                unit="₹"/>
+                                        </VBox>
+
+                                        <VBox>
+                                            <Label text="Payment Due"/>
+                                            <ObjectNumber
+                                                number="{order>/order/payment_due_amount}"
+                                                unit="₹"/>
+                                        </VBox>
+
+                                        <VBox>
+                                            <Label text="Payment Reference"/>
+                                            <Text
+                                                text="{order>/order/payment_reference}"/>
+                                        </VBox>
+
+                                        <VBox>
+                                            <Label text="Payment Collection Status"/>
+                                            <ObjectStatus
+                                                text="{order>/order/payment_collection_status}"/>
+                                        </VBox>
+
+                                    </l:Grid>
+
+                                </Panel>
+                                <!-- PAYMENT TRANSACTION HISTORY -->
+<Panel
+    headerText="Payment Transaction History"
+    expandable="true"
+    expanded="true"
+    class="sapUiSmallMarginTop">
+
+    <Table
+        items="{order>/paymentTransactions}"
+        noDataText="No payment transaction records">
+
+        <columns>
+
+            <Column>
+                <Text text="Transaction ID"/>
+            </Column>
+
+            <Column>
+                <Text text="Attempt"/>
+            </Column>
+
+            <Column>
+                <Text text="Amount"/>
+            </Column>
+
+            <Column>
+                <Text text="Method"/>
+            </Column>
+
+            <Column>
+                <Text text="Transaction Status"/>
+            </Column>
+            <Column>
+                <Text text="Settlement Status"/>
+            </Column>
+
+            <Column>
+                <Text text="Reference"/>
+            </Column>
+
+            <Column>
+                <Text text="Recorded By"/>
+            </Column>
+
+            <Column>
+                <Text text="Remarks"/>
+            </Column>
+
+            <Column>
+                <Text text="Date"/>
+            </Column>
+
+        </columns>
+
+        <items>
+
+            <ColumnListItem>
+
+                <cells>
+
+                    <Text text="{order>id}"/>
+
+                    <Text text="{order>attempt_number}"/>
+
+                    <ObjectNumber
+                        number="{order>amount}"
+                        unit="₹"/>
+
+                    <Text text="{order>payment_method}"/>
+
+                    <ObjectStatus
+                        text="{order>transaction_status}"/>
+                    <ObjectStatus
+                        text="{order>settlement_status}"/>
+
+                    <Text text="{order>gateway_payment_id}"/>
+
+                    <Text text="{order>recorded_by_name}"/>
+
+                    <Text
+                        text="{order>remarks}"
+                        wrapping="true"/>
+
+                    <Text text="{order>initiated_at}"/>
+
+                </cells>
+
+            </ColumnListItem>
+
+        </items>
+
+    </Table>
+
+</Panel>
+
+                                <!-- CANCELLATION & REFUND -->
+                                <Panel
+                                    headerText="Cancellation &amp; Refund"
+                                    expandable="true"
+                                    expanded="true"
+                                    class="sapUiSmallMarginTop"
+                                    visible="{= ['cancelled','return_initiated','returned','delivered','refund_initiated','refunded'].includes(String(${order>/order/order_status} || '').toLowerCase()) }">
+
+                                    <VBox class="sapUiMediumMargin">
+
+                                        <MessageStrip
+                                            text="Refund actions are available only for cancelled orders where payment has been received and a refund record exists."
+                                            type="Information"
+                                            showIcon="true"
+                                            class="sapUiSmallMarginBottom"/>
+
+                                        <!-- ORDER STATUS -->
+                                        <HBox
+                                            alignItems="Center"
+                                            wrap="Wrap">
+
+                                            <Label
+                                                text="Order Status"
+                                                class="sapUiSmallMarginEnd"/>
+
+                                            <ObjectStatus
+                                                text="{order>/order/order_status}"/>
+
+                                        </HBox>
+
+                                        <!-- PAYMENT STATUS -->
+                                        <HBox
+                                            alignItems="Center"
+                                            wrap="Wrap"
+                                            class="sapUiSmallMarginTop">
+
+                                            <Label
+                                                text="Payment Status"
+                                                class="sapUiSmallMarginEnd"/>
+
+                                            <ObjectStatus
+                                                text="{order>/order/payment_status}"/>
+
+                                        </HBox>
+
+                                        <!-- REFUND STATUS -->
+                                        <HBox
+                                            alignItems="Center"
+                                            wrap="Wrap"
+                                            class="sapUiSmallMarginTop">
+
+                                            <Label
+                                                text="Refund Status"
+                                                class="sapUiSmallMarginEnd"/>
+
+                                            <ObjectStatus
+                                                text="{order>/refunds/0/refund_status}"/>
+
+                                        </HBox>
+
+                                        <!-- REFUND AMOUNT -->
+                                        <HBox
+                                            alignItems="Center"
+                                            wrap="Wrap"
+                                            class="sapUiSmallMarginTop">
+
+                                            <Label
+                                                text="Refund Amount"
+                                                class="sapUiSmallMarginEnd"/>
+
+                                            <ObjectNumber
+                                                number="{order>/refunds/0/refund_amount}"
+                                                unit="₹"/>
+
+                                        </HBox>
+
+                                        <!-- REFUND REFERENCE -->
+                                        <HBox
+                                            alignItems="Center"
+                                            wrap="Wrap"
+                                            class="sapUiSmallMarginTop">
+
+                                            <Label
+                                                text="Refund Reference"
+                                                class="sapUiSmallMarginEnd"/>
+
+                                            <Text
+                                                text="{order>/refunds/0/refund_reference}"/>
+
+                                        </HBox>
+
+                                        <!-- REFUND METHOD -->
+                                        <HBox
+                                            alignItems="Center"
+                                            wrap="Wrap"
+                                            class="sapUiSmallMarginTop">
+
+                                            <Label
+                                                text="Refund Method"
+                                                class="sapUiSmallMarginEnd"/>
+
+                                            <Text
+                                                text="{order>/refunds/0/refund_method}"/>
+
+                                        </HBox>
+
+                                        <!-- PROCESSING -->
+                                        <Button
+                                            text="Mark Refund Processing"
+                                            icon="sap-icon://pending"
+                                            type="Attention"
+                                            class="sapUiSmallMarginTop"
+                                            press=".onRefundProcessing"
+                                            visible="{= String(${order>/order/order_status} || '').toLowerCase() === 'cancelled' &amp;&amp; ['paid','completed','success','successful'].includes(String(${order>/order/payment_status} || '').toLowerCase()) &amp;&amp; String(${order>/refunds/0/refund_status} || '').toLowerCase() === 'pending' }"/>
+
+                                        <!-- REFUND SUCCESS -->
+                                        <Button
+                                            text="Refund Successful"
+                                            icon="sap-icon://accept"
+                                            type="Accept"
+                                            class="sapUiSmallMarginTop"
+                                            press=".onRefundSuccess"
+                                            visible="{= String(${order>/order/order_status} || '').toLowerCase() === 'cancelled' &amp;&amp; ['paid','completed','success','successful'].includes(String(${order>/order/payment_status} || '').toLowerCase()) &amp;&amp; String(${order>/refunds/0/refund_status} || '').toLowerCase() === 'processing' }"/>
+
+                                        <!-- SUCCESS -->
+                                        <MessageStrip
+                                            text="Refund successfully completed."
+                                            type="Success"
+                                            showIcon="true"
+                                            class="sapUiSmallMarginTop"
+                                            visible="{= String(${order>/refunds/0/refund_status} || '').toLowerCase() === 'refunded' }"/>
+
+                                    </VBox>
+
+                                </Panel>
+
+                                <!-- REFUND HISTORY -->
+                                <Panel
+                                    headerText="Refund History"
+                                    class="sapUiSmallMarginTop"
+                                    visible="{= ['cancelled','return_initiated','returned','delivered','refund_initiated','refunded'].includes(String(${order>/order/order_status} || '').toLowerCase()) }">
+
+                                    <Table
+                                        items="{order>/refunds}"
+                                        noDataText="No refund records">
+
+                                        <columns>
+
+                                            <Column>
+                                                <Text text="Refund Number"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Amount"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Method"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Status"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Reference"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Processed By"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Processed At"/>
+                                            </Column>
+
+                                        </columns>
+
+                                        <items>
+
+                                            <ColumnListItem>
+
+                                                <cells>
+
+                                                    <Text
+                                                        text="{order>refund_number}"/>
+
+                                                    <ObjectNumber
+                                                        number="{order>refund_amount}"
+                                                        unit="₹"/>
+
+                                                    <Text
+                                                        text="{order>refund_method}"/>
+
+                                                    <ObjectStatus
+                                                        text="{order>refund_status}"/>
+
+                                                    <Text
+                                                        text="{order>refund_reference}"/>
+
+                                                    <Text
+                                                        text="{order>processed_by_name}"/>
+
+                                                    <Text
+                                                        text="{order>processed_at}"/>
+
+                                                </cells>
+
+                                            </ColumnListItem>
+
+                                        </items>
+
+                                    </Table>
+
+                                </Panel>
+
+                                <!-- COD COLLECTIONS -->
+                                <Panel
+                                    headerText="COD Collections"
+                                    class="sapUiSmallMarginTop">
+
+                                    <Table
+                                        items="{order>/codCollections}"
+                                        noDataText="No COD collections">
+
+                                        <columns>
+
+                                            <Column>
+                                                <Text text="Delivery Person"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Expected"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Collected"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Pending"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Status"/>
+                                            </Column>
+
+                                        </columns>
+
+                                        <items>
+
+                                            <ColumnListItem>
+
+                                                <cells>
+
+                                                    <Text
+                                                        text="{order>deliveryPersonName}"/>
+
+                                                    <ObjectNumber
+                                                        number="{order>expected_amount}"
+                                                        unit="₹"/>
+
+                                                    <ObjectNumber
+                                                        number="{order>collected_amount}"
+                                                        unit="₹"/>
+
+                                                    <ObjectNumber
+                                                        number="{order>pending_amount}"
+                                                        unit="₹"/>
+
+                                                    <ObjectStatus
+                                                        text="{order>collection_status}"/>
+
+                                                </cells>
+
+                                            </ColumnListItem>
+
+                                        </items>
+
+                                    </Table>
+
+                                </Panel>
+
+                            </VBox>
+
+                        </IconTabFilter>
+
+                        <!-- HISTORY -->
+                        <IconTabFilter
+                            key="history"
+                            text="History"
+                            icon="sap-icon://history">
+
+                            <VBox class="sapUiMediumMargin">
+
+                                <!-- ORDER STATUS HISTORY -->
+                                <Panel
+                                    headerText="Order Status History">
+
+                                    <Table
+                                        items="{order>/statusHistory}"
+                                        noDataText="No status history">
+
+                                        <columns>
+
+                                            <Column>
+                                                <Text text="Old Status"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="New Status"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Changed By"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Remarks"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Date"/>
+                                            </Column>
+
+                                        </columns>
+
+                                        <items>
+
+                                            <ColumnListItem>
+
+                                                <cells>
+
+                                                    <Text
+                                                        text="{order>old_status}"/>
+
+                                                    <ObjectStatus
+                                                        text="{order>new_status}"/>
+
+                                                    <Text
+                                                        text="{order>changedByName}"/>
+
+                                                    <Text
+                                                        text="{order>remarks}"
+                                                        wrapping="true"/>
+
+                                                    <Text
+                                                        text="{order>created_at}"/>
+
+                                                </cells>
+
+                                            </ColumnListItem>
+
+                                        </items>
+
+                                    </Table>
+
+                                </Panel>
+
+                                <!-- SETTLEMENT HISTORY -->
+                                <Panel
+                                    headerText="Settlement History"
+                                    class="sapUiSmallMarginTop">
+
+                                    <Table
+                                        items="{order>/settlementHistory}"
+                                        noDataText="No settlement records">
+
+                                        <columns>
+
+                                            <Column>
+                                                <Text text="Settlement"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Type"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Submitted"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Received"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Status"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Sender"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Receiver"/>
+                                            </Column>
+
+                                        </columns>
+
+                                        <items>
+
+                                            <ColumnListItem>
+
+                                                <cells>
+
+                                                    <Text
+                                                        text="{order>settlement_number}"/>
+
+                                                    <Text
+                                                        text="{order>settlement_type}"/>
+
+                                                    <ObjectNumber
+                                                        number="{order>submitted_amount}"
+                                                        unit="₹"/>
+
+                                                    <ObjectNumber
+                                                        number="{order>received_amount}"
+                                                        unit="₹"/>
+
+                                                    <ObjectStatus
+                                                        text="{order>settlement_status}"/>
+
+                                                    <Text
+                                                        text="{order>senderName}"/>
+
+                                                    <Text
+                                                        text="{order>receiverName}"/>
+
+                                                </cells>
+
+                                            </ColumnListItem>
+
+                                        </items>
+
+                                    </Table>
+
+                                </Panel>
+
+                            </VBox>
+
+                        </IconTabFilter>
+
+                    </items>
+
+                </IconTabBar>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

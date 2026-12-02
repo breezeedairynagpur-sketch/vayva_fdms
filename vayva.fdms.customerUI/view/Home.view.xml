@@ -1,0 +1,956 @@
+
+<mvc:View
+    id="homeView"
+    controllerName="vayvaFDMSCustomerUI.controller.Home"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc">
+
+    <Page
+        enableScrolling="true"
+        showHeader="false"
+        class="publicHomePage vayvaHomePage">
+
+        <content>
+            <VBox class="homeRoot vayvaHomeRoot">
+
+                <!-- HEADER -->
+                <HBox
+                    visible="false"
+                    class="homeHeader vayvaHomeHeader"
+                    alignItems="Center"
+                    justifyContent="SpaceBetween"
+                    wrap="Wrap">
+
+                    <HBox alignItems="Center" class="homeBrand">
+
+                        <Image
+                            src="{publicDetails>/app_logo}"
+                            visible="{= !!${publicDetails>/app_logo} }"
+                            width="3rem"
+                            height="3rem"
+                            class="homeBrandLogo" />
+
+                        <core:Icon
+                            src="sap-icon://nutrition-activity"
+                            size="2rem"
+                            color="#B8860B"
+                            visible="{= !${publicDetails>/app_logo} }" />
+
+                        <VBox class="brandText">
+                            <Title
+                                text="{publicDetails>/app_name}"
+                                level="H2" />
+
+                            <Text
+                                text="{= 'Since ' + ${publicDetails>/established_year} + ' • ' + ${publicDetails>/years_of_trust} }" />
+                        </VBox>
+
+                    </HBox>
+
+                </HBox>
+
+                <!-- ERROR -->
+                <MessageStrip
+                    id="homeError"
+                    text=""
+                    type="Error"
+                    visible="false"
+                    showIcon="true"
+                    class="sapUiSmallMargin vayvaHomeError" />
+
+                <!-- HERO -->
+                <VBox
+                    class="homeHero vayvaHomeHero"
+                    alignItems="Center"
+                    justifyContent="Center">
+
+                    <VBox class="vayvaHeroInner" alignItems="Center">
+
+                        <HBox
+                            alignItems="Center"
+                            class="vayvaHeroBrandBadge">
+
+                            <core:Icon src="sap-icon://nutrition-activity" />
+
+                            <Text text="BREEZEE DAIRY FOODS" />
+
+                        </HBox>
+
+                        <Text
+                            text="{publicDetails>/app_tagline}"
+                            class="heroEyebrow" />
+
+                        <Title
+                            text="{publicDetails>/hero_title}"
+                            level="H1"
+                            class="heroMainTitle" />
+
+                        <Text
+                            text="{publicDetails>/hero_description}"
+                            class="heroSubtitle" />
+
+                        <Text
+                            text="{publicDetails>/hero_sub_description}"
+                            class="heroDescription"
+                            textAlign="Center" />
+
+                        <!-- BATCH VERIFICATION -->
+                        <VBox
+                            class="batchSearchBox vayvaBatchSearchBox"
+                            alignItems="Stretch">
+
+                            <HBox
+                                alignItems="Center"
+                                class="vayvaBatchTitleRow">
+
+                                <core:Icon src="sap-icon://shield" />
+
+                                <Title
+                                    text="Verify Your Butter"
+                                    level="H3" />
+
+                            </HBox>
+
+                            <Text
+                                text="Enter batch number or manufacturer details to access quality information."
+                                class="batchDescription" />
+
+                            <HBox
+                                alignItems="Center"
+                                class="batchInputRow"
+                                wrap="Wrap">
+
+                                <Input
+                                    id="batchInput"
+                                    placeholder="Enter Batch Number / Manufacturer Details..."
+                                    width="100%"
+                                    maxLength="100"
+                                    class="vayvaBatchInput" />
+
+                                <Button
+                                    text="Search"
+                                    icon="sap-icon://search"
+                                    type="Emphasized"
+                                    press=".onBatchSearch"
+                                    class="vayvaBatchSearchButton" />
+
+                            </HBox>
+
+                        </VBox>
+
+                        <!-- TRUST -->
+                        <HBox
+                            class="heroTrust vayvaHeroTrust"
+                            alignItems="Center"
+                            justifyContent="Center"
+                            wrap="Wrap">
+
+                            <HBox alignItems="Center" class="trustItem">
+                                <core:Icon src="sap-icon://accept" />
+                                <Text text="Farm Fresh" />
+                            </HBox>
+
+                            <HBox alignItems="Center" class="trustItem">
+                                <core:Icon src="sap-icon://accept" />
+                                <Text text="Quality Tested" />
+                            </HBox>
+
+                            <HBox alignItems="Center" class="trustItem">
+                                <core:Icon src="sap-icon://accept" />
+                                <Text text="Traditional Method" />
+                            </HBox>
+
+                        </HBox>
+
+                    </VBox>
+                </VBox>
+
+                <!-- BRAND KPI -->
+                <HBox
+                    class="homeStats vayvaHomeStats"
+                    justifyContent="Center"
+                    alignItems="Stretch"
+                    wrap="Wrap">
+
+                    <VBox class="statCard" alignItems="Center">
+                        <Title text="75+" level="H1" />
+                        <Text text="Years of Trust" />
+                    </VBox>
+
+                    <VBox class="statCard" alignItems="Center">
+                        <Title text="100%" level="H1" />
+                        <Text text="Pure Butter" />
+                    </VBox>
+
+                    <VBox class="statCard" alignItems="Center">
+                        <Title text="1950" level="H1" />
+                        <Text text="Established" />
+                    </VBox>
+
+                </HBox>
+
+                <!-- WHY BREEZEE -->
+                <VBox class="homeSection vayvaHomeSection">
+
+                    <VBox class="sectionHeading" alignItems="Center">
+                        <Text text="OUR HERITAGE" class="sectionEyebrow" />
+                        <Title text="Why Breezee Dairy?" level="H1" />
+
+                        <Text
+                            text="Breezee Dairy Foods is South India's premium traditional dairy brand, delivering pure butter with unmatched quality and heritage for over seven decades."
+                            class="sectionIntro"
+                            textAlign="Center" />
+                    </VBox>
+
+                    <HBox
+                        class="featureGrid vayvaFeatureGrid"
+                        wrap="Wrap"
+                        justifyContent="Center">
+
+                        <VBox class="featureCard vayvaFeatureCard">
+                            <VBox class="featureIconWrap">
+                                <core:Icon src="sap-icon://history" />
+                            </VBox>
+
+                            <Title text="75+ Years of Legacy" level="H3" />
+
+                            <Text text="Serving families with trusted dairy products since 1950." />
+                        </VBox>
+
+                        <VBox class="featureCard vayvaFeatureCard">
+                            <VBox class="featureIconWrap">
+                                <core:Icon src="sap-icon://shield" />
+                            </VBox>
+
+                            <Title text="Quality Standards" level="H3" />
+
+                            <Text text="Committed to high quality and food safety practices." />
+                        </VBox>
+
+                        <VBox class="featureCard vayvaFeatureCard">
+                            <VBox class="featureIconWrap">
+                                <core:Icon src="sap-icon://shipping-status" />
+                            </VBox>
+
+                            <Title text="Pan India Wholesale" level="H3" />
+
+                            <Text text="Supplying premium dairy products to customers and partners across India." />
+                        </VBox>
+
+                        <VBox class="featureCard vayvaFeatureCard">
+                            <VBox class="featureIconWrap">
+                                <core:Icon src="sap-icon://family-care" />
+                            </VBox>
+
+                            <Title text="4th Generation Expertise" level="H3" />
+
+                            <Text text="Traditional dairy knowledge blended with modern quality practices." />
+                        </VBox>
+
+                    </HBox>
+                </VBox>
+
+                <!-- ABOUT -->
+                <VBox class="homeSection aboutSection vayvaAboutSection">
+
+                    <HBox
+                        class="aboutLayout vayvaAboutLayout"
+                        wrap="Wrap"
+                        alignItems="Center"
+                        justifyContent="Center">
+
+                        <VBox class="aboutContent vayvaAboutContent">
+
+                            <Text
+                                text="OUR STORY"
+                                class="sectionEyebrow" />
+
+                            <Title
+                                text="{= 'About ' + ${publicDetails>/company_name} }"
+                                level="H1" />
+
+                            <Text
+                                text="{publicDetails>/app_description}"
+                                class="vayvaAboutDescription" />
+
+                            <VBox class="aboutFeature vayvaAboutFeature">
+                                <Title text="Authentic Taste" level="H3" />
+                                <Text text="Rich, creamy butter crafted to preserve its traditional flavour." />
+                            </VBox>
+
+                            <VBox class="aboutFeature vayvaAboutFeature">
+                                <Title text="Traditional Churning" level="H3" />
+                                <Text text="Time-tested methods that bring out the natural richness and flavour." />
+                            </VBox>
+
+                            <VBox class="aboutFeature vayvaAboutFeature">
+                                <Title text="Quality Promise" level="H3" />
+                                <Text text="Every batch is carefully checked to uphold our quality promise." />
+                            </VBox>
+
+                        </VBox>
+
+                        <VBox
+                            class="aboutHighlight vayvaAboutHighlight"
+                            alignItems="Center">
+
+                            <VBox class="vayvaAboutIconWrap">
+                                <core:Icon src="sap-icon://nutrition-activity" />
+                            </VBox>
+
+                            <Title
+                                text="Breezee Dairy Farm"
+                                level="H2" />
+
+                            <Text
+                                text="Tradition • Quality • Trust"
+                                textAlign="Center" />
+
+                            <Title
+                                text="Since 1950"
+                                level="H1"
+                                class="aboutYear" />
+
+                        </VBox>
+
+                    </HBox>
+
+                </VBox>
+
+                <!-- STATIC PRODUCTS -->
+                <VBox class="homeSection vayvaHomeSection">
+
+                    <VBox class="sectionHeading" alignItems="Center">
+                        <Text text="OUR PRODUCTS" class="sectionEyebrow" />
+                        <Title text="Our Premium Products" level="H1" />
+
+                        <Text
+                            text="Taste the richness of traditional dairy goodness."
+                            class="sectionIntro" />
+                    </VBox>
+
+                    <HBox
+                        class="productGrid vayvaStaticProductGrid"
+                        justifyContent="Center"
+                        wrap="Wrap">
+
+                        <VBox class="productCard vayvaStaticProductCard" alignItems="Center">
+                            <VBox class="productIcon vayvaStaticProductIcon">
+                                <core:Icon src="sap-icon://nutrition-activity" />
+                            </VBox>
+
+                            <Title text="Cow Butter" level="H2" />
+
+                            <Text
+                                text="Rich, aromatic butter made from premium quality cow cream."
+                                textAlign="Center" />
+                        </VBox>
+
+                        <VBox class="productCard vayvaStaticProductCard" alignItems="Center">
+                            <VBox class="productIcon vayvaStaticProductIcon">
+                                <core:Icon src="sap-icon://meal" />
+                            </VBox>
+
+                            <Title text="Paneer" level="H2" />
+
+                            <Text
+                                text="Soft, fresh and tender paneer crafted from pure farm-fresh milk."
+                                textAlign="Center" />
+                        </VBox>
+
+                        <VBox class="productCard vayvaStaticProductCard" alignItems="Center">
+                            <VBox class="productIcon vayvaStaticProductIcon">
+                                <core:Icon src="sap-icon://product" />
+                            </VBox>
+
+                            <Title text="Ghee" level="H2" />
+
+                            <Text
+                                text="Golden, aromatic, slow-crafted ghee for deep traditional flavour."
+                                textAlign="Center" />
+                        </VBox>
+
+                    </HBox>
+
+                </VBox>
+
+                <!-- DYNAMIC PRODUCTS -->
+                <VBox
+                    class="homeSection liveProductsSection vayvaLiveProducts"
+                    id="productsSection">
+
+                    <VBox class="sectionHeading" alignItems="Center">
+
+                        <Text text="SHOP ONLINE" class="sectionEyebrow" />
+
+                        <Title text="Our Premium Products" level="H1" />
+
+                        <Text
+                            text="Discover fresh, quality dairy products crafted with tradition."
+                            class="sectionIntro"
+                            textAlign="Center" />
+
+                    </VBox>
+
+                    <!-- TOOLBAR -->
+                    <HBox
+                        class="productToolbar vayvaProductToolbar"
+                        alignItems="Center"
+                        justifyContent="SpaceBetween"
+                        wrap="Wrap">
+
+                        <Text
+                            id="productCount"
+                            text="Products"
+                            class="productCountText" />
+
+                        <Button
+                            text="View Cart"
+                            icon="sap-icon://cart"
+                            type="Emphasized"
+                            press=".onOpenCart"
+                            class="viewCartButton" />
+
+                    </HBox>
+
+                    <!-- ERROR -->
+                    <MessageStrip
+                        id="productError"
+                        text=""
+                        visible="false"
+                        type="Error"
+                        showIcon="true"
+                        class="vayvaProductError" />
+
+                    <!-- LOADING -->
+                    <VBox
+                        id="productLoading"
+                        visible="false"
+                        alignItems="Center"
+                        class="productLoading vayvaProductLoading">
+
+                        <BusyIndicator size="2rem" />
+
+                        <Text text="Loading products..." />
+
+                    </VBox>
+
+                    <!-- PRODUCT GRID -->
+                    <VBox class="productGridContainer vayvaProductGridContainer">
+
+                        <HBox
+                            id="productGrid"
+                            items="{products>/products}"
+                            wrap="Wrap"
+                            justifyContent="Center">
+
+                            <items>
+                                <VBox class="liveProductCard vayvaLiveProductCard">
+
+                                    <!-- IMAGE -->
+                                    <VBox class="productImageContainer vayvaProductImageContainer">
+
+                                        <Image
+                                            src="{products>imageUrl}"
+                                            alt="{products>product_name}"
+                                            width="100%"
+                                            height="13rem"
+                                            mode="sap.ui.core.ImageMode.ScaleAspectFill"
+                                            visible="{= !!${products>imageUrl} }"
+                                            class="productImage vayvaProductImage" />
+
+                                        <VBox
+                                            class="productImagePlaceholder vayvaProductImagePlaceholder"
+                                            visible="{= !${products>imageUrl} }"
+                                            alignItems="Center"
+                                            justifyContent="Center">
+
+                                            <core:Icon
+                                                src="sap-icon://nutrition-activity" />
+
+                                            <Text text="Breezee Dairy" />
+
+                                        </VBox>
+
+                                        <!-- BADGES -->
+                                        <HBox
+                                            class="productBadgeContainer vayvaProductBadgeContainer"
+                                            wrap="Wrap">
+
+                                            <ObjectStatus
+                                                text="OFFER"
+                                                state="Success"
+                                                visible="{products>is_offer}" />
+
+                                            <ObjectStatus
+                                                text="FEATURED"
+                                                state="Information"
+                                                visible="{products>is_featured}" />
+
+                                        </HBox>
+
+                                    </VBox>
+
+                                    <!-- DETAILS -->
+                                    <VBox class="productDetails vayvaProductDetails">
+
+                                        <Text
+                                            text="{products>category_name}"
+                                            class="productCategory" />
+
+                                        <Title
+                                            text="{products>product_name}"
+                                            level="H3"
+                                            class="productName" />
+
+                                        <Text
+                                            text="{products>product_code}"
+                                            class="productCode" />
+
+                                        <!-- PRICES -->
+                                        <HBox
+                                            class="productPriceRow vayvaProductPriceRow"
+                                            alignItems="Center"
+                                            wrap="Wrap">
+
+                                            <Text
+                                                text="{products>selling_priceText}"
+                                                class="productSellingPrice" />
+
+                                            <Text
+                                                text="{products>mrpText}"
+                                                class="productMRP"
+                                                visible="{products>hasDiscount}" />
+
+                                            <ObjectStatus
+                                                text="{products>discountText}"
+                                                state="Success"
+                                                visible="{products>hasDiscount}" />
+
+                                        </HBox>
+
+                                        <!-- ADD TO CART -->
+                                        <HBox
+                                            class="productCartActions vayvaProductCartActions"
+                                            alignItems="Center"
+                                            justifyContent="Center">
+
+                                            <Button
+                                                text="Add to Cart"
+                                                icon="sap-icon://cart"
+                                                type="Emphasized"
+                                                width="100%"
+                                                visible="{= ${products>cartQuantity} === 0 }"
+                                                press=".onAddProduct"
+                                                class="addProductButton" />
+
+                                            <!-- QUANTITY -->
+                                            <HBox
+                                                alignItems="Center"
+                                                justifyContent="Center"
+                                                class="quantityControl vayvaQuantityControl"
+                                                visible="{= ${products>cartQuantity} > 0 }">
+
+                                                <Button
+                                                    icon="sap-icon://less"
+                                                    type="Transparent"
+                                                    press=".onDecreaseProduct" />
+
+                                                <Text
+                                                    text="{products>cartQuantity}"
+                                                    class="productQuantity" />
+
+                                                <Button
+                                                    icon="sap-icon://add"
+                                                    type="Transparent"
+                                                    press=".onIncreaseProduct" />
+
+                                            </HBox>
+
+                                        </HBox>
+
+                                    </VBox>
+
+                                </VBox>
+                            </items>
+
+                        </HBox>
+
+                    </VBox>
+
+                    <!-- EMPTY -->
+                    <VBox
+                        id="emptyProducts"
+                        visible="false"
+                        alignItems="Center"
+                        class="emptyProducts vayvaEmptyProducts">
+
+                        <VBox class="vayvaEmptyProductsIcon">
+                            <core:Icon src="sap-icon://product" />
+                        </VBox>
+
+                        <Title
+                            text="No products available"
+                            level="H3" />
+
+                        <Text text="Please check again later." />
+
+                    </VBox>
+
+                </VBox>
+
+                <!-- BUTTER BENEFITS -->
+                <VBox class="homeSection butterSection vayvaButterSection">
+
+                    <VBox class="sectionHeading" alignItems="Center">
+                        <Text text="PURE TRADITION" class="sectionEyebrow" />
+
+                        <Title text="Benefits of Yellow &amp; White Butter" level="H1" />
+
+                        <Text
+                            text="At Breezee Dairy Foods, we preserve the authentic goodness of traditional butter. Whether you prefer Yellow Butter or White Butter, both are crafted using quality ingredients and time-honoured methods."
+                            class="sectionIntro"
+                            textAlign="Center" />
+                    </VBox>
+
+                    <HBox
+                        class="butterGrid vayvaButterGrid"
+                        wrap="Wrap"
+                        justifyContent="Center">
+
+                        <!-- YELLOW -->
+                        <VBox class="butterCard yellowButter vayvaButterCard">
+
+                            <HBox alignItems="Center" class="vayvaButterCardHeading">
+                                <Text text="🟡" />
+                                <Title text="Yellow Butter" level="H2" />
+                            </HBox>
+
+                            <Text
+                                text="Naturally rich, creamy and aromatic, prepared from premium cow cream." />
+
+                            <VBox class="benefitList vayvaBenefitList">
+                                <Text text="✔ Naturally rich in Beta-Carotene (Vitamin A)" />
+                                <Text text="✔ Contains nutrients that support normal body functions" />
+                                <Text text="✔ Source of dietary fats and energy" />
+                                <Text text="✔ Enhances the flavour of breads, rotis and curries" />
+                                <Text text="✔ Suitable for baking and cooking" />
+                                <Text text="✔ Smooth texture with rich golden colour" />
+                                <Text text="✔ Made using traditional churning methods" />
+                            </VBox>
+
+                        </VBox>
+
+                        <!-- WHITE -->
+                        <VBox class="butterCard whiteButter vayvaButterCard">
+
+                            <HBox alignItems="Center" class="vayvaButterCardHeading">
+                                <Text text="⚪" />
+                                <Title text="White Butter" level="H2" />
+                            </HBox>
+
+                            <Text
+                                text="Freshly churned White Butter (Makhan), soft and traditionally loved across Indian households." />
+
+                            <VBox class="benefitList vayvaBenefitList">
+                                <Text text="✔ Freshly churned traditional butter" />
+                                <Text text="✔ Natural energy from dairy fats" />
+                                <Text text="✔ Made from quality milk and cream" />
+                                <Text text="✔ Free from artificial colours and flavours, subject to product formulation" />
+                                <Text text="✔ Soft, creamy texture" />
+                                <Text text="✔ Ideal with parathas, chapatis and traditional dishes" />
+                                <Text text="✔ Crafted to preserve authentic taste" />
+                            </VBox>
+
+                        </VBox>
+
+                    </HBox>
+
+                </VBox>
+
+                <!-- PROCESS -->
+                <VBox class="homeSection processSection vayvaProcessSection">
+
+                    <VBox class="sectionHeading" alignItems="Center">
+                        <Text text="HOW WE MAKE IT" class="sectionEyebrow" />
+                        <Title text="Our Farm-to-Table Process" level="H1" />
+                    </VBox>
+
+                    <HBox
+                        class="processGrid vayvaProcessGrid"
+                        justifyContent="Center"
+                        wrap="Wrap">
+
+                        <VBox class="processCard vayvaProcessCard" alignItems="Center">
+                            <Title text="01" level="H1" class="processNumber" />
+                            <core:Icon src="sap-icon://shipping-status" />
+                            <Title text="Fresh Milk Collection" level="H3" />
+                            <Text text="Milk sourced from trusted local farms." textAlign="Center" />
+                        </VBox>
+
+                        <VBox class="processCard vayvaProcessCard" alignItems="Center">
+                            <Title text="02" level="H1" class="processNumber" />
+                            <core:Icon src="sap-icon://refresh" />
+                            <Title text="Traditional Churning" level="H3" />
+                            <Text text="Prepared using time-tested traditional methods." textAlign="Center" />
+                        </VBox>
+
+                        <VBox class="processCard vayvaProcessCard" alignItems="Center">
+                            <Title text="03" level="H1" class="processNumber" />
+                            <core:Icon src="sap-icon://quality-issue" />
+                            <Title text="Quality Testing" level="H3" />
+                            <Text text="Each batch undergoes quality checks." textAlign="Center" />
+                        </VBox>
+
+                        <VBox class="processCard vayvaProcessCard" alignItems="Center">
+                            <Title text="04" level="H1" class="processNumber" />
+                            <core:Icon src="sap-icon://box" />
+                            <Title text="Hygienic Packaging" level="H3" />
+                            <Text text="Packed carefully to maintain quality and freshness." textAlign="Center" />
+                        </VBox>
+
+                    </HBox>
+
+                </VBox>
+
+                <!-- DYNAMIC STORES -->
+                <VBox class="homeSection homeDetails vayvaHomeDetails">
+
+                    <VBox class="sectionHeading" alignItems="Center">
+                        <Text text="OUR NETWORK" class="sectionEyebrow" />
+                        <Title text="Our Store" level="H1" />
+                    </VBox>
+
+                    <List
+                        id="storeList"
+                        items="{home>/stores}"
+                        noDataText="No stores currently available"
+                        class="homeStoreList vayvaHomeStoreList">
+
+                        <CustomListItem>
+                            <HBox
+                                alignItems="Center"
+                                justifyContent="SpaceBetween"
+                                class="sapUiSmallMargin vayvaStoreListItem"
+                                wrap="Wrap">
+
+                                <VBox>
+                                    <Title text="{home>store_name}" level="H3" />
+                                    <Text text="{home>city} • {home>store_code}" />
+                                </VBox>
+
+                                <ObjectStatus
+                                    text="Default Store"
+                                    state="Success"
+                                    visible="{home>is_default}" />
+
+                            </HBox>
+                        </CustomListItem>
+                    </List>
+
+                    <!-- DELIVERY PINCODES -->
+                    <VBox class="vayvaPincodeCoverage">
+
+                        <HBox
+                            alignItems="Center"
+                            class="vayvaCoverageHeading">
+
+                            <core:Icon src="sap-icon://map" />
+
+                            <Title
+                                text="Delivery Availability"
+                                level="H2" />
+
+                        </HBox>
+
+                        <List
+                            items="{home>/pincodes}"
+                            noDataText="Delivery coverage not available"
+                            class="vayvaCoverageList">
+
+                            <StandardListItem
+                                title="{home>pincode}"
+                                description="{home>area_name} • {home>city}"
+                                info="{= ${home>delivery_available} ? 'Delivery available' : 'Unavailable' }"
+                                infoState="{= ${home>delivery_available} ? 'Success' : 'Error' }" />
+
+                        </List>
+
+                    </VBox>
+
+                </VBox>
+
+                <!-- DYNAMIC ORDER SETTINGS -->
+                <VBox class="homeSection homeSettingsSection vayvaHomeSettingsSection">
+
+                    <VBox class="sectionHeading" alignItems="Center">
+                        <Text text="ORDER WITH CONFIDENCE" class="sectionEyebrow" />
+                        <Title text="Delivery &amp; Order Information" level="H1" />
+                    </VBox>
+
+                    <VBox class="homeSettings vayvaHomeSettings">
+
+                        <HBox alignItems="Center" class="settingRow vayvaSettingRow">
+                            <core:Icon src="sap-icon://money-bills" />
+                            <Text id="minimumOrder" />
+                        </HBox>
+
+                        <HBox alignItems="Center" class="settingRow vayvaSettingRow">
+                            <core:Icon src="sap-icon://money-bills" />
+                            <Text id="maximumOrder" />
+                        </HBox>
+
+                        <HBox alignItems="Center" class="settingRow vayvaSettingRow">
+                            <core:Icon src="sap-icon://shipping-status" />
+                            <Text id="deliveryCharge" />
+                        </HBox>
+
+                        <HBox alignItems="Center" class="settingRow vayvaSettingRow">
+                            <core:Icon src="sap-icon://discount" />
+                            <Text id="freeDelivery" />
+                        </HBox>
+
+                        <HBox alignItems="Center" class="settingRow vayvaSettingRow">
+                            <core:Icon src="sap-icon://wallet" />
+                            <Text id="paymentOptions" />
+                        </HBox>
+
+                        <HBox alignItems="Center" class="settingRow vayvaSettingRow">
+                            <core:Icon src="sap-icon://status-positive" />
+                            <Text id="ordersStatus" />
+                        </HBox>
+
+                    </VBox>
+
+                </VBox>
+
+                <!-- CONTACT -->
+                <VBox class="homeSection contactSection vayvaContactSection">
+
+                    <VBox class="sectionHeading" alignItems="Center">
+                        <Text text="GET IN TOUCH" class="sectionEyebrow" />
+                        <Title text="Contact Us" level="H1" />
+                    </VBox>
+
+                    <HBox
+                        class="contactGrid vayvaContactGrid"
+                        wrap="Wrap"
+                        justifyContent="Center">
+
+                        <VBox class="contactCard vayvaContactCard">
+                            <VBox class="vayvaContactIconWrap">
+                                <core:Icon src="sap-icon://map" />
+                            </VBox>
+
+                            <Title text="Address" level="H3" />
+
+                            <Text text="{publicDetails>/address}" />
+                        </VBox>
+
+                        <VBox class="contactCard vayvaContactCard">
+                            <VBox class="vayvaContactIconWrap">
+                                <core:Icon src="sap-icon://call" />
+                            </VBox>
+
+                            <Title text="Phone" level="H3" />
+
+                            <Link
+                                text="{publicDetails>/phone}"
+                                href="{= 'tel:' + ${publicDetails>/phone} }" />
+                        </VBox>
+
+                        <VBox class="contactCard vayvaContactCard">
+                            <VBox class="vayvaContactIconWrap">
+                                <core:Icon src="sap-icon://email" />
+                            </VBox>
+
+                            <Title text="Email" level="H3" />
+
+                            <Link
+                                text="{publicDetails>/email}"
+                                href="{= 'mailto:' + ${publicDetails>/email} }" />
+                        </VBox>
+
+                    </HBox>
+
+                </VBox>
+
+                <!-- FINAL CTA -->
+                <VBox
+                    class="homeCTA vayvaHomeCTA"
+                    alignItems="Center">
+
+                    <VBox class="vayvaHomeCTAInner" alignItems="Center">
+
+                        <core:Icon src="sap-icon://nutrition-activity" />
+
+                        <Title
+                            text="Taste the Tradition. Trust the Quality."
+                            level="H1" />
+
+                        <Text
+                            text="Discover the richness of traditional dairy, crafted with care."
+                            class="vayvaCTASubtitle" />
+
+                       
+
+                    </VBox>
+
+                    <Toolbar class="homeFooter vayvaHomeFooter">
+                        <ToolbarSpacer />
+                        <Text text="{publicDetails>/footer_text}" />
+                        <ToolbarSpacer />
+                    </Toolbar>
+
+						<!-- VAYVA BRAND SIGNATURE -->
+<VBox
+    class="vayvaBrandSignature"
+    alignItems="Center"
+    justifyContent="Center">
+
+    <HBox
+        alignItems="Center"
+        justifyContent="Center"
+        class="vayvaSignatureInner">
+
+        <core:Icon
+            src="sap-icon://laptop"
+            size="1rem"
+            class="vayvaSignatureIcon"/>
+
+        <Text text="Developed &amp; Maintained by"/>
+    </HBox>
+
+    <Title
+        text="Vayva Technologies"
+        level="H2"
+        class="vayvaSignatureBrand"/>
+    <Title text=""/>
+    <Title text=""/>
+    <Title text=""/>
+    <Title text=""/>
+ 
+</VBox>
+
+                </VBox>
+
+
+			
+
+            </VBox>
+        </content>
+
+        <!-- FOOTER -->
+        <footer>
+            <Toolbar class="homeFooter vayvaHomePageFooter">
+                <ToolbarSpacer />
+                <Text id="footerName" text="Breezee Dairy Foods" />
+                <ToolbarSpacer />
+            </Toolbar>
+        </footer>
+
+    </Page>
+
+</mvc:View>

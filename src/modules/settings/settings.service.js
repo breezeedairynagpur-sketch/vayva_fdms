@@ -57,10 +57,35 @@ const deleteAppSetting = async (id) => {
     };
 };
 
+// GET homepage master data grouped by setting_group
+const getHomePageMasterDataDetails = async () => {
+    // console.log("HOMEPAGE MASTER DATA CONTROLLER CALLED");
+    const [rows] = await pool.query(
+        `SELECT setting_group, setting_key, setting_value
+         FROM app_settings
+         ORDER BY sort_order ASC`
+    );
+
+    const groupedData = {};
+
+    rows.forEach((row) => {
+        const { setting_group, setting_key, setting_value } = row;
+
+        if (!groupedData[setting_group]) {
+            groupedData[setting_group] = {};
+        }
+
+        groupedData[setting_group][setting_key] = setting_value;
+    });
+
+    return groupedData;
+};
+
 module.exports = {
     getAppSettings,
     getAppSettingById,
     createAppSetting,
     updateAppSetting,
-    deleteAppSetting
+    deleteAppSetting,
+    getHomePageMasterDataDetails
 };

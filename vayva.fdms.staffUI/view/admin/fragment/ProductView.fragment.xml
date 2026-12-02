@@ -1,0 +1,326 @@
+
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:layout="sap.ui.layout">
+
+    <Dialog
+        id="productViewDialog"
+        title="Product Overview"
+        contentWidth="850px"
+        contentHeight="85%"
+        stretchOnPhone="true"
+        resizable="true"
+        draggable="true"
+        verticalScrolling="false">
+
+        <content>
+            <ScrollContainer
+                vertical="true"
+                horizontal="false"
+                height="100%"
+                width="100%">
+
+                <VBox class="sapUiMediumMargin" width="auto">
+
+                    <!-- PRODUCT HEADER -->
+                    <HBox
+                        alignItems="Center"
+                        justifyContent="SpaceBetween"
+                        wrap="Wrap"
+                        class="sapUiSmallMarginBottom">
+
+                        <VBox>
+                            <Title
+                                text="{detail>/product_name}"
+                                level="H2"/>
+
+                            <ObjectIdentifier
+                                title="{detail>/product_code}"
+                                text="{detail>/sku}"/>
+                        </VBox>
+
+                        <ObjectStatus
+                            text="{detail>/status}"
+                            state="Success"
+                            inverted="true"/>
+                    </HBox>
+
+                    <!-- PRODUCT DETAILS -->
+                    <Panel
+                        headerText="General Information"
+                        expandable="true"
+                        expanded="true"
+                        class="sapUiSmallMarginBottom">
+
+                        <content>
+                            <layout:Grid
+                                defaultSpan="L6 M6 S12"
+                                hSpacing="2"
+                                vSpacing="1">
+
+                                <VBox class="sapUiSmallMargin">
+                                    <Label text="Category"/>
+                                    <Text text="{detail>/category_name}"/>
+                                </VBox>
+
+                                <VBox class="sapUiSmallMargin">
+                                    <Label text="Brand"/>
+                                    <Text text="{detail>/brand}"/>
+                                </VBox>
+
+                                <VBox class="sapUiSmallMargin">
+                                    <Label text="Manufacturer"/>
+                                    <Text text="{detail>/manufacturer}"/>
+                                </VBox>
+
+                                <VBox class="sapUiSmallMargin">
+                                    <Label text="Model Number"/>
+                                    <Text text="{detail>/model_number}"/>
+                                </VBox>
+
+                                <VBox class="sapUiSmallMargin">
+                                    <Label text="SKU"/>
+                                    <Text text="{detail>/sku}"/>
+                                </VBox>
+
+                                <VBox class="sapUiSmallMargin">
+                                    <Label text="HSN Code"/>
+                                    <Text text="{detail>/hsn_code}"/>
+                                </VBox>
+
+                                <VBox class="sapUiSmallMargin">
+                                    <Label text="Lab Code"/>
+                                    <Text text="{detail>/lab_code}"/>
+                                </VBox>
+
+                                <VBox class="sapUiSmallMargin">
+                                    <Label text="Unit"/>
+                                    <Text text="{detail>/unit}"/>
+                                </VBox>
+
+                            </layout:Grid>
+                        </content>
+                    </Panel>
+
+                    <!-- PRICING -->
+                    <Panel
+                        headerText="Pricing and Tax Information"
+                        expandable="true"
+                        expanded="true"
+                        class="sapUiSmallMarginBottom">
+
+                        <content>
+                            <layout:Grid
+                                defaultSpan="L6 M6 S12"
+                                hSpacing="2"
+                                vSpacing="1">
+
+                                <VBox class="sapUiSmallMargin">
+                                    <Label text="MRP"/>
+                                    <ObjectNumber
+                                        number="{detail>/mrp}"
+                                        emphasized="true"/>
+                                </VBox>
+
+                                <VBox class="sapUiSmallMargin">
+                                    <Label text="Selling Price"/>
+                                    <ObjectNumber
+                                        number="{detail>/selling_price}"
+                                        state="Success"
+                                        emphasized="true"/>
+                                </VBox>
+
+                                <VBox class="sapUiSmallMargin">
+                                    <Label text="Discount Type"/>
+                                    <Text text="{detail>/discount_type}"/>
+                                </VBox>
+
+                                <VBox class="sapUiSmallMargin">
+                                    <Label text="Discount Value"/>
+                                    <Text text="{detail>/discount_value}"/>
+                                </VBox>
+
+                                <VBox class="sapUiSmallMargin">
+                                    <Label text="Tax Percentage"/>
+                                    <Text text="{detail>/tax_percentage}"/>
+                                </VBox>
+
+                                <VBox class="sapUiSmallMargin">
+                                    <Label text="Tax Inclusive"/>
+                                    <Text text="{detail>/tax_inclusive}"/>
+                                </VBox>
+
+                            </layout:Grid>
+                        </content>
+                    </Panel>
+
+                    <!-- WEIGHT -->
+                    <Panel
+                        headerText="Weight Information"
+                        expandable="true"
+                        expanded="true"
+                        class="sapUiSmallMarginBottom">
+
+                        <content>
+                            <HBox
+                                class="sapUiMediumMargin"
+                                wrap="Wrap"
+                                alignItems="Center">
+
+                                <VBox class="sapUiMediumMarginEnd">
+                                    <Label text="Weight"/>
+                                    <ObjectNumber
+                                        number="{detail>/weight}"/>
+                                </VBox>
+
+                                <VBox>
+                                    <Label text="Weight Unit"/>
+                                    <Text text="{detail>/weight_unit}"/>
+                                </VBox>
+
+                            </HBox>
+                        </content>
+                    </Panel>
+
+                    <!-- DESCRIPTIONS -->
+                    <Panel
+                        headerText="Product Description"
+                        expandable="true"
+                        expanded="true"
+                        class="sapUiSmallMarginBottom">
+
+                        <content>
+                            <VBox class="sapUiMediumMargin">
+
+                                <Label text="Short Description"/>
+                                <Text
+                                    text="{detail>/short_description}"
+                                    wrapping="true"
+                                    class="sapUiSmallMarginBottom"/>
+
+                                <Label text="Full Description"/>
+                                <Text
+                                    text="{detail>/description}"
+                                    wrapping="true"/>
+
+                            </VBox>
+                        </content>
+                    </Panel>
+
+                    <!-- SPECIFICATIONS -->
+                    <Panel
+                        headerText="Specifications"
+                        expandable="true"
+                        expanded="true"
+                        class="sapUiSmallMarginBottom">
+
+                        <content>
+                            <Text
+                                text="{detail>/specifications}"
+                                wrapping="true"
+                                class="sapUiMediumMargin"/>
+                        </content>
+                    </Panel>
+
+                    <!-- IMAGES -->
+                    <Panel
+                        headerText="Product Gallery"
+                        expandable="true"
+                        expanded="true"
+                        class="sapUiSmallMarginBottom">
+
+                        <content>
+                            <VBox class="sapUiMediumMargin">
+
+                                <Title
+                                    text="Primary Image"
+                                    level="H5"/>
+
+                                <Image
+                                    src="{detail>/primary_image}"
+                                    width="100%"
+                                    height="260px"
+                                    densityAware="false"
+                                    decorative="false"
+                                    class="sapUiSmallMarginBottom"/>
+
+                                <Title
+                                    text="Additional Images"
+                                    level="H5"
+                                    class="sapUiSmallMarginTop sapUiSmallMarginBottom"/>
+
+                                <HBox
+                                    wrap="Wrap"
+                                    alignItems="Start"
+                                    items="{detail>/images}">
+
+                                    <VBox
+                                        width="150px"
+                                        class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+
+                                        <Image
+                                            src="{
+        path: 'detail>image_path',
+        formatter: '.formatter.formatProductImage'
+    }"
+   
+                                            width="140px"
+                                            height="120px"
+                                            densityAware="false"
+                                            decorative="false"/>
+
+                                        <ObjectStatus
+                                            text="Primary Image"
+                                            state="Success"
+                                            visible="{detail>is_primary}"
+                                            class="sapUiTinyMarginTop"/>
+
+                                    </VBox>
+
+                                </HBox>
+
+                            </VBox>
+                        </content>
+                    </Panel>
+
+                    <!-- SEO -->
+                    <Panel
+                        headerText="SEO Information"
+                        expandable="true"
+                        expanded="false"
+                        class="sapUiSmallMarginBottom">
+
+                        <content>
+                            <VBox class="sapUiMediumMargin">
+
+                                <Label text="Meta Title"/>
+                                <Text
+                                    text="{detail>/meta_title}"
+                                    wrapping="true"
+                                    class="sapUiSmallMarginBottom"/>
+
+                                <Label text="Meta Description"/>
+                                <Text
+                                    text="{detail>/meta_description}"
+                                    wrapping="true"/>
+
+                            </VBox>
+                        </content>
+                    </Panel>
+
+                </VBox>
+            </ScrollContainer>
+        </content>
+
+        <endButton>
+            <Button
+                text="Close"
+                icon="sap-icon://decline"
+                type="Emphasized"
+                press=".onCloseDialog"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

@@ -1,0 +1,259 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        title="Coupon Usage History"
+        contentWidth="90%"
+        contentHeight="85%"
+        stretchOnPhone="true"
+        resizable="true">
+
+        <content>
+
+            <VBox class="sapUiSmallMargin">
+
+                <!-- COUPON INFO -->
+                <Title
+                    text="{history>/coupon/coupon_code}"
+                    level="H2"/>
+
+                <Text
+                    text="{history>/coupon/discount_type}"
+                    class="sapUiSmallMarginBottom"/>
+
+                <!-- HISTORY KPIs -->
+                <HBox
+                    wrap="Wrap"
+                    justifyContent="SpaceBetween"
+                    class="sapUiSmallMarginBottom">
+
+                    <VBox>
+                        <Text text="Total Usage"/>
+                        <ObjectNumber
+                            number="{history>/kpis/totalUsage}"/>
+                    </VBox>
+
+                    <VBox>
+                        <Text text="Total Discount"/>
+                        <ObjectNumber
+                            number="{history>/kpis/totalDiscount}"
+                            unit="₹"/>
+                    </VBox>
+
+                    <VBox>
+                        <Text text="Total Order Value"/>
+                        <ObjectNumber
+                            number="{history>/kpis/totalOrderValue}"
+                            unit="₹"/>
+                    </VBox>
+
+                    <VBox>
+                        <Text text="Delivered Orders"/>
+                        <ObjectNumber
+                            number="{history>/kpis/deliveredOrders}"
+                            state="Success"/>
+                    </VBox>
+
+                    <VBox>
+                        <Text text="Cancelled Orders"/>
+                        <ObjectNumber
+                            number="{history>/kpis/cancelledOrders}"
+                            state="Warning"/>
+                    </VBox>
+
+                </HBox>
+
+                <!-- FILTERS -->
+                <HBox
+                    wrap="Wrap"
+                    alignItems="Center"
+                    class="sapUiSmallMarginBottom">
+
+                    <SearchField
+                        width="15rem"
+                        placeholder="Order, customer, mobile"
+                        value="{history>/search}"
+                        search=".onHistoryFilter"/>
+
+                    <Select
+                        width="13rem"
+                        selectedKey="{history>/orderStatus}"
+                        change=".onHistoryFilter"
+                        class="sapUiSmallMarginBegin">
+
+                        <items>
+                            <core:Item key="" text="All Order Status"/>
+                            <core:Item key="order_placed" text="Order Placed"/>
+                            <core:Item key="confirmed" text="Confirmed"/>
+                            <core:Item key="processing" text="Processing"/>
+                            <core:Item key="ready_for_dispatch" text="Ready for Dispatch"/>
+                            <core:Item key="assigned" text="Assigned"/>
+                            <core:Item key="accepted" text="Accepted"/>
+                            <core:Item key="picked_up" text="Picked Up"/>
+                            <core:Item key="out_for_delivery" text="Out for Delivery"/>
+                            <core:Item key="delivered" text="Delivered"/>
+                            <core:Item key="cancelled" text="Cancelled"/>
+                            <core:Item key="returned" text="Returned"/>
+                            <core:Item key="refunded" text="Refunded"/>
+                        </items>
+                    </Select>
+
+                    <Select
+                        width="12rem"
+                        selectedKey="{history>/paymentStatus}"
+                        change=".onHistoryFilter"
+                        class="sapUiSmallMarginBegin">
+
+                        <items>
+                            <core:Item key="" text="All Payment Status"/>
+                            <core:Item key="pending" text="Pending"/>
+                            <core:Item key="initiated" text="Initiated"/>
+                            <core:Item key="paid" text="Paid"/>
+                            <core:Item key="failed" text="Failed"/>
+                            <core:Item key="cancelled" text="Cancelled"/>
+                            <core:Item key="partially_refunded" text="Partially Refunded"/>
+                            <core:Item key="refunded" text="Refunded"/>
+                        </items>
+                    </Select>
+
+                    <DatePicker
+                        width="11rem"
+                        value="{history>/dateFrom}"
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="dd MMM yyyy"
+                        placeholder="From date"
+                        change=".onHistoryFilter"
+                        class="sapUiSmallMarginBegin"/>
+
+                    <DatePicker
+                        width="11rem"
+                        value="{history>/dateTo}"
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="dd MMM yyyy"
+                        placeholder="To date"
+                        change=".onHistoryFilter"
+                        class="sapUiSmallMarginBegin"/>
+
+                    <Button
+                        text="Clear"
+                        icon="sap-icon://clear-filter"
+                        press=".onClearHistoryFilters"
+                        class="sapUiSmallMarginBegin"/>
+
+                </HBox>
+
+                <!-- HISTORY TABLE -->
+                <Table
+                    items="{history>/history}"
+                    growing="true"
+                    growingThreshold="30"
+                    sticky="ColumnHeaders">
+
+                    <columns>
+
+                        <Column>
+                            <Text text="Order Number"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Customer"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Mobile"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Order Status"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Payment"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Subtotal"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Coupon Discount"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Grand Total"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Order Date"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Delivery Date"/>
+                        </Column>
+
+                    </columns>
+
+                    <items>
+
+                        <ColumnListItem>
+
+                            <cells>
+
+                                <Text
+                                    text="{history>order_number}"/>
+
+                                <Text
+                                    text="{history>customer_name}"/>
+
+                                <Text
+                                    text="{history>contact_mobile}"/>
+
+                                <Text
+                                    text="{history>order_status}"/>
+
+                                <Text
+                                    text="{history>payment_status}"/>
+
+                                <ObjectNumber
+                                    number="{history>subtotal}"
+                                    unit="₹"/>
+
+                                <ObjectNumber
+                                    number="{history>coupon_discount}"
+                                    unit="₹"
+                                    state="Success"/>
+
+                                <ObjectNumber
+                                    number="{history>grand_total}"
+                                    unit="₹"/>
+
+                                <Text
+                                    text="{history>order_date}"/>
+
+                                <Text
+                                    text="{history>delivery_date}"/>
+
+                            </cells>
+
+                        </ColumnListItem>
+
+                    </items>
+
+                </Table>
+
+            </VBox>
+
+        </content>
+
+        <endButton>
+
+            <Button
+                text="Close"
+                press=".onCloseHistory"/>
+
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

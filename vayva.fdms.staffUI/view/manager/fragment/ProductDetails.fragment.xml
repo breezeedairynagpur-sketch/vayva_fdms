@@ -1,0 +1,252 @@
+
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form">
+
+    <Dialog
+        id="productDetailsDialog"
+        title="Product Details"
+        contentWidth="850px"
+        contentHeight="80%"
+        stretchOnPhone="true"
+        draggable="true"
+        resizable="true">
+
+        <content>
+            <VBox
+                class="sapUiResponsiveContentPadding"
+                width="100%">
+
+                <!-- Product Header -->
+                <HBox
+                    alignItems="Center"
+                    wrap="Wrap"
+                    class="sapUiSmallMarginBottom">
+
+                    <!-- <Image
+                        src="{productDetail>/primary_image}"
+                        width="110px"
+                        height="110px"
+                        densityAware="false"
+                        decorative="false"
+                        alt="{productDetail>/product_name}"
+                        class="sapUiSmallMarginEnd"/> -->
+
+                    <VBox>
+                        <Title
+                            text="{productDetail>/product_name}"
+                            level="H2"/>
+
+                        <Text
+                            text="{productDetail>/product_code}"/>
+
+                        <ObjectStatus
+                            text="{productDetail>/status}"
+                            state="{= ${productDetail>/status} === 'active' ? 'Success' : 'Error' }"/>
+                    </VBox>
+
+                </HBox>
+
+                <MessageStrip
+                    text="Product information is displayed in read-only mode."
+                    type="Information"
+                    showIcon="true"
+                    class="sapUiSmallMarginBottom"/>
+
+                <!-- Basic Information -->
+                <Title
+                    text="Basic Information"
+                    level="H3"
+                    class="sapUiSmallMarginTop"/>
+
+                <form:SimpleForm
+                    editable="false"
+                    layout="ResponsiveGridLayout"
+                    columnsXL="2"
+                    columnsL="2"
+                    columnsM="2"
+                    labelSpanXL="4"
+                    labelSpanL="4"
+                    labelSpanM="4">
+
+                    <Label text="Product Name"/>
+                    <Text text="{productDetail>/product_name}"/>
+
+                    <Label text="Product Code"/>
+                    <Text text="{productDetail>/product_code}"/>
+
+                    <Label text="SKU"/>
+                    <Text text="{productDetail>/sku}"/>
+
+                    <Label text="Slug"/>
+                    <Text text="{productDetail>/slug}"/>
+
+                    <Label text="Category"/>
+                    <Text text="{productDetail>/category_name}"/>
+
+                    <Label text="Category Code"/>
+                    <Text text="{productDetail>/category_code}"/>
+
+                    <Label text="Brand"/>
+                    <Text text="{productDetail>/brand}"/>
+
+                    <Label text="Manufacturer"/>
+                    <Text text="{productDetail>/manufacturer}"/>
+
+                    <Label text="Model Number"/>
+                    <Text text="{productDetail>/model_number}"/>
+
+                    <Label text="HSN Code"/>
+                    <Text text="{productDetail>/hsn_code}"/>
+
+                    <Label text="Unit"/>
+                    <Text text="{productDetail>/unit}"/>
+
+                    <Label text="Lab Code"/>
+                    <Text text="{productDetail>/lab_code}"/>
+
+                </form:SimpleForm>
+
+                <!-- Pricing -->
+                <Title
+                    text="Pricing and Tax"
+                    level="H3"
+                    class="sapUiSmallMarginTop"/>
+
+                <form:SimpleForm
+                    editable="false"
+                    layout="ResponsiveGridLayout"
+                    columnsXL="2"
+                    columnsL="2"
+                    columnsM="2">
+
+                    <Label text="MRP"/>
+                    <ObjectNumber
+                        number="{productDetail>/mrp}"
+                        unit="₹"/>
+
+                    <Label text="Selling Price"/>
+                    <ObjectNumber
+                        number="{productDetail>/selling_price}"
+                        unit="₹"
+                        state="Success"/>
+
+                    <Label text="Discount Type"/>
+                    <Text text="{productDetail>/discount_type}"/>
+
+                    <Label text="Discount Value"/>
+                    <Text text="{productDetail>/discount_value}"/>
+
+                    <Label text="Tax Percentage"/>
+                    <Text text="{productDetail>/tax_percentage}"/>
+
+                    <Label text="Tax Inclusive"/>
+                    <Text text="{= ${productDetail>/tax_inclusive} ? 'Yes' : 'No' }"/>
+
+                </form:SimpleForm>
+
+                <!-- Product Description -->
+                <Title
+                    text="Description"
+                    level="H3"
+                    class="sapUiSmallMarginTop"/>
+
+                <Text
+                    text="{productDetail>/short_description}"
+                    wrapping="true"
+                    class="sapUiSmallMarginBottom"/>
+
+                <Text
+                    text="{productDetail>/description}"
+                    wrapping="true"/>
+
+                <!-- Additional Information -->
+                <Title
+                    text="Additional Information"
+                    level="H3"
+                    class="sapUiSmallMarginTop"/>
+
+                <form:SimpleForm
+                    editable="false"
+                    layout="ResponsiveGridLayout"
+                    columnsXL="2"
+                    columnsL="2"
+                    columnsM="2">
+
+                    <Label text="Weight"/>
+                    <Text text="{productDetail>/weight}"/>
+
+                    <Label text="Weight Unit"/>
+                    <Text text="{productDetail>/weight_unit}"/>
+
+                    <Label text="Featured"/>
+                    <Text text="{= ${productDetail>/is_featured} ? 'Yes' : 'No' }"/>
+
+                    <Label text="Offer"/>
+                    <Text text="{= ${productDetail>/is_offer} ? 'Yes' : 'No' }"/>
+
+                    <Label text="Meta Title"/>
+                    <Text text="{productDetail>/meta_title}"/>
+
+                    <Label text="Meta Description"/>
+                    <Text text="{productDetail>/meta_description}"/>
+
+                </form:SimpleForm>
+
+                <!-- Specifications -->
+                <Title
+                    text="Specifications"
+                    level="H3"
+                    class="sapUiSmallMarginTop"/>
+
+                <Text
+                    text="{productDetail>/specifications}"
+                    wrapping="true"/>
+
+                <!-- Product Images -->
+               
+<Title
+    text="Product Images"
+    level="H3"
+    class="sapUiSmallMarginTop"/>
+
+<FlexBox
+    items="{productDetail>/images}"
+    wrap="Wrap"
+    alignItems="Start">
+
+    <items>
+        <VBox
+            width="130px"
+            class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+
+            <Image
+                src="{productDetail>image_path}"
+                width="120px"
+                height="110px"
+                densityAware="false"/>
+
+            <ObjectStatus
+                text="Primary Image"
+                state="Success"
+                visible="{= ${productDetail>is_primary} === 1 }"/>
+
+        </VBox>
+    </items>
+
+</FlexBox>
+
+            </VBox>
+        </content>
+
+        <beginButton>
+            <Button
+                text="Close"
+                type="Emphasized"
+                press=".onCloseProductDetails"/>
+        </beginButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

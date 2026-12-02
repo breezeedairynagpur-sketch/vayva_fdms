@@ -1,0 +1,204 @@
+
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        title="Delivery Person Details"
+        contentWidth="950px"
+        contentHeight="650px"
+        resizable="true"
+        draggable="true">
+
+        <content>
+            <VBox class="sapUiMediumMargin" width="100%">
+
+                <!-- Delivery Person -->
+                <ObjectHeader
+                    title="{deliveryDetail>/person/full_name}"
+                    intro="{deliveryDetail>/person/id}"
+                    number="{deliveryDetail>/person/mobile}"
+                    numberUnit="Phone">
+
+                    <statuses>
+                        <ObjectStatus
+                            text="{deliveryDetail>/person/status}"
+                            state="Success"/>
+                    </statuses>
+                </ObjectHeader>
+
+                <!-- Delivery Performance -->
+                <Title
+                    text="Delivery Performance"
+                    level="H3"/>
+
+                <HBox
+                    wrap="Wrap"
+                    class="sapUiSmallMarginBottom">
+
+                    <VBox class="kpiCard">
+                        <Text text="Total Assigned"/>
+                        <Title text="{deliveryDetail>/summary/assigned}"/>
+                    </VBox>
+
+                    <VBox class="kpiCard">
+                        <Text text="Accepted"/>
+                        <Title text="{deliveryDetail>/summary/accepted}"/>
+                    </VBox>
+
+                    <VBox class="kpiCard">
+                        <Text text="Out for Delivery"/>
+                        <Title text="{deliveryDetail>/summary/out_for_delivery}"/>
+                    </VBox>
+
+                    <VBox class="kpiCard">
+                        <Text text="Delivered"/>
+                        <Title text="{deliveryDetail>/summary/delivered}"/>
+                    </VBox>
+
+                    <VBox class="kpiCard">
+                        <Text text="Failed"/>
+                        <Title text="{deliveryDetail>/summary/failed}"/>
+                    </VBox>
+
+                    <VBox class="kpiCard">
+                        <Text text="Returned"/>
+                        <Title text="{deliveryDetail>/summary/returned}"/>
+                    </VBox>
+
+                </HBox>
+
+                <!-- COD Summary -->
+                <Title
+                    text="COD Collection Summary"
+                    level="H3"/>
+
+                <HBox
+                    wrap="Wrap"
+                    class="sapUiSmallMarginBottom">
+
+                    <VBox class="kpiCard">
+                        <Text text="Total COD"/>
+                        <ObjectNumber
+                            number="{deliveryDetail>/summary/total_cod}"
+                            unit="INR"/>
+                    </VBox>
+
+                    <VBox class="kpiCard">
+                        <Text text="Collected"/>
+                        <ObjectNumber
+                            number="{deliveryDetail>/summary/collected}"
+                            unit="INR"/>
+                    </VBox>
+
+                    <VBox class="kpiCard">
+                        <Text text="Cash With Person"/>
+                        <ObjectNumber
+                            number="{deliveryDetail>/summary/with_person}"
+                            unit="INR"/>
+                    </VBox>
+
+                    <VBox class="kpiCard">
+                        <Text text="Handed Over"/>
+                        <ObjectNumber
+                            number="{deliveryDetail>/summary/handed_over}"
+                            unit="INR"/>
+                    </VBox>
+
+                    <VBox class="kpiCard">
+                        <Text text="Not Collected"/>
+                        <ObjectNumber
+                            number="{deliveryDetail>/summary/not_collected}"
+                            unit="INR"/>
+                    </VBox>
+
+                </HBox>
+
+                <!-- Assigned Orders -->
+                <Title
+                    text="Assigned Orders"
+                    level="H3"/>
+
+                <Table
+                    items="{deliveryDetail>/assignedOrders}"
+                    growing="true"
+                    growingThreshold="10">
+
+                    <columns>
+                        <Column>
+                            <Text text="Order Number"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Customer"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Amount"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Payment"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="COD Collected"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Handed Over"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Status"/>
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+
+                                <Text
+                                    text="{deliveryDetail>order_number}"/>
+
+                                <Text
+                                    text="{deliveryDetail>contact_mobile}"/>
+
+                                <ObjectNumber
+                                    number="{deliveryDetail>grand_total}"
+                                    unit="INR"/>
+
+                                <Text
+                                    text="{deliveryDetail>payment_method}"/>
+
+                                <ObjectNumber
+                                    number="{deliveryDetail>collected_amount}"
+                                    unit="INR"/>
+
+                                <ObjectNumber
+                                    number="{deliveryDetail>handed_over_amount}"
+                                    unit="INR"/>
+
+                                <ObjectStatus
+                                    text="{deliveryDetail>assignment_status}"
+                                    state="Information"/>
+
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+
+                </Table>
+
+            </VBox>
+        </content>
+
+        <endButton>
+            <Button
+                text="Close"
+                type="Emphasized"
+                press=".onCloseDeliveryPersonDetail"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

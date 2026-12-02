@@ -1,0 +1,138 @@
+
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.admin.AdminViewOrders"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page title="All Orders" showNavButton="true"
+        navButtonPress=".onNavBack">
+
+        <content>
+            <VBox class="sapUiSmallMargin" width="100%">
+
+                <HBox wrap="Wrap" justifyContent="SpaceBetween"
+                    alignItems="Center" class="sapUiSmallMarginBottom">
+
+                    <SearchField
+                        width="22rem"
+                        placeholder="Search order, customer or mobile"
+                        liveChange=".onSearch"/>
+
+                    <Select width="12rem"
+                        selectedKey="{viewModel>/status}"
+                        change=".onFilterChange">
+                        <core:Item key="" text="All Statuses"/>
+                        <core:Item key="pending" text="Pending"/>
+                        <core:Item key="confirmed" text="Confirmed"/>
+                        <core:Item key="accepted" text="Accepted"/>
+                        <core:Item key="preparing" text="Preparing"/>
+                        <core:Item key="ready" text="Ready"/>
+                        <core:Item key="out_for_delivery" text="Out for Delivery"/>
+                        <core:Item key="delivered" text="Delivered"/>
+                        <core:Item key="cancelled" text="Cancelled"/>
+                        <core:Item key="returned" text="Returned"/>
+                    </Select>
+
+                    <Select width="12rem"
+                        selectedKey="{viewModel>/paymentMethod}"
+                        change=".onFilterChange">
+                        <core:Item key="" text="All Payment Methods"/>
+                        <core:Item key="online" text="Online"/>
+                        <core:Item key="cod" text="Cash on Delivery"/>
+                    </Select>
+
+                    <Button text="Refresh" icon="sap-icon://refresh"
+                        press=".onRefresh"/>
+                </HBox>
+
+                <Table
+                    id="ordersTable"
+                    items="{viewModel>/orders}"
+                    growing="true"
+                    growingThreshold="20"
+                    growingScrollToLoad="true"
+                    mode="None"
+                    sticky="ColumnHeaders">
+
+                    <columns>
+                        <Column width="10rem">
+                            <Text text="Order"/>
+                        </Column>
+
+                        <Column width="14rem">
+                            <Text text="Customer"/>
+                        </Column>
+
+                        <Column width="10rem">
+                            <Text text="Mobile"/>
+                        </Column>
+
+                        <Column width="9rem">
+                            <Text text="Status"/>
+                        </Column>
+
+                        <Column width="9rem">
+                            <Text text="Payment"/>
+                        </Column>
+
+                        <Column width="9rem" hAlign="End">
+                            <Text text="Amount"/>
+                        </Column>
+
+                        <Column width="9rem" hAlign="End">
+                            <Text text="COD Collected"/>
+                        </Column>
+
+                        <Column width="8rem" hAlign="Center">
+                            <Text text="Assignments"/>
+                        </Column>
+
+                        <Column width="8rem" hAlign="Center">
+                            <Text text="Events"/>
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem
+                            type="Navigation"
+                            press=".onOrderPress">
+
+                            <cells>
+                                <ObjectIdentifier
+                                    title="{viewModel>order_number}"
+                                    text="ID: {viewModel>id}"/>
+
+                                <Text text="{viewModel>contact_name}"/>
+
+                                <Text text="{viewModel>contact_mobile}"/>
+
+                                <ObjectStatus
+                                    text="{viewModel>order_status}"
+                                    state="Information"/>
+
+                                <ObjectStatus
+                                    text="{viewModel>payment_method}"
+                                    state="None"/>
+
+                                <Text text="{viewModel>total_amount}"/>
+
+                                <Text text="{viewModel>codCollected}"/>
+
+                                <Text text="{viewModel>deliveryAssignmentCount}"/>
+
+                                <Text text="{viewModel>deliveryEventCount}"/>
+                            </cells>
+
+                        </ColumnListItem>
+                    </items>
+                </Table>
+
+                <Text
+                    text="Orders displayed: {viewModel>/ordersCount}"
+                    class="sapUiSmallMarginTop"/>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

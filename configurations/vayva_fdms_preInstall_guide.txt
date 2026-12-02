@@ -1,0 +1,74 @@
+mkdir vayva_fdms
+cd vayva_fdms
+mkdir src
+mkdir src\config
+mkdir src\services
+mkdir src\controllers
+mkdir src\routes
+
+
+start
+New-Item -ItemType File -Force -Path `
+"src/config/database.js", `
+"src/services/settings.service.js", `
+"src/controllers/settings.controller.js", `
+"src/routes/settings.routes.js", `
+"src/app.js", `
+".env", `
+".env.example", `
+".gitignore", `
+"server.js"
+end
+
+
+npm init -y
+
+
+npm install express dotenv mysql2 cors  
+npm install --save-dev nodemon
+
+
+
+
+
+npm install bcryptjs jsonwebtoken cookie-parser
+npm install jsonwebtoken cookie-parser
+npm install express-validator
+npm install bcryptjs jsonwebtoken
+
+
+node generate-hash.js -- for admin setup 1st time
+inset this into db
+
+
+
+
+
+
+
+npm install react-router-dom
+
+
+
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+
+
+npm install bcrypt
+
+npm install cors cookie-parser
+npm install cookie-parser
+----
+admin
+1212121212
+d5ppD96ZEnvf
+
+delivery
+8825860101
+fLDMQu95bm2F
+
+manager
+8825860102
+jrgqtVoLZjJO
+
+
+npm install multer

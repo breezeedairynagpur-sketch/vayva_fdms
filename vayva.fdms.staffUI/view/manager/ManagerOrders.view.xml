@@ -1,0 +1,213 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    controllerName="vayvaFDMSStaffUI.controller.manager.ManagerOrders">
+
+    <VBox width="100%" class="managerOrdersPage sapUiContentPadding" fitContainer="true">
+
+        <!-- HEADER -->
+        <!-- <VBox class="managerWelcome">
+            <Title text="Manage Orders" level="H1"/>
+            <Text text="Review, confirm and manage customer orders."/>
+        </VBox> -->
+
+        <!-- SUMMARY CARDS -->
+        <HBox wrap="Wrap" class="kpiGrid">
+
+            <VBox class="kpiCard">
+                <Text text="Total Orders"/>
+                <Title text="{orders>/summary/total_orders}" level="H2"/>
+            </VBox>
+
+            <VBox class="kpiCard">
+                <Text text="Pending"/>
+                <Title text="{orders>/summary/awaiting_confirmation}" level="H2"/>
+                <ObjectStatus text="Awaiting confirmation" state="Warning"/>
+            </VBox>
+
+            <VBox class="kpiCard">
+                <Text text="Confirmed"/>
+                <Title text="{orders>/summary/confirmed}" level="H2"/>
+                <ObjectStatus text="Confirmed" state="Success"/>
+            </VBox>
+
+            <VBox class="kpiCard">
+                <Text text="Processing"/>
+                <Title text="{orders>/summary/processing}" level="H2"/>
+                <ObjectStatus text="In progress" state="Information"/>
+            </VBox>
+
+            <VBox class="kpiCard">
+                <Text text="Ready for Dispatch"/>
+                <Title text="{orders>/summary/ready_for_dispatch}" level="H2"/>
+                <ObjectStatus text="Ready" state="Success"/>
+            </VBox>
+
+        </HBox>
+
+        <!-- FILTER TOOLBAR -->
+        <Toolbar class="sectionToolbar  sapUiContentPadding">
+
+            <Title text="Orders" level="H2"/>
+
+            <ToolbarSpacer/>
+
+            <SearchField
+                width="250px"
+                placeholder="Search order or customer"
+                liveChange="onSearchOrders"/>
+
+            <Select
+                width="180px"
+                selectedKey="ALL"
+                change="onOrderStatusFilter">
+
+                <core:Item key="ALL" text="All Statuses"/>
+                <core:Item key="order_placed" text="Order Placed"/>
+                <core:Item key="confirmed" text="Confirmed"/>
+                <core:Item key="processing" text="Processing"/>
+                <core:Item key="ready_for_dispatch" text="Ready for Dispatch"/>
+                <core:Item key="assigned" text="Assigned"/>
+                <core:Item key="rejected" text="Rejected"/>
+
+            </Select>
+
+            <Button
+                icon="sap-icon://refresh"
+                tooltip="Refresh"
+                press="onRefreshOrders"/>
+
+        </Toolbar>
+
+        <!-- ORDERS TABLE -->
+       <Table
+    id="managerOrdersTable"
+    items="{orders>/orders}" class="sapUiContentPadding"
+    growing="true"
+    growingThreshold="10"
+    growingScrollToLoad="true"
+    width="100%"
+    inset="false"
+    mode="None">
+
+    <columns>
+
+        <Column >
+            <Text text="Order Number"/>
+        </Column>
+
+        <Column  >
+            <Text text="Customer"/>
+        </Column>
+
+        <Column  >
+            <Text text="Mobile"/>
+        </Column>
+
+        <Column  >
+            <Text text="Address"/>
+        </Column>
+
+        <Column   hAlign="End">
+            <Text text="Amount"/>
+        </Column>
+
+        <Column  >
+            <Text text="Payment"/>
+        </Column>
+
+        <Column  >
+            <Text text="Payment Status"/>
+        </Column>
+
+        <Column  >
+            <Text text="Order Status"/>
+        </Column>
+
+        <Column >
+            <Text text="Order Date"/>
+        </Column>
+
+        <Column  >
+            <Text text="Actions"/>
+        </Column>
+
+    </columns>
+
+    <items>
+        <ColumnListItem type="Inactive">
+
+            <cells>
+
+                <!-- Order Number -->
+                <Text text="{orders>id}"/>
+
+                <!-- Customer -->
+                <VBox>
+                    <Text
+                        text="{orders>first_name} {orders>last_name}"
+                        wrapping="true"/>
+
+                    <Text
+                        text="{orders>contact_name}"
+                        wrapping="true"
+                        class="sapUiSmallText"/>
+                </VBox>
+
+                <!-- Mobile -->
+                <Text text="{orders>contact_mobile}"/>
+
+                <!-- Address -->
+                <Text
+                    text="{orders>landmark} {orders>address_line_1}, {orders>address_line_2}"
+                    wrapping="true"/>
+
+                <!-- Amount -->
+                <ObjectNumber
+                    number="{orders>grand_total}"
+                    unit="₹"/>
+
+                <!-- Payment method -->
+                <Text text="{orders>payment_method}"/>
+
+                <!-- Payment status -->
+                <ObjectStatus
+                    text="{orders>payment_status}" />
+
+                <!-- Order status -->
+                <ObjectStatus
+                    text="{orders>order_status}" />
+
+                <!-- Order Date -->
+               <Text text="{
+                    path: 'orders>order_date',
+                    formatter: '.formatter.formatDate'
+                }"/>
+
+                <!-- Actions -->
+                <HBox
+                    alignItems="Center"
+                    wrap="Wrap">
+
+                    <Button
+    icon="sap-icon://display"
+    tooltip="View Order Details"
+    text="Open Order"
+    type="Transparent"
+    press="onViewOrder"/>
+
+                     
+
+                </HBox>
+
+            </cells>
+
+        </ColumnListItem>
+    </items>
+
+</Table>
+
+    </VBox>
+ 
+</mvc:View>

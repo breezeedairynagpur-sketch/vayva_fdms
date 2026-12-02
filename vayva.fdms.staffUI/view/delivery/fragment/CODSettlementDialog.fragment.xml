@@ -1,0 +1,95 @@
+
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        id="deliveryCODSettlementDialog"
+        title="Submit COD Settlement"
+        contentWidth="650px"
+        contentHeight="70%"
+        draggable="true"
+        resizable="true">
+
+        <content>
+            <VBox class="sapUiMediumMargin" gap="12px">
+
+                <ObjectHeader
+                    title="{settlement>/settlementId}"
+                    intro="Cash Handover Request"
+                    number="{settlement>/totalAmount}"
+                    numberUnit="INR"/>
+
+                <Panel headerText="Delivery Person">
+                    <VBox class="sapUiSmallMargin">
+                        <Text text="{settlement>/deliveryPersonName}"/>
+                        <Text text="{settlement>/deliveryPersonId}"/>
+                    </VBox>
+                </Panel>
+
+                <Panel headerText="Selected COD Orders">
+                    <Table items="{settlement>/orders}">
+                        <columns>
+                            <Column><Text text="Order"/></Column>
+                            <Column><Text text="Customer"/></Column>
+                            <Column><Text text="COD Amount"/></Column>
+                            <Column><Text text="Status"/></Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{settlement>orderId}"/>
+                                    <Text text="{settlement>customerName}"/>
+                                    <ObjectNumber
+                                        number="{settlement>codAmount}"
+                                        unit="₹"/>
+                                    <ObjectStatus text="{settlement>codStatus}"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </Panel>
+
+                <Panel headerText="Settlement Summary">
+                    <VBox class="sapUiSmallMargin" gap="8px">
+                        <Label text="Number of Orders"/>
+                        <ObjectNumber number="{settlement>/orderCount}"/>
+
+                        <Label text="Total Cash Submitted"/>
+                        <ObjectNumber
+                            number="{settlement>/totalAmount}"
+                            unit="₹"
+                            emphasized="true"/>
+
+                        <Label text="Submission Notes"/>
+                        <TextArea
+                            value="{settlement>/remarks}"
+                            placeholder="Enter handover notes..."
+                            rows="3"/>
+                    </VBox>
+                </Panel>
+
+                <MessageStrip
+                    text="After submission, this settlement will be sent to your manager for cash verification. It is not settled until the manager confirms receipt."
+                    type="Warning"
+                    showIcon="true"/>
+
+            </VBox>
+        </content>
+
+        <beginButton>
+            <Button
+                text="Submit to Manager"
+                type="Emphasized"
+                press=".onConfirmSettlementDialog"/>
+        </beginButton>
+
+        <endButton>
+            <Button
+                text="Cancel"
+                press=".onCloseSettlementDialog"/>
+        </endButton>
+
+    </Dialog>
+</core:FragmentDefinition>

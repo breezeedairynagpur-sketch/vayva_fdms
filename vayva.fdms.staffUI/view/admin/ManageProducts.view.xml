@@ -1,0 +1,147 @@
+
+<!-- view/ManageProducts.view.xml -->
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.admin.ManageProducts"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page class="adminDashboardPage" showHeader="false">
+        <content>
+            <VBox class="adminContent" width="100%">
+
+                <Title text="Manage Products" level="H1"/>
+                <Text text="Create, update and manage your product catalogue."
+                      class="adminPageDescription"/>
+
+                <Toolbar class="adminToolbar">
+                    <SearchField
+                        id="productsSearch"
+                        width="18rem"
+                        placeholder="Search products..."
+                        search=".onSearch"
+                        liveChange=".onSearch"/>
+
+                    <Select width="10rem"
+                            selectedKey="{products>/statusFilter}"
+                            change=".onStatusFilterChange">
+                        <items>
+                            <core:Item key="" text="All Status"/>
+                            <core:Item key="active" text="Active"/>
+                            <core:Item key="inactive" text="Inactive"/>
+                            <core:Item key="draft" text="Draft"/>
+                        </items>
+                    </Select>
+
+                    <ToolbarSpacer/>
+
+                    <Button text="Refresh"
+                            icon="sap-icon://refresh"
+                            press=".onRefresh"/>
+
+                    <Button text="Create Product"
+                            icon="sap-icon://add"
+                            type="Emphasized"
+                            press=".onCreateProduct"/>
+                </Toolbar>
+
+                <Table
+                    id="productsTable"
+                    class="adminTable"
+                    items="{products>/items}"
+                    growing="true"
+                    growingScrollToLoad="true"
+                    growingThreshold="20"
+                    sticky="ColumnHeaders"
+                    noDataText="No products found">
+
+                    <columns>
+                        <Column width="5rem"><Text text="Image"/></Column>
+                        <Column><Text text="Product"/></Column>
+                        <Column width="8rem"><Text text="Code"/></Column>
+                        <Column width="9rem"><Text text="Category"/></Column>
+                        <Column width="8rem" hAlign="End"><Text text="Price"/></Column>
+                        <Column width="7rem"><Text text="Status"/></Column>
+                        <Column width="7rem"><Text text="Flags"/></Column>
+                        <Column width="10rem" hAlign="Center"><Text text="Actions"/></Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Image
+                                   src="{
+        path: 'products>primary_image',
+        formatter: '.formatter.formatProductImage'
+    }"
+    
+                                    width="56px"
+                                    height="56px"
+                                    decorative="false"
+                                    alt="{products>product_name}"/>
+
+                                <VBox>
+                                    <Title text="{products>product_name}" level="H5"/>
+                                    <Text text="{products>sku}" wrapping="false"/>
+                                </VBox>
+
+                                <Text text="{products>product_code}"/>
+                                <Text text="{products>category_name}"/>
+
+                                <ObjectNumber
+                                    number="{products>selling_price}"
+                                    unit="₹"/>
+
+                                <ObjectStatus
+                                    text="{products>status}"
+                                    state="{path:'products>status', formatter:'.statusState'}"/>
+
+                                <HBox gap="0.4rem">
+                                    <core:Icon
+                                        src="sap-icon://favorite"
+                                        color="{= ${products>is_featured} ? '#d69e2e' : '#cbd5e0' }"
+                                        tooltip="Featured"/>
+                                    <core:Icon
+                                        src="sap-icon://tag"
+                                        color="{= ${products>is_offer} ? '#16845b' : '#cbd5e0' }"
+                                        tooltip="Offer"/>
+                                </HBox>
+
+                                <HBox justifyContent="Center" alignItems="Center">
+                                    <Button
+                                        icon="sap-icon://display"
+                                        type="Transparent"
+                                        tooltip="View Product"
+                                        press=".onViewProduct"/>
+
+                                    <Button icon="sap-icon://edit"
+                                            tooltip="Edit"
+                                            type="Transparent"
+                                            press=".onEditProduct"/>
+
+                                    <Button icon="sap-icon://delete"
+                                            tooltip="Delete"
+                                            type="Transparent"
+                                            press=".onDeleteProduct"/>
+                                </HBox>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+
+                <HBox justifyContent="End" alignItems="Center" class="sapUiSmallMarginTop">
+                    <Text text="{products>/paginationText}"/>
+                    <Button icon="sap-icon://navigation-left-arrow"
+                            type="Transparent"
+                            enabled="{products>/hasPrevious}"
+                            press=".onPreviousPage"/>
+                    <Button icon="sap-icon://navigation-right-arrow"
+                            type="Transparent"
+                            enabled="{products>/hasNext}"
+                            press=".onNextPage"/>
+                </HBox>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

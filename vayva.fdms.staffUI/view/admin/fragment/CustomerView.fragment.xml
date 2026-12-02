@@ -1,0 +1,120 @@
+
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        title="Customer Details"
+        contentWidth="700px"
+        contentHeight="80%"
+        resizable="true"
+        draggable="true">
+
+        <content>
+            <ScrollContainer height="100%" vertical="true" width="100%">
+
+                <VBox class="sapUiMediumMargin">
+
+                    <Title text="{customerDetail>/full_name}" level="H2"/>
+
+                    <ObjectStatus
+                        text="{customerDetail>/status}"
+                        class="sapUiSmallMarginBottom"/>
+
+                    <Panel headerText="Profile">
+                        <VBox class="sapUiSmallMargin">
+
+                            <Label text="Customer Code"/>
+                            <Text text="{customerDetail>/user_code}"/>
+
+                            <Label text="Customer ID"/>
+                            <Text text="{customerDetail>/id}"/>
+
+                            <Label text="Full Name"/>
+                            <Text text="{customerDetail>/full_name}"/>
+
+                            <Label text="Email"/>
+                            <Text text="{customerDetail>/email}"/>
+
+                            <Label text="Mobile"/>
+                            <Text text="{customerDetail>/mobile}"/>
+
+                            <Label text="Email Verified"/>
+                            <Text text="{customerDetail>/email_verified}"/>
+
+                            <Label text="Mobile Verified"/>
+                            <Text text="{customerDetail>/mobile_verified}"/>
+
+                            <Label text="Last Login"/>
+                            <Text text="{customerDetail>/last_login_at}"/>
+
+                            <Label text="Registered"/>
+                            <Text text="{customerDetail>/created_at}"/>
+
+                        </VBox>
+                    </Panel>
+
+                    <Panel
+                        headerText="Saved Addresses"
+                        class="sapUiSmallMarginTop">
+
+                        <List items="{customerDetail>/addresses}">
+                            <CustomListItem>
+                                <VBox class="sapUiSmallMargin">
+
+                                    <HBox
+                                        justifyContent="SpaceBetween"
+                                        alignItems="Center">
+
+                                        <Title
+                                            text="{customerDetail>address_type}"
+                                            level="H4"/>
+
+                                        <ObjectStatus
+                                            text="Default"
+                                            state="Success"
+                                            visible="{customerDetail>is_default}"/>
+
+                                    </HBox>
+
+                                    <Text text="{customerDetail>contact_name}"/>
+                                    <Text text="{customerDetail>contact_mobile}"/>
+
+                                    <Text
+                                        text="{customerDetail>address_line1}"
+                                        wrapping="true"/>
+
+                                    <Text
+                                        text="{customerDetail>address_line2}"
+                                        wrapping="true"/>
+
+                                    <Text text="{customerDetail>landmark}"/>
+
+                                    <Text
+                                        text="{customerDetail>city} - {customerDetail>pincode}"/>
+
+                                    <Text text="{customerDetail>state}"/>
+                                    <Text text="{customerDetail>country}"/>
+
+                                    <Text
+                                        text="{customerDetail>delivery_instructions}"
+                                        wrapping="true"/>
+
+                                </VBox>
+                            </CustomListItem>
+                        </List>
+
+                    </Panel>
+
+                </VBox>
+
+            </ScrollContainer>
+        </content>
+
+        <endButton>
+            <Button text="Close" press="onCloseCustomerView"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

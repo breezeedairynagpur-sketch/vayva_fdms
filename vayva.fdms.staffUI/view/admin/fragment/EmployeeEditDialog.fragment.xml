@@ -1,0 +1,111 @@
+
+<Dialog
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    title="Employee Details"
+    contentWidth="650px"
+    contentHeight="auto"
+    stretchOnPhone="true">
+
+    <content>
+
+        <VBox class="sapUiMediumMargin" width="100%">
+
+            <Title text="Personal Details" level="H4"/>
+
+            <Input
+                placeholder="First Name *"
+                value="{employee>/form/first_name}"/>
+
+            <Input
+                placeholder="Last Name"
+                value="{employee>/form/last_name}"/>
+
+            <Input
+                placeholder="Mobile *"
+                type="Tel"
+                value="{employee>/form/mobile}"/>
+
+            <Input
+                placeholder="Email"
+                type="Email"
+                value="{employee>/form/email}"/>
+
+            <Input
+                placeholder="Alternate Mobile"
+                type="Tel"
+                value="{employee>/form/alternate_mobile}"/>
+
+            <TextArea
+                placeholder="Address"
+                rows="3"
+                value="{employee>/form/address}"/>
+
+            <Title
+                text="Employment Details"
+                level="H4"
+                class="sapUiMediumMarginTop"/>
+
+            <Select
+                selectedKey="{employee>/form/employee_role}">
+
+                <items>
+                    <core:Item key="admin" text="Admin"/>
+                    <core:Item key="production" text="Production"/>
+                    <core:Item key="delivery" text="Delivery"/>
+                    <core:Item key="manager" text="Manager"/>
+                    <core:Item key="staff" text="Staff"/>
+                </items>
+            </Select>
+
+            <Input
+                placeholder="Designation"
+                value="{employee>/form/designation}"/>
+
+            <Input
+                placeholder="Department"
+                value="{employee>/form/department}"/>
+
+            <DatePicker
+                placeholder="Joining Date"
+                value="{employee>/form/joining_date}"
+                valueFormat="yyyy-MM-dd"
+                displayFormat="dd-MM-yyyy"/>
+
+            <Input
+                placeholder="Salary"
+                type="Number"
+                value="{employee>/form/salary}"/>
+
+            <Title
+                text="Account Setup"
+                level="H4"
+                class="sapUiMediumMarginTop"/>
+
+            <Text
+                text="Employee credentials are managed by admin. A temporary password can be generated automatically when creating an employee."
+                wrapping="true"/>
+
+            <Input
+                placeholder="Optional temporary password"
+                value="{employee>/form/password}"
+                type="Password"/>
+
+        </VBox>
+
+    </content>
+
+    <beginButton>
+        <Button
+            text="Save"
+            type="Emphasized"
+            press=".onSaveEmployee"/>
+    </beginButton>
+
+    <endButton>
+        <Button
+            text="Cancel"
+            press=".onCancelEdit"/>
+    </endButton>
+
+</Dialog>

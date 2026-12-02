@@ -1,0 +1,144 @@
+
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.manager.ManagerProducts"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+    <Page showHeader="false" class="sapUiContentPadding">
+
+        <content>
+            <VBox class="sapUiResponsiveContentPadding">
+
+                <!-- Header -->
+                <HBox
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                    wrap="Wrap"
+                    class="sapUiSmallMarginBottom">
+
+                    <VBox>
+                        <Title
+                            text="Product Management"
+                            level="H2"/>
+
+                        <Text
+                            text="View products and manage their availability"/>
+                    </VBox>
+
+                    <ObjectStatus
+                        text="{products>/total} Products"
+                        state="Information"/>
+                </HBox>
+
+                <!-- Search -->
+                <SearchField
+                    width="100%"
+                    placeholder="Search product name, SKU, code or category..."
+                    liveChange=".onSearchProducts"
+                    class="sapUiSmallMarginBottom"/>
+
+                <!-- Products Table -->
+                <Table
+                    id="productsTable"
+                    items="{products>/items}"
+                    growing="true"
+                    growingThreshold="20"
+                    growingScrollToLoad="true"
+                    sticky="ColumnHeaders"
+                    inset="false"
+                    noDataText="No products found">
+
+                    <columns>
+
+                        <Column width="5rem">
+                            <Text text="Image"/>
+                        </Column>
+
+                        <Column minScreenWidth="Tablet" demandPopin="true">
+                            <Text text="Product"/>
+                        </Column>
+
+                        <Column minScreenWidth="Tablet" demandPopin="true">
+                            <Text text="Product Code"/>
+                        </Column>
+
+                        <Column minScreenWidth="Desktop" demandPopin="true">
+                            <Text text="Category"/>
+                        </Column>
+
+                        <Column
+                            hAlign="End"
+                            minScreenWidth="Tablet"
+                            demandPopin="true">
+                            <Text text="Price"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Status"/>
+                        </Column>
+
+                        <Column hAlign="Center">
+                            <Text text="Action"/>
+                        </Column>
+
+                    </columns>
+
+                    <items>
+                        <ColumnListItem vAlign="Middle">
+
+                            <cells>
+
+                                <Image
+                                    src="{products>primary_image}"
+                                    width="3.5rem"
+                                    height="3.5rem"
+                                    densityAware="false"
+                                    decorative="false"
+                                    alt="{products>product_name}"/>
+
+                                <VBox>
+                                    <Text
+                                        text="{products>product_name}"
+                                        wrapping="true"
+                                        class="sapMTextBold"/>
+
+                                    <Text
+                                        text="{products>sku}"
+                                        wrapping="false"
+                                        class="sapMTextSecondary"/>
+                                </VBox>
+
+                                <Text text="{products>product_code}"/>
+
+                                <Text text="{products>category_name}"/>
+
+                                <ObjectNumber
+                                    number="{products>selling_price}"
+                                    unit="₹"/>
+
+                               <Switch
+    state="{= ${products>status} === 'active' }"
+    type="AcceptReject"
+    change=".onProductStatusChange"/>
+
+                                <Button
+                                    text="View"
+                                    icon="sap-icon://show"
+                                    type="Transparent"
+                                    press=".onViewProduct"/>
+
+                            </cells>
+
+                        </ColumnListItem>
+                    </items>
+
+                </Table>
+
+            </VBox>
+        </content>
+
+    </Page>
+
+</mvc:View>

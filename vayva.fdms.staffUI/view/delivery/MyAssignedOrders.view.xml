@@ -1,0 +1,185 @@
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.delivery.MyAssignedOrders"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        id="myAssignedOrdersPage"
+        title="My Assigned Orders"
+        showNavButton="false">
+
+        <content>
+
+            <VBox class="sapUiMediumMargin">
+
+                <!-- Header -->
+                <HBox
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                    wrap="Wrap">
+
+                    <VBox>
+                        <Title text="My Assigned Orders"
+                               level="H2"/>
+                        <Text text="Manage your assigned deliveries"/>
+                    </VBox>
+
+                    <Button
+                        text="Refresh"
+                        icon="sap-icon://refresh"
+                        press="onRefresh"
+                        type="Transparent"/>
+                </HBox>
+
+                <!-- Summary -->
+                <HBox
+                    wrap="Wrap"
+                    class="sapUiMediumMarginTop"
+                    justifyContent="SpaceBetween">
+
+                    <VBox class="sapUiSmallMarginEnd">
+                        <Title text="{summary>/assigned}" level="H3"/>
+                        <Text text="Assigned"/>
+                    </VBox>
+
+                    <VBox class="sapUiSmallMarginEnd">
+                        <Title text="{summary>/accepted}" level="H3"/>
+                        <Text text="Accepted"/>
+                    </VBox>
+
+                    <VBox class="sapUiSmallMarginEnd">
+                        <Title text="{summary>/outForDelivery}" level="H3"/>
+                        <Text text="Out for Delivery"/>
+                    </VBox>
+
+                    <VBox class="sapUiSmallMarginEnd">
+                        <Title text="{summary>/delivered}" level="H3"/>
+                        <Text text="Delivered"/>
+                    </VBox>
+
+                </HBox>
+
+                <!-- Filter -->
+                <Toolbar class="sapUiMediumMarginTop">
+                    <Title text="Orders" level="H3"/>
+                    <ToolbarSpacer/>
+
+                    <Select
+                        selectedKey="{filters>/status}"
+                        change="onFilterChange"
+                        width="12rem">
+
+                        <items>
+                            <core:Item key="ALL" text="All Orders"/>
+                            <core:Item key="assigned" text="Assigned"/>
+                            <core:Item key="accepted" text="Accepted"/>
+                            <core:Item key="picked_up" text="Picked Up"/>
+                            <core:Item key="out_for_delivery" text="Out for Delivery"/>
+                            <core:Item key="delivery_attempted" text="Delivery Attempted"/>
+                            <core:Item key="rescheduled" text="Rescheduled"/>
+                            <core:Item key="delivered" text="Delivered"/>
+                            <core:Item key="return_initiated" text="Return Initiated"/>
+                            <core:Item key="returned" text="Returned"/>
+                        </items>
+                    </Select>
+
+                </Toolbar>
+
+                <!-- Orders Table -->
+                
+                
+<Table growing="true" growingScrollToLoad="true" growingThreshold="10"
+    id="assignedOrdersTable"
+    items="{orders>/items}"
+    >
+
+    <columns>
+        <Column>
+            <Text text="Order ID"/>
+        </Column>
+
+        <Column>
+            <Text text="Customer"/>
+        </Column>
+
+        <Column>
+            <Text text="Phone"/>
+        </Column>
+
+        <Column>
+            <Text text="Amount"/>
+        </Column>
+
+        <Column>
+            <Text text="Payment"/>
+        </Column>
+
+        <Column>
+            <Text text="Status"/>
+        </Column>
+         <Column hAlign="Center">
+                            <Text text="Actions"/>
+                        </Column>
+    </columns>
+
+    <items>
+        <ColumnListItem>
+            <cells>
+                <Text text="{orders>orderId}"/>
+
+                <ObjectIdentifier
+                    title="{orders>customerName}"
+                    text="{orders>fullAddress}"/>
+
+                <Text text="{orders>customerPhone}"/>
+
+                <ObjectNumber
+                    number="{orders>totalAmount}"
+                    unit="INR"/>
+
+                <ObjectStatus
+                    text="{orders>paymentStatus}"/>
+
+                <ObjectStatus
+                    text="{orders>orderStatus}"/>
+                                     
+<HBox 
+                                    justifyContent="Center"
+                                    alignItems="Center"
+                                    wrap="Wrap">
+       <Button
+    text=" "
+    icon="sap-icon://call"
+    type="Transparent"
+    press=".onMakeCall" />
+
+<Button
+    text=" "
+    icon="sap-icon://map"
+    type="Transparent"
+    press=".onGetRowDirections" />
+
+    <Button
+        text="View Order"
+        icon="sap-icon://display"
+        type="Emphasized"
+        press=".onViewOrder"/>
+</HBox>
+
+ 
+
+            </cells>
+        </ColumnListItem>
+    </items>
+
+</Table>
+
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

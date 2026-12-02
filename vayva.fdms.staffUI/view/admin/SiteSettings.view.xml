@@ -1,0 +1,402 @@
+
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.admin.SiteSettings"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        title="Site Settings"
+        showNavButton="true"
+        navButtonPress=".onNavBack">
+
+        <content>
+
+            <VBox class="sapUiSmallMargin" width="100%">
+
+                <IconTabBar
+                    selectedKey="settings"
+                    expandable="false"
+                    class="sapUiResponsiveContentPadding">
+
+                    <items>
+
+                        <!-- SETTINGS TAB -->
+
+                        <IconTabFilter
+                            key="settings"
+                            text="Delivery and Orders"
+                            icon="sap-icon://shipping-status">
+
+                            <VBox class="sapUiMediumMargin" gap="1rem">
+
+                                <Panel
+                                    headerText="Order Availability"
+                                    expandable="false">
+
+                                    <VBox class="sapUiSmallMargin" gap="1rem">
+
+                                        <HBox
+                                            alignItems="Center"
+                                            justifyContent="SpaceBetween">
+
+                                            <VBox>
+                                                <Title text="Orders Enabled" level="H4"/>
+                                                <Text text="Allow customers to place orders"/>
+                                            </VBox>
+
+                                            <Switch
+                                                state="{settings>/orders_enabled}"
+                                                change=".onSettingsChanged"/>
+                                        </HBox>
+
+                                    </VBox>
+                                </Panel>
+
+                                <Panel
+                                    headerText="Delivery Charges"
+                                    expandable="false">
+
+                                    <VBox class="sapUiSmallMargin" gap="1rem">
+
+                                        <Label text="Standard Delivery Charge"/>
+                                        <Input
+                                            type="Number"
+                                            value="{settings>/standard_delivery_charge}"
+                                            placeholder="Delivery charge"
+                                            change=".onSettingsChanged"/>
+
+                                        <HBox
+                                            alignItems="Center"
+                                            justifyContent="SpaceBetween">
+
+                                            <VBox>
+                                                <Title text="Free Delivery" level="H4"/>
+                                                <Text text="Enable free delivery threshold"/>
+                                            </VBox>
+
+                                            <Switch
+                                                state="{settings>/free_delivery_enabled}"
+                                                change=".onSettingsChanged"/>
+                                        </HBox>
+
+                                        <Label text="Free Delivery Above Amount"/>
+                                        <Input
+                                            type="Number"
+                                            value="{settings>/free_delivery_minimum}"
+                                            enabled="{settings>/free_delivery_enabled}"
+                                            change=".onSettingsChanged"/>
+
+                                    </VBox>
+                                </Panel>
+
+                                <Panel
+                                    headerText="Cash on Delivery"
+                                    expandable="false">
+
+                                    <VBox class="sapUiSmallMargin" gap="1rem">
+
+                                        <HBox
+                                            alignItems="Center"
+                                            justifyContent="SpaceBetween">
+
+                                            <VBox>
+                                                <Title text="COD Charge Enabled" level="H4"/>
+                                                <Text text="Apply additional COD charge"/>
+                                            </VBox>
+
+                                            <Switch
+                                                state="{settings>/cod_charge_enabled}"
+                                                change=".onSettingsChanged"/>
+                                        </HBox>
+
+                                        <Label text="COD Charge"/>
+                                        <Input
+                                            type="Number"
+                                            value="{settings>/cod_charge}"
+                                            enabled="{settings>/cod_charge_enabled}"
+                                            change=".onSettingsChanged"/>
+
+                                        <HBox
+                                            alignItems="Center"
+                                            justifyContent="SpaceBetween">
+
+                                            <VBox>
+                                                <Title text="Allow COD" level="H4"/>
+                                                <Text text="Allow cash on delivery payment"/>
+                                            </VBox>
+
+                                            <Switch
+                                                state="{settings>/allow_cod}"
+                                                change=".onSettingsChanged"/>
+                                        </HBox>
+
+                                    </VBox>
+                                </Panel>
+
+                                <Panel
+                                    headerText="Order Limits and Payments"
+                                    expandable="false">
+
+                                    <VBox class="sapUiSmallMargin" gap="1rem">
+
+                                        <Label text="Minimum Order Amount"/>
+                                        <Input
+                                            type="Number"
+                                            value="{settings>/minimum_order_amount}"
+                                            change=".onSettingsChanged"/>
+
+                                        <Label text="Maximum Order Amount"/>
+                                        <Input
+                                            type="Number"
+                                            value="{settings>/maximum_order_amount}"
+                                            placeholder="Leave blank for no limit"
+                                            change=".onSettingsChanged"/>
+
+                                        <HBox
+                                            alignItems="Center"
+                                            justifyContent="SpaceBetween">
+
+                                            <VBox>
+                                                <Title text="Allow Online Payment" level="H4"/>
+                                                <Text text="Allow online payment at checkout"/>
+                                            </VBox>
+
+                                            <Switch
+                                                state="{settings>/allow_online_payment}"
+                                                change=".onSettingsChanged"/>
+                                        </HBox>
+
+                                    </VBox>
+                                </Panel>
+
+                                <Button
+                                    text="Save Settings"
+                                    type="Emphasized"
+                                    icon="sap-icon://save"
+                                    press=".onSaveSettings"/>
+
+                            </VBox>
+
+                        </IconTabFilter>
+
+                        <!-- PIN CODES TAB -->
+
+                        <IconTabFilter
+                            key="pincodes"
+                            text="Serviceable PIN Codes"
+                            icon="sap-icon://map">
+
+                            <VBox class="sapUiMediumMargin" gap="1rem">
+
+                                <Toolbar>
+                                    <Title text="Serviceable PIN Codes"/>
+                                    <ToolbarSpacer/>
+
+                                    <Button
+                                        text="Add PIN Code"
+                                        icon="sap-icon://add"
+                                        type="Emphasized"
+                                        press=".onAddPincode"/>
+                                </Toolbar>
+
+                                <SearchField
+                                    placeholder="Search PIN code, area or city"
+                                    liveChange=".onPincodeSearch"/>
+
+                                <Table
+                                    id="pincodeTable"
+                                    items="{pincodes>/items}"
+                                    noDataText="No PIN codes found">
+
+                                    <columns>
+                                        <Column>
+                                            <Text text="PIN Code"/>
+                                        </Column>
+
+                                        <Column>
+                                            <Text text="Area"/>
+                                        </Column>
+
+                                        <Column>
+                                            <Text text="City"/>
+                                        </Column>
+
+                                        <Column>
+                                            <Text text="Delivery Days"/>
+                                        </Column>
+
+                                        <Column>
+                                            <Text text="Status"/>
+                                        </Column>
+
+                                        <Column>
+                                            <Text text="Actions"/>
+                                        </Column>
+                                    </columns>
+
+                                    <items>
+                                        <ColumnListItem>
+                                            <cells>
+
+                                                <Text text="{pincodes>pincode}"/>
+                                                <Text text="{pincodes>area_name}"/>
+                                                <Text text="{pincodes>city}"/>
+                                                <Text text="{pincodes>estimated_delivery_days}"/>
+
+                                                <ObjectStatus
+    text="{path: 'pincodes>delivery_available', formatter: '.formatter.statusText'}"
+    state="{path: 'pincodes>delivery_available', formatter: '.formatter.statusState'}"/>
+                                                <HBox gap="0.5rem">
+
+                                                    <Button
+                                                        icon="sap-icon://edit"
+                                                        tooltip="Edit"
+                                                        press=".onEditPincode"/>
+
+                                                    <Button
+                                                        icon="sap-icon://log"
+                                                        tooltip="Toggle status"
+                                                        press=".onTogglePincodeStatus"/>
+
+                                                    <Button
+                                                        icon="sap-icon://delete"
+                                                        tooltip="Delete"
+                                                        type="Reject"
+                                                        press=".onDeletePincode"/>
+
+                                                </HBox>
+
+                                            </cells>
+                                        </ColumnListItem>
+                                    </items>
+
+                                </Table>
+
+                            </VBox>
+
+                        </IconTabFilter>
+
+                        <!-- STORES TAB -->
+
+                        <IconTabFilter
+                            key="stores"
+                            text="Stores"
+                            icon="sap-icon://retail-store">
+
+                            <VBox class="sapUiMediumMargin" gap="1rem">
+
+                                <Toolbar>
+                                    <Title text="Store Management"/>
+                                    <ToolbarSpacer/>
+
+                                    <Button
+                                        text="Add Store"
+                                        icon="sap-icon://add"
+                                        type="Emphasized"
+                                        press=".onAddStore"/>
+                                </Toolbar>
+
+                                <SearchField
+                                    placeholder="Search store"
+                                    liveChange=".onStoreSearch"/>
+
+                                <Table
+                                    id="storeTable"
+                                    items="{stores>/items}"
+                                    noDataText="No stores found">
+
+                                    <columns>
+
+                                        <Column>
+                                            <Text text="Store"/>
+                                        </Column>
+
+                                        <Column>
+                                            <Text text="Code"/>
+                                        </Column>
+
+                                        <Column>
+                                            <Text text="City"/>
+                                        </Column>
+
+                                        <Column>
+                                            <Text text="PIN"/>
+                                        </Column>
+
+                                        <Column>
+                                            <Text text="Default"/>
+                                        </Column>
+
+                                        <Column>
+                                            <Text text="Status"/>
+                                        </Column>
+
+                                        <Column>
+                                            <Text text="Actions"/>
+                                        </Column>
+
+                                    </columns>
+
+                                    <items>
+                                        <ColumnListItem>
+                                            <cells>
+
+                                                <Text text="{stores>store_name}"/>
+                                                <Text text="{stores>store_code}"/>
+                                                <Text text="{stores>city}"/>
+                                                <Text text="{stores>pincode}"/>
+
+                                               <ObjectStatus
+    text="{path: 'stores>is_default', formatter: '.formatter.defaultText'}"
+    state="Information"/>
+
+                                                <ObjectStatus
+    text="{path: 'stores>is_active', formatter: '.formatter.statusText'}"
+    state="{path: 'stores>is_active', formatter: '.formatter.statusState'}"/>
+                                                <HBox gap="0.5rem">
+
+                                                    <Button
+                                                        icon="sap-icon://edit"
+                                                        tooltip="Edit"
+                                                        press=".onEditStore"/>
+
+                                                    <Button
+                                                        icon="sap-icon://flag"
+                                                        tooltip="Set Default"
+                                                        press=".onSetDefaultStore"/>
+
+                                                    <Button
+                                                        icon="sap-icon://log"
+                                                        tooltip="Toggle status"
+                                                        press=".onToggleStoreStatus"/>
+
+                                                    <Button
+                                                        icon="sap-icon://delete"
+                                                        tooltip="Delete"
+                                                        type="Reject"
+                                                        press=".onDeleteStore"/>
+
+                                                </HBox>
+
+                                            </cells>
+                                        </ColumnListItem>
+                                    </items>
+
+                                </Table>
+
+                            </VBox>
+
+                        </IconTabFilter>
+
+                    </items>
+
+                </IconTabBar>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>
