@@ -2,8 +2,7 @@ const { pool } = require("../../config/database");
 const crypto = require("crypto");
 
 const DELIVERY_CHARGE = 0;
-const FRONTEND_URL = process.env.FRONTEND_URL || "http://localhost:3000";
-
+let FRONTEND_URL = window.location.origin + (window.location.pathname || "").replace(/\/+$/, "")//process.env.FRONTEND_URL || "http://localhost:3000";
 // COMMON ERROR
 const throwError = (message, statusCode = 400) => {
     throw { message, statusCode };

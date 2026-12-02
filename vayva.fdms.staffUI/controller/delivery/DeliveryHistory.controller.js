@@ -94,9 +94,9 @@
                 });
 
                 var that = this;
-
+                var API_BASE_URL = window.location.origin + (window.location.pathname || "").replace(/\/+$/, "");
                 $.ajax({
-                    url: "http://localhost:3001/api/manage-order-cash/delivery-history",
+                    url: API_BASE_URL + "/api/manage-order-cash/delivery-history",
                     type: "POST",
                     contentType: "application/json",
                     data: JSON.stringify(oPayload),

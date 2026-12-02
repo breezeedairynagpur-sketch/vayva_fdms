@@ -1,11 +1,12 @@
+
 {
-  "name": "nodejs-app",
+  "name": "vayva-fdms",
   "version": "1.0.0",
-  "description": "Node.js backend application",
+  "description": "VAYVA Food and Dairy Management System",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "build": "npm install --prefix app && npm run build --prefix app",
+    "build": "node -e \"console.log('VAYVA FDMS: No frontend compilation required')\"",
     "dev": "nodemon server.js"
   },
   "dependencies": {

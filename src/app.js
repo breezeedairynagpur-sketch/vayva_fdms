@@ -16,9 +16,9 @@ const cookieParser = require("cookie-parser");
 
 
 const cors = require("cors");
-
+const API_BASE_URL = window.location.origin + (window.location.pathname || "").replace(/\/+$/, "")
 app.use(cors({
-    origin: "http://localhost:3000",
+    origin: API_BASE_URL,
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"]

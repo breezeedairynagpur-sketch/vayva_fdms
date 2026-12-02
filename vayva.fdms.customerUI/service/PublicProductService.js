@@ -2,7 +2,7 @@
 sap.ui.define([], function () {
     "use strict";
 
-    var API_BASE_URL = "http://localhost:3000";
+    var API_BASE_URL = window.location.origin + (window.location.pathname || "").replace(/\/+$/, "");
 
     return {
 
