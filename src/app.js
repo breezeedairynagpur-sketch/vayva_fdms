@@ -16,9 +16,8 @@ const cookieParser = require("cookie-parser");
 
 
 const cors = require("cors");
-const API_BASE_URL = window.location.origin + (window.location.pathname || "").replace(/\/+$/, "")
 app.use(cors({
-    origin: API_BASE_URL,
+    origin: "https://vayva-fdms.onrender.com/",
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"]
