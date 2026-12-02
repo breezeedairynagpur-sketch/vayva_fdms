@@ -6,48 +6,184 @@
     <Dialog
         id="deliveryActionDialog"
         title="{action>/title}"
-        contentWidth="450px"
+        contentWidth="480px"
         draggable="true"
-        resizable="true">
+        resizable="true"
+        stretchOnPhone="true"
+        class="vayvaDeliveryActionDialog">
+
+        <customHeader>
+            <Bar class="vayvaActionHeader">
+                <contentLeft>
+                    <core:Icon
+                        src="sap-icon://shipping-status"
+                        class="vayvaActionHeaderIcon"/>
+                </contentLeft>
+
+                <contentMiddle>
+                    <Title
+                        text="{action>/title}"
+                        class="vayvaActionHeaderTitle"/>
+                </contentMiddle>
+
+                <contentRight>
+                    <Button
+                        icon="sap-icon://decline"
+                        type="Transparent"
+                        press=".onCloseDeliveryAction"/>
+                </contentRight>
+            </Bar>
+        </customHeader>
 
         <content>
-            <VBox class="sapUiMediumMargin" gap="12px">
+            <VBox class="vayvaActionContent" gap="16px">
 
-                <ObjectHeader
-                    title="{action>/orderId}"
-                    intro="{action>/customerName}"/>
+                <!-- ACTION HERO -->
+                <VBox class="vayvaActionHero" gap="10px">
 
-                <ObjectStatus
-                    text="{action>/currentStatus}"
-                    state="Information"/>
+                    <HBox
+                        alignItems="Center"
+                        justifyContent="SpaceBetween">
 
-                <Label text="{action>/inputLabel}"/>
+                        <VBox gap="4px">
+                            <Text
+                                text="DELIVERY MANAGEMENT"
+                                class="vayvaActionEyebrow"/>
 
-                <TextArea
-                    value="{action>/reason}"
-                    placeholder="{action>/placeholder}"
-                    rows="4"
-                    width="100%"
-                    visible="{action>/showReason}"
-                    maxLength="500"/>
+                            <Title
+                                text="{action>/orderId}"
+                                level="H2"
+                                class="vayvaActionOrderId"/>
+                        </VBox>
 
-                <HBox
-                    alignItems="Center"
-                    visible="{action>/showCODConfirmation}">
+                        <core:Icon
+                            src="sap-icon://shipping-status"
+                            class="vayvaActionHeroIcon"/>
+                    </HBox>
+
+                    <Text
+                        text="{action>/customerName}"
+                        class="vayvaActionCustomer"/>
+
+                    <HBox
+                        alignItems="Center"
+                        justifyContent="Start">
+
+                        <Text
+                            text="CURRENT STATUS"
+                            class="vayvaActionStatusLabel"/>
+
+                        <ObjectStatus
+                            text="{action>/currentStatus}"
+                            state="Information"
+                            class="vayvaActionStatus"/>
+                    </HBox>
+
+                </VBox>
+
+                <!-- ACTION INPUT -->
+                <VBox class="vayvaActionCard" gap="10px">
+
+                    <HBox
+                        alignItems="Center"
+                        class="vayvaActionSectionTitle">
+
+                        <core:Icon
+                            src="sap-icon://edit"
+                            class="vayvaActionSectionIcon"/>
+
+                        <Title
+                            text="Action Information"
+                            level="H5"/>
+                    </HBox>
+
+                    <VBox
+                        visible="{action>/showReason}"
+                        gap="7px">
+
+                        <Label
+                            text="{action>/inputLabel}"
+                            class="vayvaActionLabel"/>
+
+                        <TextArea
+                            value="{action>/reason}"
+                            placeholder="{action>/placeholder}"
+                            rows="4"
+                            width="100%"
+                            maxLength="500"
+                            growing="true"
+                            growingMaxLines="7"
+                            class="vayvaActionTextArea"/>
+                    </VBox>
+
+                </VBox>
+
+                <!-- COD CONFIRMATION -->
+                <VBox
+                    visible="{action>/showCODConfirmation}"
+                    class="vayvaCODConfirmation"
+                    gap="12px">
+
+                    <HBox
+                        alignItems="Center"
+                        gap="10px">
+
+                        <core:Icon
+                            src="sap-icon://money-bills"
+                            class="vayvaCODIcon"/>
+
+                        <Title
+                            text="Cash on Delivery Confirmation"
+                            level="H5"
+                            class="vayvaCODTitle"/>
+                    </HBox>
+
+                    <ObjectNumber
+                        number="{action>/codAmount}"
+                        unit="₹"
+                        emphasized="true"
+                        class="vayvaCODAmount"
+                        visible="{action>/showCODAmount}"/>
+
                     <CheckBox
                         selected="{action>/codCollected}"
-                        text="I confirm that I collected the full COD amount"/>
+                        text="I confirm that I collected the full COD amount"
+                        class="vayvaCODCheckbox"/>
+
+                    <Text
+                        text="Please verify the cash received from the customer before confirming this action."
+                        wrapping="true"
+                        class="vayvaCODHelp"/>
+
+                </VBox>
+
+                <!-- HELP INFORMATION -->
+                <HBox
+                    alignItems="Start"
+                    visible="{= !!${action>/helpText} }"
+                    class="vayvaActionHelp">
+
+                    <core:Icon
+                        src="sap-icon://information"
+                        class="vayvaActionHelpIcon"/>
+
+                    <Text
+                        text="{action>/helpText}"
+                        wrapping="true"
+                        class="vayvaActionHelpText"/>
+
                 </HBox>
 
-                <ObjectNumber
-                    number="{action>/codAmount}"
-                    unit="₹"
-                    emphasized="true"
-                    visible="{action>/showCODAmount}"/>
+                <!-- BRAND SIGNATURE -->
+                <HBox visible="false"
+                    justifyContent="Center"
+                    class="vayvaActionSignature">
 
-                <Text
-                    text="{action>/helpText}"
-                    wrapping="true"/>
+                    <Text
+                        text="POWERED BY VAYVA"
+                        class="vayvaActionSignatureText"/>
+
+                </HBox>
 
             </VBox>
         </content>
@@ -56,13 +192,17 @@
             <Button
                 text="{action>/confirmText}"
                 type="Emphasized"
-                press=".onConfirmDeliveryAction"/>
+                icon="sap-icon://accept"
+                press=".onConfirmDeliveryAction"
+                class="vayvaActionConfirmButton"/>
         </beginButton>
 
         <endButton>
             <Button
                 text="Cancel"
-                press=".onCloseDeliveryAction"/>
+                icon="sap-icon://decline"
+                press=".onCloseDeliveryAction"
+                class="vayvaActionCancelButton"/>
         </endButton>
 
     </Dialog>

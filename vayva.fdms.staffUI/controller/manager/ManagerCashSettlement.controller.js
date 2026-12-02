@@ -13,7 +13,8 @@ sap.ui.define([
     "sap/m/Button",
     "sap/m/TextArea",
     "sap/m/Select",
-"sap/ui/core/Item"
+"sap/ui/core/Item",
+    'sap/ui/core/BusyIndicator'
 ], function (
     BaseController,
     Controller,
@@ -27,7 +28,7 @@ sap.ui.define([
     Text,
     Button,
     TextArea,Select,
-Item
+Item,BusyIndicator
 ) {
     "use strict";
 
@@ -35,15 +36,7 @@ Item
         "vayvaFDMSStaffUI.controller.manager.ManagerCashSettlement",
         {
             onInit: function () {
-                this.getView().setModel(new JSONModel({
-                    incoming: [],
-                    availableCollections: [],
-                    incomingTotal: 0,
-                    adminTotal: 0,
-                    loading: false
-                }), "cash");
-
-                this._loadCashData();
+                
              let bLoggedIn = this.setUpdateLoginUIFlag();
                 if (!bLoggedIn) {
                     this.getOwnerComponent().getRouter().navTo("home");
@@ -134,6 +127,7 @@ Item
 
 
 _loadCashData: async function () {
+    BusyIndicator.show(1)
     var oModel = this.getView().getModel("cash");
     var user = this._getUser();
     var managerId = user.id;
@@ -193,83 +187,21 @@ _loadCashData: async function () {
 
         this._updateIncomingSelectionTotal();
         this._updateAdminSelectionTotal();
+        BusyIndicator.hide()
 
     } catch (error) {
+        BusyIndicator.hide()
         MessageBox.error(
             error.message || "Unable to load cash data."
         );
     } finally {
+        BusyIndicator.hide()
         oModel.setProperty("/loading", false);
     }
 },
 
 
-            _loadCashDataBK: async function () {
-                var oModel = this.getView().getModel("cash");
-                var managerId = this._getManagerId();
-                var role = this._getRole();
-
-                if (!managerId || role !== "manager") {
-                    MessageBox.error("Manager session not found.");
-                    return;
-                }
-
-                oModel.setProperty("/loading", true);
-
-                try {
-                    // Incoming Delivery -> Manager settlements
-                    var settlementResponse = await this._request(
-                        "/api/manage-order-cash/settlements?id=" +
-                        encodeURIComponent(managerId) +
-                        "&role=" + encodeURIComponent(role)
-                    );
-
-                    var settlementData =
-                        settlementResponse.data ||
-                        settlementResponse.settlements ||
-                        settlementResponse.items ||
-                        [];
-
-                    if (!Array.isArray(settlementData)) {
-                        settlementData = settlementData.items || [];
-                    }
-
-                    var incoming = settlementData.filter(function (s) {
-                        return s.settlement_type === "delivery_to_manager" &&
-                               s.settlement_status === "submitted" &&
-                               Number(s.to_user_id) === Number(managerId);
-                    });
-
-                    oModel.setProperty("/incoming", incoming);
-
-                    // Collections already received by the manager,
-                    // but not yet submitted to Admin.
-                    var collectionResponse = await this._request(
-                        "/api/manage-order-cash/collections/available-for-manager-settlement?id=" +
-                        encodeURIComponent(managerId)
-                    );
-
-                    var collectionData =
-                        collectionResponse.data ||
-                        collectionResponse.collections ||
-                        collectionResponse.items ||
-                        [];
-
-                    if (!Array.isArray(collectionData)) {
-                        collectionData = collectionData.items || [];
-                    }
-
-                    oModel.setProperty("/availableCollections", collectionData);
-
-                    this._updateIncomingSelectionTotal();
-                    this._updateAdminSelectionTotal();
-
-                } catch (error) {
-                    MessageBox.error(error.message || "Unable to load cash settlements.");
-                } finally {
-                    oModel.setProperty("/loading", false);
-                }
-            },
+           
 
             _getSelectedIncoming: function () {
                 return this.byId("incomingSettlementsTable")

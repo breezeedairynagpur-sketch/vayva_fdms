@@ -1,16 +1,18 @@
 
- sap.ui.define([
+sap.ui.define([
     "../BaseController",
     "sap/ui/core/mvc/Controller",
     "sap/ui/model/json/JSONModel",
     "sap/m/MessageToast",
-    "sap/m/MessageBox"
+    "sap/m/MessageBox",
+    'sap/ui/core/BusyIndicator'
 ], function (
     BaseController,
     Controller,
     JSONModel,
     MessageToast,
-    MessageBox
+    MessageBox,
+    BusyIndicator
 ) {
     "use strict";
 
@@ -19,6 +21,21 @@
         {
             onInit: function () {
                 this._deliveryUser = this.getSession()?.user;
+                this._searchQuery = "";
+
+                
+                let bLoggedIn = this.setUpdateLoginUIFlag();
+                if (!bLoggedIn) {
+                    this.getOwnerComponent().getRouter().navTo("home");
+                }
+                var oRouter = this.getOwnerComponent().getRouter();
+                oRouter.getRoute("DeliveryHistory").attachPatternMatched(this._onRouteMatched, this);
+            },
+            _onRouteMatched: function () {
+                let bLoggedIn = this.setUpdateLoginUIFlag();
+                if (!bLoggedIn) {
+                    this.getOwnerComponent().getRouter().navTo("home");
+                }
                 this._searchQuery = "";
 
                 var oHistoryModel = new JSONModel({
@@ -46,20 +63,9 @@
                     oHistoryModel,
                     "history"
                 );
-                
+
                 this.loadDeliveryHistory();
-             let bLoggedIn = this.setUpdateLoginUIFlag();
-                if (!bLoggedIn) {
-                    this.getOwnerComponent().getRouter().navTo("home");
-                }
-                var oRouter = this.getOwnerComponent().getRouter();		
-                oRouter.getRoute("DeliveryHistory").attachPatternMatched(this._onRouteMatched, this);
-            },
-            _onRouteMatched:function(){
-                let bLoggedIn = this.setUpdateLoginUIFlag();
-                if (!bLoggedIn) {
-                    this.getOwnerComponent().getRouter().navTo("home");
-                }
+
             },
 
             // Call this when logged-in delivery user is available
@@ -69,6 +75,7 @@
 
             loadDeliveryHistory: function () {
                 var oUser = this._deliveryUser;
+                BusyIndicator.show(1)
 
                 if (!oUser || !oUser.id) {
                     MessageToast.show(
@@ -94,7 +101,7 @@
                 });
 
                 var that = this;
-                var API_BASE_URL = window.location.origin + (window.location.pathname || "").replace(/\/+$/, "");
+                var API_BASE_URL = window.location.origin;
                 $.ajax({
                     url: API_BASE_URL + "/api/manage-order-cash/delivery-history",
                     type: "POST",
@@ -171,9 +178,11 @@
                             "/loading",
                             false
                         );
+                        BusyIndicator.hide()
                     },
 
                     error: function (xhr) {
+                        BusyIndicator.hide()
                         oModel.setProperty(
                             "/loading",
                             false

@@ -37,6 +37,38 @@
                     class="vayvaStaffAppHeaderTitle"/>
 
                 <ToolbarSpacer/>
+                    <Button
+                        visible="{= ${vayvaStaffAddState>/role} === 'admin' }"
+                        press=".onAdmin"
+                        text=""
+                        icon="sap-icon://home"
+                       />
+
+                    <Button
+                        visible="{= ${vayvaStaffAddState>/role} === 'manager' }"
+                        press=".onManager"
+                        text=""
+                        icon="sap-icon://home"/>
+                
+                    <Button
+                        visible="{= ${vayvaStaffAddState>/role} === 'delivery' }"
+                        press=".onDelivery"
+                        text=""
+                        icon="sap-icon://home"
+                       />
+                    <Button
+                        visible="{= ${vayvaStaffAddState>/role} === 'delivery' }"
+                        press=".onDeliveryMyAssignedOrders"
+                        text=""
+                        icon="sap-icon://shipping-status"
+                       />
+                    <Button
+                        visible="{= ${vayvaStaffAddState>/role} === 'delivery' }"
+                        press=".onDeliveryCashManagement"
+                        text=""
+                        icon="sap-icon://money-bills"
+                       />
+
 
                 <!-- NOTIFICATION -->
                 <Button

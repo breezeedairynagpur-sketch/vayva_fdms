@@ -109,6 +109,7 @@ sap.ui.define([
             },
 
             loadDashboard: async function () {
+                sap.ui.core.BusyIndicator.show(1);
 
                 try {
 
@@ -118,9 +119,9 @@ sap.ui.define([
 
                     const data = result.data || result;
 
-                    this.getView()
-                        .getModel("managerDashboard")
-                        .setData(data);
+this.getView().getModel("managerDashboard").setData(data);
+                        sap.ui.core.BusyIndicator.hide();
+                          MessageToast.show("Dashboard loaded successfully!");
 
                 } catch (error) {
 
@@ -137,12 +138,32 @@ sap.ui.define([
             },
 
             onRefresh: function () {
+                sap.ui.core.BusyIndicator.show(1);
+                this.getView().setModel(
+                    new JSONModel({
+                        orderOverview: {
+                            totalOrders: 0,
+                            activeOrders: 0,
+                            pendingConfirmation: 0,
+                            confirmedOrders: 0,
+                            outForDelivery: 0,
+                            deliveredOrders: 0,
+                            returnedOrders: 0
+                        },
+
+                        paymentOverview: {
+                            totalPaymentReceived: 0,
+                            onlinePayments: 0,
+                            codCollected: 0,
+                            pendingAdminHandover: 0
+                        }
+                    }),
+                    "managerDashboard"
+                );
+ 
 
                 this.loadDashboard();
-
-                MessageToast.show(
-                    "Dashboard refreshed"
-                );
+ 
             },
 
             onNavBack: function () {

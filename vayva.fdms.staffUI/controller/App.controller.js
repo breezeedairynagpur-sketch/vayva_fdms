@@ -74,7 +74,7 @@ sap.ui.define([
 
 		onRouteChange: function (oEvent) {
 			if (Device.system.phone) {
-				this.onSideNavButtonPress();
+				// this.onSideNavButtonPress();
 			}
 		},
 
@@ -512,7 +512,21 @@ _call: async function (api, params) {
 			this.getOwnerComponent().getRouter().navTo(sKey);
 		},
 	
-
+		onAdmin:function(){
+			this.getOwnerComponent().getRouter().navTo("admin");
+		},
+		onManager:function(){
+			this.getOwnerComponent().getRouter().navTo("manager");
+		},
+		onDelivery:function(){
+			this.getOwnerComponent().getRouter().navTo("delivery");
+		},
+		onDeliveryMyAssignedOrders:function(){
+			this.getOwnerComponent().getRouter().navTo("MyAssignedOrders");
+		},
+		onDeliveryCashManagement:function(){
+			this.getOwnerComponent().getRouter().navTo("deliveryCashManagement");
+		}
 
 
 

@@ -1,3 +1,4 @@
+
 <mvc:View
     controllerName="vayvaFDMSStaffUI.controller.delivery.MyAssignedOrders"
     xmlns:mvc="sap.ui.core.mvc"
@@ -6,69 +7,99 @@
 
     <Page
         id="myAssignedOrdersPage"
+        class="maoPage"
         title="My Assigned Orders"
-        showNavButton="false">
+        showNavButton="false"
+        enableScrolling="true">
 
         <content>
+            <VBox class="maoContent">
 
-            <VBox class="sapUiMediumMargin">
-
-                <!-- Header -->
+                <!-- Compact Header -->
                 <HBox
-                    justifyContent="SpaceBetween"
+                    class="maoHeader"
                     alignItems="Center"
-                    wrap="Wrap">
+                    justifyContent="SpaceBetween">
 
-                    <VBox>
-                        <Title text="My Assigned Orders"
-                               level="H2"/>
-                        <Text text="Manage your assigned deliveries"/>
+                    <VBox class="maoHeaderText">
+                        <Title
+                            text="My Assigned Orders"
+                            level="H2"
+                            class="maoTitle"/>
+
+                        <Text
+                            text="Manage your deliveries"
+                            class="maoSubtitle"/>
                     </VBox>
 
                     <Button
-                        text="Refresh"
                         icon="sap-icon://refresh"
+                        type="Transparent"
+                        tooltip="Refresh"
                         press="onRefresh"
-                        type="Transparent"/>
+                        class="maoRefreshButton"/>
                 </HBox>
 
-                <!-- Summary -->
+                <!-- Compact KPI Summary -->
                 <HBox
-                    wrap="Wrap"
-                    class="sapUiMediumMarginTop"
+                    class="maoSummary"
+                    justifyContent="SpaceBetween"
+                    alignItems="Stretch">
+
+                    <VBox class="maoKpiCard">
+                        <Title
+                            text="{summary>/assigned}"
+                            level="H3"
+                            class="maoKpiNumber"/>
+
+                        <Text text="Assigned" class="maoKpiLabel"/>
+                    </VBox>
+
+                    <VBox class="maoKpiCard">
+                        <Title
+                            text="{summary>/accepted}"
+                            level="H3"
+                            class="maoKpiNumber"/>
+
+                        <Text text="Accepted" class="maoKpiLabel"/>
+                    </VBox>
+
+                    <VBox class="maoKpiCard">
+                        <Title
+                            text="{summary>/outForDelivery}"
+                            level="H3"
+                            class="maoKpiNumber"/>
+
+                        <Text text="Out for Delivery" class="maoKpiLabel"/>
+                    </VBox>
+
+                    <VBox class="maoKpiCard">
+                        <Title
+                            text="{summary>/delivered}"
+                            level="H3"
+                            class="maoKpiNumber"/>
+
+                        <Text text="Delivered" class="maoKpiLabel"/>
+                    </VBox>
+
+                </HBox>
+
+                <!-- Orders Heading and Filter -->
+                <HBox
+                    class="maoOrdersHeader"
+                    alignItems="Center"
                     justifyContent="SpaceBetween">
 
-                    <VBox class="sapUiSmallMarginEnd">
-                        <Title text="{summary>/assigned}" level="H3"/>
-                        <Text text="Assigned"/>
+                    <VBox>
+                        <Title text="Delivery Orders" level="H3"/>
+                        <Text text="Your assigned order list" class="maoSectionSubtitle"/>
                     </VBox>
-
-                    <VBox class="sapUiSmallMarginEnd">
-                        <Title text="{summary>/accepted}" level="H3"/>
-                        <Text text="Accepted"/>
-                    </VBox>
-
-                    <VBox class="sapUiSmallMarginEnd">
-                        <Title text="{summary>/outForDelivery}" level="H3"/>
-                        <Text text="Out for Delivery"/>
-                    </VBox>
-
-                    <VBox class="sapUiSmallMarginEnd">
-                        <Title text="{summary>/delivered}" level="H3"/>
-                        <Text text="Delivered"/>
-                    </VBox>
-
-                </HBox>
-
-                <!-- Filter -->
-                <Toolbar class="sapUiMediumMarginTop">
-                    <Title text="Orders" level="H3"/>
-                    <ToolbarSpacer/>
 
                     <Select
                         selectedKey="{filters>/status}"
                         change="onFilterChange"
-                        width="12rem">
+                        width="9rem"
+                        class="maoFilter">
 
                         <items>
                             <core:Item key="ALL" text="All Orders"/>
@@ -76,7 +107,7 @@
                             <core:Item key="accepted" text="Accepted"/>
                             <core:Item key="picked_up" text="Picked Up"/>
                             <core:Item key="out_for_delivery" text="Out for Delivery"/>
-                            <core:Item key="delivery_attempted" text="Delivery Attempted"/>
+                            <core:Item key="delivery_attempted" text="Attempted"/>
                             <core:Item key="rescheduled" text="Rescheduled"/>
                             <core:Item key="delivered" text="Delivered"/>
                             <core:Item key="return_initiated" text="Return Initiated"/>
@@ -84,102 +115,134 @@
                         </items>
                     </Select>
 
-                </Toolbar>
+                </HBox>
 
-                <!-- Orders Table -->
-                
-                
-<Table growing="true" growingScrollToLoad="true" growingThreshold="10"
-    id="assignedOrdersTable"
-    items="{orders>/items}"
-    >
+                <!-- Mobile-Friendly Order Cards -->
+                <List
+                    id="assignedOrdersTable"
+                    class="maoOrderList"
+                    items="{orders>/items}"
+                    growing="true"
+                    growingScrollToLoad="true"
+                    growingThreshold="10"
+                    showSeparators="None"
+                    noDataText="No assigned orders found">
 
-    <columns>
-        <Column>
-            <Text text="Order ID"/>
-        </Column>
+                    <CustomListItem class="maoOrderItem">
 
-        <Column>
-            <Text text="Customer"/>
-        </Column>
+                        <VBox class="maoOrderCard">
 
-        <Column>
-            <Text text="Phone"/>
-        </Column>
+                            <!-- Order Number and Status -->
+                            <HBox
+                                justifyContent="SpaceBetween"
+                                alignItems="Center">
 
-        <Column>
-            <Text text="Amount"/>
-        </Column>
+                                <VBox>
+                                    <Text
+                                        text="ORDER ID"
+                                        class="maoSmallLabel"/>
 
-        <Column>
-            <Text text="Payment"/>
-        </Column>
+                                    <Title
+                                        text="{orders>orderId}"
+                                        level="H4"
+                                        class="maoOrderId"/>
+                                </VBox>
 
-        <Column>
-            <Text text="Status"/>
-        </Column>
-         <Column hAlign="Center">
-                            <Text text="Actions"/>
-                        </Column>
-    </columns>
+                                <ObjectStatus
+                                    text="{
+        path: 'orders>orderStatus',
+        formatter: '.formatter.formatOrderStatus'
+    }"
+                                    class="maoStatus"/>
+                            </HBox>
 
-    <items>
-        <ColumnListItem>
-            <cells>
-                <Text text="{orders>orderId}"/>
+                            <HBox class="maoCardDivider"/>
 
-                <ObjectIdentifier
-                    title="{orders>customerName}"
-                    text="{orders>fullAddress}"/>
+                            <!-- Customer -->
+                            <HBox
+                                alignItems="Start"
+                                class="maoCustomerRow">
 
-                <Text text="{orders>customerPhone}"/>
+                                <VBox class="maoCustomerInfo">
+                                    <Text
+                                        text="{orders>customerName}"
+                                        class="maoCustomerName"/>
 
-                <ObjectNumber
-                    number="{orders>totalAmount}"
-                    unit="INR"/>
+                                    <Text
+                                        text="{orders>customerPhone}"
+                                        class="maoCustomerPhone"/>
 
-                <ObjectStatus
-                    text="{orders>paymentStatus}"/>
+                                    <Text
+                                        text="{orders>fullAddress}"
+                                        class="maoAddress"/>
+                                </VBox>
 
-                <ObjectStatus
-                    text="{orders>orderStatus}"/>
-                                     
-<HBox 
-                                    justifyContent="Center"
-                                    alignItems="Center"
-                                    wrap="Wrap">
-       <Button
-    text=" "
-    icon="sap-icon://call"
-    type="Transparent"
-    press=".onMakeCall" />
+                                <ObjectNumber
+                                    number="{orders>totalAmount}"
+                                    unit="INR"
+                                    class="maoAmount"/>
+                            </HBox>
 
-<Button
-    text=" "
-    icon="sap-icon://map"
-    type="Transparent"
-    press=".onGetRowDirections" />
+                            <!-- Payment -->
+                            <HBox
+                                class="maoPaymentRow"
+                                alignItems="Center"
+                                justifyContent="SpaceBetween">
 
-    <Button
-        text="View Order"
-        icon="sap-icon://display"
-        type="Emphasized"
-        press=".onViewOrder"/>
-</HBox>
+                                <Text
+                                    text="Payment"
+                                    class="maoSmallLabel"/>
 
- 
+                                <ObjectStatus
+                                    text="{orders>paymentStatus}"/>
+                            </HBox>
 
-            </cells>
-        </ColumnListItem>
-    </items>
+                            <!-- Actions -->
+                            <HBox
+                                class="maoActions"
+                                justifyContent="SpaceBetween"
+                                alignItems="Center">
 
-</Table>
+                                <Button
+                                    icon="sap-icon://call"
+                                    text="Call"
+                                    type="Transparent"
+                                    press=".onMakeCall"
+                                    class="maoActionButton"/>
 
+                                <Button
+                                    icon="sap-icon://map"
+                                    text="Directions"
+                                    type="Transparent"
+                                    press=".onGetRowDirections"
+                                    class="maoActionButton"/>
+
+                                <Button
+                                    text="View Order"
+                                    icon="sap-icon://display"
+                                    type="Emphasized"
+                                    press=".onViewOrder"
+                                    class="maoViewButton"/>
+
+                            </HBox>
+
+                        </VBox>
+
+                    </CustomListItem>
+                </List>
+
+                <!-- Brand Footer -->
+                <HBox visible="false"
+                    class="maoBrandFooter"
+                    justifyContent="Center"
+                    alignItems="Center">
+
+                    <Text text="DEVELOPED &amp; MAINTAINED BY" class="maoBrandCaption"/>
+                    <Text text=" VAYVA" class="maoBrandName"/>
+
+                </HBox>
 
             </VBox>
-
         </content>
-
     </Page>
-
 </mvc:View>

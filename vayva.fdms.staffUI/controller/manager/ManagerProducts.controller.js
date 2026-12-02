@@ -4,13 +4,15 @@ sap.ui.define([
     "sap/ui/core/Fragment",
     "sap/ui/model/json/JSONModel",
     "sap/m/MessageToast",
-    "sap/m/MessageBox"
+    "sap/m/MessageBox",
+    'sap/ui/core/BusyIndicator'
 ], function (
     BaseController,
     Fragment,
     JSONModel,
     MessageToast,
-    MessageBox
+    MessageBox,
+    BusyIndicator
 ) {
     "use strict";
 
@@ -68,6 +70,7 @@ sap.ui.define([
             // =====================================
 
             fnGetProductsList: async function (searchValue) {
+                BusyIndicator.show(1)
                 const oView = this.getView();
 
                 try {
@@ -96,16 +99,18 @@ sap.ui.define([
                         items: aProducts,
                         total: oResult.pagination?.total || aProducts.length
                     });
+                    BusyIndicator.hide()
 
                 } catch (error) {
                     console.error("Products loading error:", error);
-
+                     BusyIndicator.hide()
                     MessageBox.error(
                         "Unable to load products. Please try again."
                     );
 
                 } finally {
                     oView.setBusy(false);
+                     BusyIndicator.hide()
                 }
             },
 
@@ -124,6 +129,7 @@ sap.ui.define([
             // =====================================
 
             onViewProduct: async function (oEvent) {
+                 BusyIndicator.show()
                 const oContext = oEvent.getSource()
                     .getBindingContext("products");
 
@@ -175,7 +181,7 @@ sap.ui.define([
                     if (!this._oProductDetailsDialog) {
                         this._oProductDetailsDialog = await Fragment.load({
                             id: oView.getId(),
-                            name: "vayvaFDMSStaffUI.view.manager.fragments.ProductDetails",
+                            name: "vayvaFDMSStaffUI.view.manager.fragment.ProductDetails",
                             controller: this
                         });
 
@@ -185,8 +191,10 @@ sap.ui.define([
                     }
 
                     this._oProductDetailsDialog.open();
+                     BusyIndicator.hide()
 
                 } catch (error) {
+                     BusyIndicator.hide()
                     console.error("Product details error:", error);
 
                     MessageBox.error(
@@ -194,6 +202,7 @@ sap.ui.define([
                     );
 
                 } finally {
+                     BusyIndicator.hide()
                     oView.setBusy(false);
                 }
             },
@@ -213,6 +222,7 @@ sap.ui.define([
             // =====================================
 
             onProductStatusChange: async function (oEvent) {
+                 BusyIndicator.show()
                 const oSwitch = oEvent.getSource();
 
                 const oContext = oSwitch.getBindingContext("products");
@@ -273,8 +283,10 @@ sap.ui.define([
                             : "deactivated") +
                         " successfully"
                     );
+                     BusyIndicator.hide()
 
                 } catch (error) {
+                     BusyIndicator.hide()
                     console.error("Status update error:", error);
 
                     // Restore previous status
@@ -288,6 +300,7 @@ sap.ui.define([
                     );
 
                 } finally {
+                     BusyIndicator.hide()
                     oSwitch.setEnabled(true);
                 }
             },

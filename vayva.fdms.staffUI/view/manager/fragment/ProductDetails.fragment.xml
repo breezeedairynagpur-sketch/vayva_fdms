@@ -11,231 +11,383 @@
         contentHeight="80%"
         stretchOnPhone="true"
         draggable="true"
-        resizable="true">
+        resizable="true"
+        class="vayvaProductDetailsDialog">
 
         <content>
             <VBox
-                class="sapUiResponsiveContentPadding"
+                class="vpdContent"
                 width="100%">
 
-                <!-- Product Header -->
-                <HBox
-                    alignItems="Center"
-                    wrap="Wrap"
-                    class="sapUiSmallMarginBottom">
+                <!-- PRODUCT HERO -->
+                <VBox class="vpdHero">
 
-                    <!-- <Image
-                        src="{productDetail>/primary_image}"
-                        width="110px"
-                        height="110px"
-                        densityAware="false"
-                        decorative="false"
-                        alt="{productDetail>/product_name}"
-                        class="sapUiSmallMarginEnd"/> -->
+                    
+<HBox
+    alignItems="Center"
+    justifyContent="SpaceBetween"
+    wrap="Wrap"
+    class="vpdHeroInner">
 
-                    <VBox>
-                        <Title
-                            text="{productDetail>/product_name}"
-                            level="H2"/>
+    <!-- LEFT SIDE -->
+    <VBox class="vpdHeroInfo">
 
-                        <Text
-                            text="{productDetail>/product_code}"/>
+        <Text
+            text="PRODUCT OVERVIEW"
+            class="vpdEyebrow"/>
 
-                        <ObjectStatus
-                            text="{productDetail>/status}"
-                            state="{= ${productDetail>/status} === 'active' ? 'Success' : 'Error' }"/>
-                    </VBox>
+        <Title
+            text="{productDetail>/product_name}"
+            level="H2"
+            class="vpdProductName"/>
 
-                </HBox>
+        <HBox
+            alignItems="Center"
+            class="vpdHeroFooter">
 
+            <core:Icon
+                src="sap-icon://locked"
+                class="vpdLockIcon"/>
+
+            <Text
+                text="Verified product information • Read only"
+                class="vpdHeroFooterText"/>
+
+        </HBox>
+
+    </VBox>
+
+    <!-- RIGHT SIDE -->
+    <VBox
+        alignItems="End"
+        justifyContent="Center"
+        class="vpdHeroRight">
+
+        <Text
+            text="PRODUCT CODE"
+            class="vpdRightLabel"/>
+
+        <Text
+            text="{productDetail>/product_code}"
+            class="vpdProductCode"/>
+ 
+
+             <Switch enabled="false"
+                                        state="{= ${productDetail>/status} === 'active' }"
+                                        type="AcceptReject"/>
+
+
+    </VBox>
+
+</HBox>
+
+
+                </VBox>
+
+                <!-- INFORMATION NOTICE -->
                 <MessageStrip
                     text="Product information is displayed in read-only mode."
                     type="Information"
                     showIcon="true"
-                    class="sapUiSmallMarginBottom"/>
+                    class="vpdMessage sapUiSmallMarginBottom"/>
 
-                <!-- Basic Information -->
-                <Title
-                    text="Basic Information"
-                    level="H3"
-                    class="sapUiSmallMarginTop"/>
+                <!-- BASIC INFORMATION -->
+                <VBox class="vpdSection">
 
-                <form:SimpleForm
-                    editable="false"
-                    layout="ResponsiveGridLayout"
-                    columnsXL="2"
-                    columnsL="2"
-                    columnsM="2"
-                    labelSpanXL="4"
-                    labelSpanL="4"
-                    labelSpanM="4">
+                    <HBox
+                        alignItems="Center"
+                        class="vpdSectionHeading">
 
-                    <Label text="Product Name"/>
-                    <Text text="{productDetail>/product_name}"/>
+                        <core:Icon
+                            src="sap-icon://product"
+                            class="vpdSectionIcon"/>
 
-                    <Label text="Product Code"/>
-                    <Text text="{productDetail>/product_code}"/>
+                        <Title
+                            text="Basic Information"
+                            level="H3"
+                            class="vpdSectionTitle"/>
 
-                    <Label text="SKU"/>
-                    <Text text="{productDetail>/sku}"/>
+                    </HBox>
 
-                    <Label text="Slug"/>
-                    <Text text="{productDetail>/slug}"/>
+                    <form:SimpleForm
+                        editable="false"
+                        layout="ResponsiveGridLayout"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="2"
+                        labelSpanXL="4"
+                        labelSpanL="4"
+                        labelSpanM="4"
+                        class="vpdForm">
 
-                    <Label text="Category"/>
-                    <Text text="{productDetail>/category_name}"/>
+                        <Label text="Product Name"/>
+                        <Text text="{productDetail>/product_name}"/>
 
-                    <Label text="Category Code"/>
-                    <Text text="{productDetail>/category_code}"/>
+                        <Label text="Product Code"/>
+                        <Text text="{productDetail>/product_code}"/>
 
-                    <Label text="Brand"/>
-                    <Text text="{productDetail>/brand}"/>
+                        <Label text="SKU"/>
+                        <Text text="{productDetail>/sku}"/>
 
-                    <Label text="Manufacturer"/>
-                    <Text text="{productDetail>/manufacturer}"/>
+                        <Label text="Slug"/>
+                        <Text text="{productDetail>/slug}"/>
 
-                    <Label text="Model Number"/>
-                    <Text text="{productDetail>/model_number}"/>
+                        <Label text="Category"/>
+                        <Text text="{productDetail>/category_name}"/>
 
-                    <Label text="HSN Code"/>
-                    <Text text="{productDetail>/hsn_code}"/>
+                        <Label text="Category Code"/>
+                        <Text text="{productDetail>/category_code}"/>
 
-                    <Label text="Unit"/>
-                    <Text text="{productDetail>/unit}"/>
+                        <Label text="Brand"/>
+                        <Text text="{productDetail>/brand}"/>
 
-                    <Label text="Lab Code"/>
-                    <Text text="{productDetail>/lab_code}"/>
+                        <Label text="Manufacturer"/>
+                        <Text text="{productDetail>/manufacturer}"/>
 
-                </form:SimpleForm>
+                        <Label text="Model Number"/>
+                        <Text text="{productDetail>/model_number}"/>
 
-                <!-- Pricing -->
-                <Title
-                    text="Pricing and Tax"
-                    level="H3"
-                    class="sapUiSmallMarginTop"/>
+                        <Label text="HSN Code"/>
+                        <Text text="{productDetail>/hsn_code}"/>
 
-                <form:SimpleForm
-                    editable="false"
-                    layout="ResponsiveGridLayout"
-                    columnsXL="2"
-                    columnsL="2"
-                    columnsM="2">
+                        <Label text="Unit"/>
+                        <Text text="{productDetail>/unit}"/>
 
-                    <Label text="MRP"/>
-                    <ObjectNumber
-                        number="{productDetail>/mrp}"
-                        unit="₹"/>
+                        <Label text="Lab Code"/>
+                        <Text text="{productDetail>/lab_code}"/>
 
-                    <Label text="Selling Price"/>
-                    <ObjectNumber
-                        number="{productDetail>/selling_price}"
-                        unit="₹"
-                        state="Success"/>
+                    </form:SimpleForm>
 
-                    <Label text="Discount Type"/>
-                    <Text text="{productDetail>/discount_type}"/>
+                </VBox>
 
-                    <Label text="Discount Value"/>
-                    <Text text="{productDetail>/discount_value}"/>
+                <!-- PRICING -->
+                <VBox class="vpdSection">
 
-                    <Label text="Tax Percentage"/>
-                    <Text text="{productDetail>/tax_percentage}"/>
+                    <HBox
+                        alignItems="Center"
+                        class="vpdSectionHeading">
 
-                    <Label text="Tax Inclusive"/>
-                    <Text text="{= ${productDetail>/tax_inclusive} ? 'Yes' : 'No' }"/>
+                        <core:Icon
+                            src="sap-icon://money-bills"
+                            class="vpdSectionIcon"/>
 
-                </form:SimpleForm>
+                        <Title
+                            text="Pricing and Tax"
+                            level="H3"
+                            class="vpdSectionTitle"/>
 
-                <!-- Product Description -->
-                <Title
-                    text="Description"
-                    level="H3"
-                    class="sapUiSmallMarginTop"/>
+                    </HBox>
 
-                <Text
-                    text="{productDetail>/short_description}"
-                    wrapping="true"
-                    class="sapUiSmallMarginBottom"/>
+                    <form:SimpleForm
+                        editable="false"
+                        layout="ResponsiveGridLayout"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="2"
+                        class="vpdForm">
 
-                <Text
-                    text="{productDetail>/description}"
-                    wrapping="true"/>
+                        <Label text="MRP"/>
+                        <ObjectNumber
+                            number="{productDetail>/mrp}"
+                            unit="₹"/>
 
-                <!-- Additional Information -->
-                <Title
-                    text="Additional Information"
-                    level="H3"
-                    class="sapUiSmallMarginTop"/>
+                        <Label text="Selling Price"/>
+                        <ObjectNumber
+                            number="{productDetail>/selling_price}"
+                            unit="₹"
+                            state="Success"/>
 
-                <form:SimpleForm
-                    editable="false"
-                    layout="ResponsiveGridLayout"
-                    columnsXL="2"
-                    columnsL="2"
-                    columnsM="2">
+                        <Label text="Discount Type"/>
+                        <Text text="{productDetail>/discount_type}"/>
 
-                    <Label text="Weight"/>
-                    <Text text="{productDetail>/weight}"/>
+                        <Label text="Discount Value"/>
+                        <Text text="{productDetail>/discount_value}"/>
 
-                    <Label text="Weight Unit"/>
-                    <Text text="{productDetail>/weight_unit}"/>
+                        <Label text="Tax Percentage"/>
+                        <Text text="{productDetail>/tax_percentage}"/>
 
-                    <Label text="Featured"/>
-                    <Text text="{= ${productDetail>/is_featured} ? 'Yes' : 'No' }"/>
+                        <Label text="Tax Inclusive"/>
+                        <Text text="{= ${productDetail>/tax_inclusive} ? 'Yes' : 'No' }"/>
 
-                    <Label text="Offer"/>
-                    <Text text="{= ${productDetail>/is_offer} ? 'Yes' : 'No' }"/>
+                    </form:SimpleForm>
 
-                    <Label text="Meta Title"/>
-                    <Text text="{productDetail>/meta_title}"/>
+                </VBox>
 
-                    <Label text="Meta Description"/>
-                    <Text text="{productDetail>/meta_description}"/>
+                <!-- DESCRIPTION -->
+                <VBox class="vpdSection">
 
-                </form:SimpleForm>
+                    <HBox
+                        alignItems="Center"
+                        class="vpdSectionHeading">
 
-                <!-- Specifications -->
-                <Title
-                    text="Specifications"
-                    level="H3"
-                    class="sapUiSmallMarginTop"/>
+                        <core:Icon
+                            src="sap-icon://document-text"
+                            class="vpdSectionIcon"/>
 
-                <Text
-                    text="{productDetail>/specifications}"
-                    wrapping="true"/>
+                        <Title
+                            text="Description"
+                            level="H3"
+                            class="vpdSectionTitle"/>
 
-                <!-- Product Images -->
-               
-<Title
-    text="Product Images"
-    level="H3"
-    class="sapUiSmallMarginTop"/>
+                    </HBox>
 
-<FlexBox
-    items="{productDetail>/images}"
-    wrap="Wrap"
-    alignItems="Start">
+                    <VBox class="vpdDescriptionBox">
 
-    <items>
-        <VBox
-            width="130px"
-            class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+                        <Text
+                            text="{productDetail>/short_description}"
+                            wrapping="true"
+                            class="vpdShortDescription sapUiSmallMarginBottom"/>
 
-            <Image
-                src="{productDetail>image_path}"
-                width="120px"
-                height="110px"
-                densityAware="false"/>
+                        <Text
+                            text="{productDetail>/description}"
+                            wrapping="true"
+                            class="vpdDescription"/>
 
-            <ObjectStatus
-                text="Primary Image"
-                state="Success"
-                visible="{= ${productDetail>is_primary} === 1 }"/>
+                    </VBox>
 
-        </VBox>
-    </items>
+                </VBox>
 
-</FlexBox>
+                <!-- ADDITIONAL INFORMATION -->
+                <VBox class="vpdSection">
+
+                    <HBox
+                        alignItems="Center"
+                        class="vpdSectionHeading">
+
+                        <core:Icon
+                            src="sap-icon://detail-view"
+                            class="vpdSectionIcon"/>
+
+                        <Title
+                            text="Additional Information"
+                            level="H3"
+                            class="vpdSectionTitle"/>
+
+                    </HBox>
+
+                    <form:SimpleForm
+                        editable="false"
+                        layout="ResponsiveGridLayout"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="2"
+                        class="vpdForm">
+
+                        <Label text="Weight"/>
+                        <Text text="{productDetail>/weight}"/>
+
+                        <Label text="Weight Unit"/>
+                        <Text text="{productDetail>/weight_unit}"/>
+
+                        <Label text="Featured"/>
+                        <Text text="{= ${productDetail>/is_featured} ? 'Yes' : 'No' }"/>
+
+                        <Label text="Offer"/>
+                        <Text text="{= ${productDetail>/is_offer} ? 'Yes' : 'No' }"/>
+
+                        <Label text="Meta Title"/>
+                        <Text text="{productDetail>/meta_title}"/>
+
+                        <Label text="Meta Description"/>
+                        <Text text="{productDetail>/meta_description}"/>
+
+                    </form:SimpleForm>
+
+                </VBox>
+
+                <!-- SPECIFICATIONS -->
+                <VBox class="vpdSection">
+
+                    <HBox
+                        alignItems="Center"
+                        class="vpdSectionHeading">
+
+                        <core:Icon
+                            src="sap-icon://checklist"
+                            class="vpdSectionIcon"/>
+
+                        <Title
+                            text="Specifications"
+                            level="H3"
+                            class="vpdSectionTitle"/>
+
+                    </HBox>
+
+                    <VBox class="vpdDescriptionBox">
+
+                        <Text
+                            text="{productDetail>/specifications}"
+                            wrapping="true"
+                            class="vpdDescription"/>
+
+                    </VBox>
+
+                </VBox>
+
+                <!-- PRODUCT IMAGES -->
+                <VBox class="vpdSection">
+
+                    <HBox
+                        alignItems="Center"
+                        class="vpdSectionHeading">
+
+                        <core:Icon
+                            src="sap-icon://picture"
+                            class="vpdSectionIcon"/>
+
+                        <Title
+                            text="Product Images"
+                            level="H3"
+                            class="vpdSectionTitle"/>
+
+                    </HBox>
+
+                    <FlexBox
+                        items="{productDetail>/images}"
+                        wrap="Wrap"
+                        alignItems="Start"
+                        class="vpdImageGallery">
+
+                        <items>
+
+                            <VBox
+                                width="130px"
+                                class="vpdImageCard sapUiSmallMarginEnd sapUiSmallMarginBottom">
+
+                                <Image
+                                    src="{productDetail>image_path}"
+                                    width="120px"
+                                    height="110px"
+                                    densityAware="false"
+                                    decorative="false"
+                                    class="vpdProductImage"/>
+
+                                <ObjectStatus
+                                    text="Primary Image"
+                                    state="Success"
+                                    visible="{= ${productDetail>is_primary} === 1 }"
+                                    class="vpdPrimaryStatus"/>
+
+                            </VBox>
+
+                        </items>
+
+                    </FlexBox>
+
+                </VBox>
+
+                <!-- BRAND SIGNATURE -->
+                <VBox visible="false" class="vpdBrandSignature">
+
+                    <Text
+                        text="VAYVA"
+                        class="vpdBrandName"/>
+
+                    <Text
+                        text="POWERING BREEZEE DAIRY FOODS"
+                        class="vpdBrandTagline"/>
+
+                </VBox>
 
             </VBox>
         </content>
@@ -244,7 +396,9 @@
             <Button
                 text="Close"
                 type="Emphasized"
-                press=".onCloseProductDetails"/>
+                icon="sap-icon://decline"
+                press=".onCloseProductDetails"
+                class="vpdCloseButton"/>
         </beginButton>
 
     </Dialog>

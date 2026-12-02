@@ -4,13 +4,14 @@ sap.ui.define([
     "sap/ui/core/mvc/Controller",
     "sap/ui/model/json/JSONModel",
     "sap/m/MessageBox",
-    "sap/m/MessageToast"
+    "sap/m/MessageToast",
+    'sap/ui/core/BusyIndicator'
 ], function (
     BaseController,
     Controller,
     JSONModel,
     MessageBox,
-    MessageToast
+    MessageToast,BusyIndicator
 ) {
     "use strict";
 
@@ -18,16 +19,7 @@ sap.ui.define([
         "vayvaFDMSStaffUI.controller.manager.ManagerCashHistory",
         {
             onInit: function () {
-                this.getView().setModel(new JSONModel({
-                    history: [],
-                    filteredHistory: [],
-                    totalReceived: "0.00",
-                    totalSubmitted: "0.00",
-                    loading: false,
-                    filter: "all"
-                }), "history");
-
-                this._loadHistory();
+               
             let bLoggedIn = this.setUpdateLoginUIFlag();
                 if (!bLoggedIn) {
                     this.getOwnerComponent().getRouter().navTo("home");
@@ -78,6 +70,7 @@ sap.ui.define([
             },
 
             _loadHistory: async function () {
+                BusyIndicator.show(1)
                 var model = this.getView().getModel("history");
                 var user = this._getUser();
 
@@ -102,12 +95,15 @@ sap.ui.define([
 
                     this._calculateTotals(data);
                     this._applyFilter();
+                    BusyIndicator.hide()
 
                 } catch (error) {
+                    BusyIndicator.hide()
                     MessageBox.error(
                         error.message || "Failed to load cash history."
                     );
                 } finally {
+                    BusyIndicator.hide()
                     model.setProperty("/loading", false);
                 }
             },

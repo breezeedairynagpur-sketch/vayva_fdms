@@ -29,7 +29,7 @@ sap.ui.define([
         _onRouteMatched: async function (oEvent) {
 
             
-                let bLoggedIn = this.setUpdateLoginUIFlag();
+             let bLoggedIn = this.setUpdateLoginUIFlag();
                 if (!bLoggedIn) {
                     this.getOwnerComponent().getRouter().navTo("home");
                 }
@@ -902,6 +902,8 @@ sap.ui.define([
         },
 
         // VALIDATE ADDRESS
+        // VALIDATE ADDRESS
+ 
         _validateAddress: function () {
 
             var oModel = this.getView().getModel("checkout");
@@ -1507,7 +1509,7 @@ sap.ui.define([
                 this._oPaymentResultDialog =
                     sap.ui.xmlfragment(
                         this.getView().getId(),
-                        "vayvaFDMSCustomerUI.view.fragments.PaymentResult",
+                        "vayvaFDMSCustomerUI.view.fragment.PaymentResult",
                         this
                     );
 

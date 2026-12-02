@@ -10,7 +10,8 @@ const throwError = (message, statusCode = 400) => {
 
 // GENERATE ORDER NUMBER
 const generateOrderNumber = () => {
-    return `ORD${Date.now()}${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
+    // return `ORD${Date.now()}${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
+    return `ORD${Date.now().toString().slice(-5)}${crypto.randomBytes(1).toString("hex").toUpperCase()}`;
 };
 
 // VALIDATE ADDRESS

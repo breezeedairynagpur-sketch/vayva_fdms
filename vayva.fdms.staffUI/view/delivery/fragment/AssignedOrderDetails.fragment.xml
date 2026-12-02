@@ -10,198 +10,127 @@
         contentHeight="85%"
         resizable="true"
         draggable="true"
-        stretchOnPhone="true">
+        stretchOnPhone="true"
+        class="vayvaAssignedOrderDialog">
+
+        <customHeader>
+            <Bar class="vayvaAssignedHeader">
+                <contentLeft>
+                    <core:Icon
+                        src="sap-icon://shipping-status"
+                        class="vayvaAssignedHeaderIcon"/>
+                </contentLeft>
+
+                <contentMiddle>
+                    <Title
+                        text="Assigned Order Details"
+                        class="vayvaAssignedHeaderTitle"/>
+                </contentMiddle>
+
+                <contentRight>
+                    <Button
+                        icon="sap-icon://decline"
+                        type="Transparent"
+                        press=".onCloseOrderDetails"/>
+                </contentRight>
+            </Bar>
+        </customHeader>
 
         <content>
+            <VBox
+                class="vayvaAssignedContent"
+                width="100%"
+                gap="15px">
 
-            <VBox class="sapUiMediumMargin" width="96%">
+                <!-- =================================
+                     ORDER HEADER
+                ================================== -->
 
-                <!-- ORDER HEADER -->
+                <VBox class="vayvaAssignedHero" gap="12px">
 
-                <HBox
-                    justifyContent="SpaceBetween"
-                    alignItems="Center"
-                    wrap="Wrap">
+                    <HBox
+                        justifyContent="SpaceBetween"
+                        alignItems="Center"
+                        wrap="Wrap">
 
-                    <VBox>
-                        <Title
-                            text="{detail>/order_number}"
-                            level="H2"/>
+                        <VBox gap="5px">
+                            <Text
+                                text="DELIVERY ORDER"
+                                class="vayvaAssignedEyebrow"/>
 
-                        <Text
-                            text="{detail>/orderDate}"/>
+                            <Title
+                                text="{detail>/order_number}"
+                                level="H1"
+                                class="vayvaAssignedOrderNumber"/>
 
-                        <Text text="Assigned Delivery Order"/>
-                    </VBox>
+                            <Text
+                                text="{
+        path: 'detail>/orderDate',
+        formatter: '.formatter.formatDate'
+    }"
+                                class="vayvaAssignedDate"/>
+                        </VBox>
 
-                    <ObjectStatus
-                        text="{detail>/orderStatus}"
-                        state="{detail>/statusState}"/>
-                </HBox>
+                        <core:Icon
+                            src="sap-icon://shipping-status"
+                            class="vayvaAssignedHeroIcon"/>
 
-                <Toolbar class="sapUiMediumMarginTop">
-                    <Title text="Customer Information" level="H3"/>
-                </Toolbar>
+                    </HBox>
 
-                <Panel>
-                    <VBox class="sapUiSmallMargin">
-
-                        <ObjectIdentifier
-                            title="{detail>/customerName}"
-                            text="{detail>/customerPhone}"/>
-
-                        <Label text="Alternative Phone"/>
-                        <Text text="{detail>/alternatePhone}"/>
-
-                    </VBox>
-                </Panel>
-
-                <!-- DELIVERY ADDRESS -->
-
-                <Toolbar>
-                    <Title text="Delivery Address" level="H3"/>
-                </Toolbar>
-
-                <Panel>
-                    <VBox class="sapUiSmallMargin">
-
-                        <Text
-                            text="{detail>/deliveryAddress}"
-                            wrapping="true"/>
-
-                        <Text
-                            text="{detail>/landmark}"
-                            wrapping="true"/>
-
-                        <Text
-                            text="{detail>/city}"/>
-
-                        <Text
-                            text="{detail>/state}"/>
-
-                        <Text
-                            text="{detail>/pincode}"/>
-
-                        <Text
-                            text="{detail>/country}"/>
-
-                        <Button
-                            text="Get Directions"
-                            icon="sap-icon://map"
-                            type="Emphasized"
-                            press=".onGetDirections"
-                            class="sapUiSmallMarginTop"/>
-
-                    </VBox>
-                </Panel>
-
-               
-
-                <!-- PAYMENT -->
-
-                <Toolbar>
-                    <Title text="Payment Information" level="H3"/>
-                </Toolbar>
-
-                <Panel>
-                    <VBox class="sapUiSmallMargin">
-
-                        <HBox justifyContent="SpaceBetween">
-                            <Text text="Payment Method"/>
-                            <ObjectStatus
-                                text="{detail>/paymentMethod}"/>
-                        </HBox>
-
-                        <HBox justifyContent="SpaceBetween">
-                            <Text text="Payment Status"/>
-                            <ObjectStatus
-                                text="{detail>/paymentStatus}"
-                                state="Success"/>
-                        </HBox>
-
-                        <HBox justifyContent="SpaceBetween">
-                            <Text text="Subtotal"/>
-                            <ObjectNumber
-                                number="{detail>/subtotal}"
-                                unit="INR"/>
-                        </HBox>
-
-                        <HBox justifyContent="SpaceBetween">
-                            <Text text="Discount"/>
-                            <ObjectNumber
-                                number="{detail>/discount}"
-                                unit="INR"/>
-                        </HBox>
-
-                        <HBox justifyContent="SpaceBetween">
-                            <Text text="Delivery Charge"/>
-                            <ObjectNumber
-                                number="{detail>/deliveryCharge}"
-                                unit="INR"/>
-                        </HBox>
-
-                        <HBox justifyContent="SpaceBetween">
-                            <Text text="COD Amount"/>
-                            <ObjectNumber
-                                number="{detail>/codAmount}"
-                                unit="INR"/>
-                        </HBox>
-
-                        <HBox justifyContent="SpaceBetween">
-                            <Text text="Paid Amount"/>
-                            <ObjectNumber
-                                number="{detail>/paidAmount}"
-                                unit="INR"/>
-                        </HBox>
-
-                        <HBox justifyContent="SpaceBetween">
-                            <Text text="Pending Amount"/>
-                            <ObjectNumber
-                                number="{detail>/pendingAmount}"
-                                unit="INR"/>
-                        </HBox>
-
-                        <Toolbar>
-                            <Title text="Grand Total" level="H3"/>
-                            <ToolbarSpacer/>
-                            <ObjectNumber
-                                number="{detail>/totalAmount}"
-                                unit="INR"
-                                emphasized="true"/>
-                        </Toolbar>
-
-                    </VBox>
-                </Panel>
-
-                <!-- CUSTOMER INSTRUCTIONS -->
-
-                <Toolbar>
-                    <Title text="Delivery Instructions" level="H3"/>
-                </Toolbar>
-
-                <Panel>
-                    <VBox class="sapUiSmallMargin">
-                        <Text
-                            text="{detail>/remarks}"
-                            wrapping="true"/>
-                    </VBox>
-                </Panel>
-
-                <!-- DELIVERY ACTIONS -->
-
-                <Toolbar class="sapUiMediumMarginTop">
-                    <Title text="Delivery Actions" level="H3"/>
-                </Toolbar>
-
-                <Panel>
-                    <VBox class="sapUiMediumMargin" alignItems="Stretch">
+                    <HBox
+                        alignItems="Center"
+                        justifyContent="SpaceBetween"
+                        wrap="Wrap">
 
                         <ObjectStatus
-                            text="{detail>/orderStatus}"
+                            text="{
+        path: 'detail>/orderStatus',
+        formatter: '.formatter.formatOrderStatus'
+    }"
                             state="{detail>/statusState}"
-                            class="sapUiSmallMarginBottom"/>
+                            class="vayvaAssignedHeroStatus"/>
 
-                        <!-- ASSIGNED -->
+                        <Text
+                            text="BREEZEE DAIRY FOODS"
+                            class="vayvaAssignedBrand"/>
+                    </HBox>
+
+                </VBox>
+
+                <!-- =================================
+                     DELIVERY ACTIONS
+                ================================== -->
+
+                <Toolbar class="vayvaSectionToolbar">
+                    <!-- <core:Icon
+                        src="sap-icon://shipping-status"
+                        class="vayvaSectionIcon"/> -->
+
+                    <Title
+                        text="Delivery Actions"
+                        level="H3"
+                        class="vayvaSectionTitle"/>
+
+                    <ToolbarSpacer/>
+
+                    <ObjectStatus
+                        text="{
+        path: 'detail>/orderStatus',
+        formatter: '.formatter.formatOrderStatus'
+    }"
+                        state="{detail>/statusState}"/>
+                </Toolbar>
+
+                <Panel
+                    class="vayvaAssignedPanel vayvaActionPanel"
+                    expandable="false">
+
+                    <VBox
+                        class="vayvaPanelContent"
+                        alignItems="Stretch"
+                        gap="10px">
+
+                        <!-- ACCEPT ORDER -->
 
                         <Button
                             text="Accept Order"
@@ -209,9 +138,9 @@
                             type="Accept"
                             visible="{detail>/showAccept}"
                             press=".onDetailAcceptOrder"
-                            class="sapUiSmallMarginBottom"/>
+                            class="vayvaDeliveryActionButton"/>
 
-                        <!-- ACCEPTED -->
+                        <!-- PICKUP ORDER -->
 
                         <Button
                             text="Pickup Order"
@@ -219,9 +148,9 @@
                             type="Emphasized"
                             visible="{detail>/showPickup}"
                             press=".onDetailPickupOrder"
-                            class="sapUiSmallMarginBottom"/>
+                            class="vayvaDeliveryActionButton"/>
 
-                        <!-- PICKED UP -->
+                        <!-- OUT FOR DELIVERY -->
 
                         <Button
                             text="Out for Delivery"
@@ -229,33 +158,29 @@
                             type="Emphasized"
                             visible="{detail>/showOutForDelivery}"
                             press=".onDetailOutForDelivery"
-                            class="sapUiSmallMarginBottom"/>
+                            class="vayvaDeliveryActionButton"/>
 
-                        <!-- OUT FOR DELIVERY -->
+                        <!-- DELIVERED -->
 
-                        <!-- <Button
-                            text="Mark Delivered"
+                        <Button
+                            text="{= ${detail>/payment_method} === 'cod' ? 'Amount Received and Delivered' : 'Mark Delivered' }"
                             icon="sap-icon://complete"
                             type="Accept"
                             visible="{detail>/showDelivered}"
                             press=".onDetailDelivered"
-                            class="sapUiSmallMarginBottom"/> -->
-<Button
-    text="{= ${detail>/payment_method} === 'cod' ? 'Amount Received and Delivered' : 'Mark Delivered' }"
-    icon="sap-icon://complete"
-    type="Accept"
-    visible="{detail>/showDelivered}"
-    press=".onDetailDelivered"
-    class="sapUiSmallMarginBottom"/>
+                            class="vayvaDeliveryActionButton vayvaDeliveredButton"/>
+
+                        <!-- DELIVERY ATTEMPTED -->
+
                         <Button
                             text="Delivery Attempted"
                             icon="sap-icon://warning"
                             type="Attention"
                             visible="{detail>/showDeliveryAttempted}"
                             press=".onDetailDeliveryAttempted"
-                            class="sapUiSmallMarginBottom"/>
+                            class="vayvaDeliveryActionButton"/>
 
-                        <!-- DELIVERY ATTEMPTED -->
+                        <!-- RESCHEDULE -->
 
                         <Button
                             text="Reschedule Delivery"
@@ -263,7 +188,9 @@
                             type="Emphasized"
                             visible="{detail>/showReschedule}"
                             press=".onDetailReschedule"
-                            class="sapUiSmallMarginBottom"/>
+                            class="vayvaDeliveryActionButton"/>
+
+                        <!-- INITIATE RETURN - EXISTING HANDLER -->
 
                         <Button
                             text="Initiate Return"
@@ -271,9 +198,9 @@
                             type="Reject"
                             visible="{detail>/showInitiateReturn}"
                             press=".onDetailInitiateReturn"
-                            class="sapUiSmallMarginBottom"/>
+                            class="vayvaDeliveryActionButton"/>
 
-                        <!-- RETURN INITIATED -->
+                        <!-- MARK RETURNED - EXISTING HANDLER -->
 
                         <Button
                             text="Mark Returned"
@@ -281,27 +208,406 @@
                             type="Reject"
                             visible="{detail>/showMarkReturned}"
                             press=".onDetailMarkReturned"
-                            class="sapUiSmallMarginBottom"/>
+                            class="vayvaDeliveryActionButton"/>
 
                         <!-- COMPLETED -->
 
-                        <ObjectStatus
-                            text="Delivery process completed"
-                            state="Success"
-                            visible="{= ${detail>/orderStatus} === 'delivered' || ${detail>/orderStatus} === 'returned' }"/>
+                        <HBox
+                            alignItems="Center"
+                            visible="{= ${detail>/orderStatus} === 'delivered' || ${detail>/orderStatus} === 'returned' }"
+                            class="vayvaCompletedBanner">
+
+                            <core:Icon
+                                src="sap-icon://complete"
+                                class="vayvaCompletedIcon"/>
+
+                            <Text
+                                text="Delivery process completed"
+                                class="vayvaCompletedText"/>
+                        </HBox>
 
                     </VBox>
                 </Panel>
 
-            </VBox>
+                <!-- =================================
+                     CUSTOMER INFORMATION
+                ================================== -->
 
+                <Toolbar class="vayvaSectionToolbar">
+                    <!-- <core:Icon
+                        src="sap-icon://customer"
+                        class="vayvaSectionIcon"/> -->
+
+                    <Title
+                        text="Customer Information"
+                        level="H3"
+                        class="vayvaSectionTitle"/>
+                </Toolbar>
+
+                <Panel class="vayvaAssignedPanel" expandable="false">
+                    <VBox class="vayvaPanelContent" gap="13px">
+
+                        <HBox
+                            alignItems="Center"
+                            class="vayvaCustomerCard">
+
+                            <core:Icon
+                                src="sap-icon://employee"
+                                class="vayvaCustomerIcon"/>
+
+                            <VBox gap="4px">
+                                <Text
+                                    text="{detail>/customerName}"
+                                    class="vayvaCustomerName"/>
+
+                                <Text
+                                    text="Primary Customer"
+                                    class="vayvaMutedText"/>
+                            </VBox>
+
+                        </HBox>
+
+                        <HBox
+                            alignItems="Center"
+                            class="vayvaDetailInfoRow">
+
+                            <core:Icon
+                                src="sap-icon://call"
+                                class="vayvaInfoIcon"/>
+
+                            <VBox gap="3px">
+                                <Label text="Phone Number"/>
+                                <Text
+                                    text="{detail>/customerPhone}"
+                                    class="vayvaInfoValue"/>
+                            </VBox>
+                        </HBox>
+
+                        <HBox
+                            alignItems="Center"
+                            class="vayvaDetailInfoRow">
+
+                            <core:Icon
+                                src="sap-icon://iphone"
+                                class="vayvaInfoIcon"/>
+
+                            <VBox gap="3px">
+                                <Label text="Alternative Phone"/>
+                                <Text
+                                    text="{detail>/alternatePhone}"
+                                    class="vayvaInfoValue"/>
+                            </VBox>
+                        </HBox>
+
+                    </VBox>
+                </Panel>
+
+                <!-- =================================
+                     DELIVERY ADDRESS
+                ================================== -->
+
+                <Toolbar class="vayvaSectionToolbar">
+                    <!-- <core:Icon
+                        src="sap-icon://map"
+                        class="vayvaSectionIcon"/> -->
+
+                    <Title
+                        text="Delivery Address"
+                        level="H3"
+                        class="vayvaSectionTitle"/>
+                </Toolbar>
+
+                <Panel class="vayvaAssignedPanel" expandable="false">
+
+                    <VBox class="vayvaPanelContent" gap="12px">
+
+                        <HBox
+                            alignItems="Start"
+                            class="vayvaAddressHero">
+
+                            <core:Icon
+                                src="sap-icon://map"
+                                class="vayvaAddressIcon"/>
+
+                            <VBox gap="7px">
+                                <Text
+                                    text="CUSTOMER DELIVERY LOCATION"
+                                    class="vayvaAddressEyebrow"/>
+
+                                <Text
+                                    text="{detail>/deliveryAddress}"
+                                    wrapping="true"
+                                    class="vayvaAddressMain"/>
+                            </VBox>
+
+                        </HBox>
+
+                        <HBox
+                            alignItems="Center"
+                            class="vayvaDetailInfoRow">
+
+                            <core:Icon
+                                src="sap-icon://flag"
+                                class="vayvaInfoIcon"/>
+
+                            <VBox gap="3px">
+                                <Label text="Landmark"/>
+                                <Text
+                                    text="{detail>/landmark}"
+                                    class="vayvaInfoValue"/>
+                            </VBox>
+                        </HBox>
+
+                        <HBox
+                            alignItems="Center"
+                            class="vayvaDetailInfoRow">
+
+                            <core:Icon
+                                src="sap-icon://home"
+                                class="vayvaInfoIcon"/>
+
+                            <VBox gap="3px">
+                                <Label text="City"/>
+                                <Text
+                                    text="{detail>/city}"
+                                    class="vayvaInfoValue"/>
+                            </VBox>
+                        </HBox>
+
+                        <HBox
+                            alignItems="Center"
+                            class="vayvaDetailInfoRow">
+
+                            <core:Icon
+                                src="sap-icon://world"
+                                class="vayvaInfoIcon"/>
+
+                            <VBox gap="3px">
+                                <Label text="State / Country"/>
+                                <Text
+                                    text="{= ${detail>/state} + ', ' + ${detail>/country} }"
+                                    wrapping="true"
+                                    class="vayvaInfoValue"/>
+                            </VBox>
+                        </HBox>
+
+                        <HBox
+                            alignItems="Center"
+                            class="vayvaDetailInfoRow">
+
+                            <core:Icon
+                                src="sap-icon://map-2"
+                                class="vayvaInfoIcon"/>
+
+                            <VBox gap="3px">
+                                <Label text="Pincode"/>
+                                <Text
+                                    text="{detail>/pincode}"
+                                    class="vayvaInfoValue"/>
+                            </VBox>
+                        </HBox>
+
+                        <Button
+                            text="Get Directions"
+                            icon="sap-icon://map"
+                            type="Emphasized"
+                            press=".onGetDirections"
+                            class="vayvaDirectionsButton"/>
+
+                    </VBox>
+                </Panel>
+
+                <!-- =================================
+                     PAYMENT INFORMATION
+                ================================== -->
+
+                <Toolbar class="vayvaSectionToolbar">
+                    <!-- <core:Icon
+                        src="sap-icon://wallet"
+                        class="vayvaSectionIcon"/> -->
+
+                    <Title
+                        text="Payment Information"
+                        level="H3"
+                        class="vayvaSectionTitle"/>
+                </Toolbar>
+
+                <Panel class="vayvaAssignedPanel" expandable="false">
+
+                    <VBox class="vayvaPanelContent" gap="13px">
+
+                        <HBox
+                            justifyContent="SpaceBetween"
+                            alignItems="Center"
+                            class="vayvaPaymentMethodCard">
+
+                            <VBox gap="4px">
+                                <Text
+                                    text="PAYMENT METHOD"
+                                    class="vayvaPaymentEyebrow"/>
+
+                                <ObjectStatus
+                                    text="{detail>/paymentMethod}"
+                                    class="vayvaPaymentMethod"/>
+                            </VBox>
+
+                            <core:Icon
+                                src="sap-icon://credit-card"
+                                class="vayvaPaymentIcon"/>
+                        </HBox>
+
+                        <HBox
+                            justifyContent="SpaceBetween"
+                            alignItems="Center">
+
+                            <Text text="Payment Status"/>
+                            <ObjectStatus
+                                text="{detail>/paymentStatus}"
+                                state="Success"/>
+                        </HBox>
+
+                        <HBox
+                            justifyContent="SpaceBetween"
+                            alignItems="Center">
+
+                            <Text text="Subtotal"/>
+                            <ObjectNumber
+                                number="{detail>/subtotal}"
+                                unit="INR"/>
+                        </HBox>
+
+                        <HBox
+                            justifyContent="SpaceBetween"
+                            alignItems="Center">
+
+                            <Text text="Discount"/>
+                            <ObjectNumber
+                                number="{detail>/discount}"
+                                unit="INR"/>
+                        </HBox>
+
+                        <HBox
+                            justifyContent="SpaceBetween"
+                            alignItems="Center">
+
+                            <Text text="Delivery Charge"/>
+                            <ObjectNumber
+                                number="{detail>/deliveryCharge}"
+                                unit="INR"/>
+                        </HBox>
+
+                        <HBox
+                            justifyContent="SpaceBetween"
+                            alignItems="Center"
+                            class="vayvaCODRow">
+
+                            <Text text="COD Amount"/>
+                            <ObjectNumber
+                                number="{detail>/codAmount}"
+                                unit="INR"
+                                emphasized="true"/>
+                        </HBox>
+
+                        <HBox
+                            justifyContent="SpaceBetween"
+                            alignItems="Center">
+
+                            <Text text="Paid Amount"/>
+                            <ObjectNumber
+                                number="{detail>/paidAmount}"
+                                unit="INR"/>
+                        </HBox>
+
+                        <HBox
+                            justifyContent="SpaceBetween"
+                            alignItems="Center"
+                            class="vayvaPendingRow">
+
+                            <Text text="Pending Amount"/>
+                            <ObjectNumber
+                                number="{detail>/pendingAmount}"
+                                unit="INR"
+                                emphasized="true"/>
+                        </HBox>
+
+                        <HBox
+                            justifyContent="SpaceBetween"
+                            alignItems="Center"
+                            class="vayvaGrandTotal">
+
+                            <VBox gap="3px">
+                                <Text text="GRAND TOTAL"/>
+                                <Text
+                                    text="Final order value"
+                                    class="vayvaGrandTotalCaption"/>
+                            </VBox>
+
+                            <ObjectNumber
+                                number="{detail>/totalAmount}"
+                                unit="INR"
+                                emphasized="true"
+                                class="vayvaGrandTotalAmount"/>
+                        </HBox>
+
+                    </VBox>
+                </Panel>
+
+                <!-- =================================
+                     DELIVERY INSTRUCTIONS
+                ================================== -->
+
+                <Toolbar class="vayvaSectionToolbar">
+                    <!-- <core:Icon
+                        src="sap-icon://notes"
+                        class="vayvaSectionIcon"/> -->
+
+                    <Title
+                        text="Delivery Instructions"
+                        level="H3"
+                        class="vayvaSectionTitle"/>
+                </Toolbar>
+
+                <Panel class="vayvaAssignedPanel" expandable="false">
+
+                    <VBox
+                        class="vayvaInstructionsCard"
+                        gap="10px">
+
+                        <core:Icon
+                            src="sap-icon://notes"
+                            class="vayvaInstructionsIcon"/>
+
+                        <Text
+                            text="{detail>/remarks}"
+                            wrapping="true"
+                            class="vayvaInstructionsText"/>
+
+                    </VBox>
+                </Panel>
+
+                <!-- =================================
+                     BRAND SIGNATURE
+                ================================== -->
+
+                <HBox visible="false"
+                    justifyContent="Center"
+                    class="vayvaAssignedSignature">
+
+                    <Text
+                        text="DEVELOPED &amp; MAINTAINED BY VAYVA"
+                        class="vayvaAssignedSignatureText"/>
+
+                </HBox>
+
+            </VBox>
         </content>
 
         <beginButton>
             <Button
-                text="Close"
+                text="Close Details"
                 icon="sap-icon://decline"
-                press=".onCloseOrderDetails"/>
+                press=".onCloseOrderDetails"
+                class="vayvaAssignedCloseButton"/>
         </beginButton>
 
     </Dialog>

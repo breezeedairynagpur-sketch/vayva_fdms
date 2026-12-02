@@ -1,3 +1,4 @@
+
 <mvc:View
     controllerName="vayvaFDMSStaffUI.controller.delivery.DeliveryHistory"
     xmlns:mvc="sap.ui.core.mvc"
@@ -6,297 +7,289 @@
 
     <Page
         title="Delivery History"
+        class="dhistPage"
         showNavButton="true"
         navButtonPress=".onNavBack">
 
         <content>
-
-            <VBox class="sapUiSmallMargin" width="100%">
+            <VBox class="dhistContent">
 
                 <!-- Header -->
                 <HBox
+                    class="dhistHeader"
                     justifyContent="SpaceBetween"
-                    alignItems="Center"
-                    wrap="Wrap">
+                    alignItems="Center">
 
                     <VBox>
                         <Title
                             text="My Delivery History"
-                            level="H2"/>
+                            level="H2"
+                            class="dhistTitle"/>
 
                         <Text
-                            text="Track all delivery activities and order events"/>
+                            text="Track your delivery activities"
+                            class="dhistSubtitle"/>
                     </VBox>
 
                     <Button
                         icon="sap-icon://refresh"
-                        text="Refresh"
+                        tooltip="Refresh"
                         press=".onRefresh"
-                        type="Transparent"/>
+                        type="Transparent"
+                        class="dhistRefresh"/>
                 </HBox>
 
-                <!-- Filter -->
+                <!-- Period Filter -->
                 <HBox
-                    class="sapUiSmallMarginTop sapUiSmallMarginBottom"
-                    alignItems="Center"
-                    wrap="Wrap">
+                    class="dhistFilterBar"
+                    justifyContent="SpaceBetween"
+                    alignItems="Center">
 
-                    <Label
-                        text="Period:"
-                        class="sapUiTinyMarginEnd"/>
+                    <VBox>
+                        <Text text="History Period" class="dhistFilterLabel"/>
+                        <Text text="Select activity range" class="dhistFilterHint"/>
+                    </VBox>
 
                     <Select
                         selectedKey="{history>/period}"
                         change=".onPeriodChange"
-                        width="12rem">
+                        width="9.5rem"
+                        class="dhistPeriodSelect">
 
                         <items>
-                            <core:Item
-                                key="week"
-                                text="This Week"/>
-
-                            <core:Item
-                                key="month"
-                                text="This Month"/>
-
-                            <core:Item
-                                key="all"
-                                text="All"/>
+                            <core:Item key="week" text="This Week"/>
+                            <core:Item key="month" text="This Month"/>
+                            <core:Item key="all" text="All History"/>
                         </items>
-
                     </Select>
-
                 </HBox>
 
-                <!-- KPI Tiles -->
+                <!-- KPI Heading -->
                 <HBox
-                    wrap="Wrap"
-                    class="sapUiSmallMarginBottom">
+                    class="dhistSectionHeader"
+                    alignItems="Center">
 
-                    <GenericTile
-                        header="Total Events"
-                        subheader="History records"
-                        class="sapUiTinyMargin">
+                    <Title
+                        text="Delivery Overview"
+                        level="H3"
+                        class="dhistSectionTitle"/>
 
-                        <TileContent>
-                            <NumericContent
-                                value="{history>/kpis/total_events}"
-                                icon="sap-icon://history"/>
-                        </TileContent>
-                    </GenericTile>
+                    <Text text="10 metrics" class="dhistMetricCount"/>
+                </HBox>
 
-                    <GenericTile
-                        header="Accepted"
-                        subheader="Assignments accepted"
-                        class="sapUiTinyMargin">
+                <!-- Compact KPI Cards -->
+                <HBox class="dhistKpiGrid" wrap="Wrap">
 
-                        <TileContent>
-                            <NumericContent
-                                value="{history>/kpis/accepted}"
-                                icon="sap-icon://accept"/>
-                        </TileContent>
-                    </GenericTile>
+                    <VBox class="dhistKpiCard">
+                        <HBox justifyContent="SpaceBetween" alignItems="Center">
+                            <Text text="Total Events" class="dhistKpiLabel"/>
+                            <core:Icon src="sap-icon://history" class="dhistKpiIcon"/>
+                        </HBox>
+                        <Title text="{history>/kpis/total_events}" level="H2" class="dhistKpiValue"/>
+                        <Text text="History records" class="dhistKpiHint"/>
+                    </VBox>
 
-                    <GenericTile
-                        header="Picked Up"
-                        subheader="Orders collected"
-                        class="sapUiTinyMargin">
+                    <VBox class="dhistKpiCard">
+                        <HBox justifyContent="SpaceBetween" alignItems="Center">
+                            <Text text="Accepted" class="dhistKpiLabel"/>
+                            <core:Icon src="sap-icon://accept" class="dhistKpiIcon dhistGreen"/>
+                        </HBox>
+                        <Title text="{history>/kpis/accepted}" level="H2" class="dhistKpiValue"/>
+                        <Text text="Assignments accepted" class="dhistKpiHint"/>
+                    </VBox>
 
-                        <TileContent>
-                            <NumericContent
-                                value="{history>/kpis/picked_up}"
-                                icon="sap-icon://shipping-status"/>
-                        </TileContent>
-                    </GenericTile>
+                    <VBox class="dhistKpiCard">
+                        <HBox justifyContent="SpaceBetween" alignItems="Center">
+                            <Text text="Picked Up" class="dhistKpiLabel"/>
+                            <core:Icon src="sap-icon://shipping-status" class="dhistKpiIcon"/>
+                        </HBox>
+                        <Title text="{history>/kpis/picked_up}" level="H2" class="dhistKpiValue"/>
+                        <Text text="Orders collected" class="dhistKpiHint"/>
+                    </VBox>
 
-                    <GenericTile
-                        header="Out for Delivery"
-                        subheader="Delivery started"
-                        class="sapUiTinyMargin">
+                    <VBox class="dhistKpiCard">
+                        <HBox justifyContent="SpaceBetween" alignItems="Center">
+                            <Text text="Out for Delivery" class="dhistKpiLabel"/>
+                            <core:Icon src="sap-icon://delivery" class="dhistKpiIcon"/>
+                        </HBox>
+                        <Title text="{history>/kpis/out_for_delivery}" level="H2" class="dhistKpiValue"/>
+                        <Text text="Delivery started" class="dhistKpiHint"/>
+                    </VBox>
 
-                        <TileContent>
-                            <NumericContent
-                                value="{history>/kpis/out_for_delivery}"
-                                icon="sap-icon://delivery"/>
-                        </TileContent>
-                    </GenericTile>
+                    <VBox class="dhistKpiCard">
+                        <HBox justifyContent="SpaceBetween" alignItems="Center">
+                            <Text text="Delivered" class="dhistKpiLabel"/>
+                            <core:Icon src="sap-icon://sys-enter-2" class="dhistKpiIcon dhistGreen"/>
+                        </HBox>
+                        <Title text="{history>/kpis/delivered}" level="H2" class="dhistKpiValue"/>
+                        <Text text="Successful deliveries" class="dhistKpiHint"/>
+                    </VBox>
 
-                    <GenericTile
-                        header="Delivered"
-                        subheader="Successful deliveries"
-                        class="sapUiTinyMargin">
+                    <VBox class="dhistKpiCard">
+                        <HBox justifyContent="SpaceBetween" alignItems="Center">
+                            <Text text="Attempted" class="dhistKpiLabel"/>
+                            <core:Icon src="sap-icon://warning" class="dhistKpiIcon dhistWarning"/>
+                        </HBox>
+                        <Title text="{history>/kpis/delivery_attempted}" level="H2" class="dhistKpiValue"/>
+                        <Text text="Failed attempts" class="dhistKpiHint"/>
+                    </VBox>
 
-                        <TileContent>
-                            <NumericContent
-                                value="{history>/kpis/delivered}"
-                                icon="sap-icon://sys-enter-2"/>
-                        </TileContent>
-                    </GenericTile>
+                    <VBox class="dhistKpiCard">
+                        <HBox justifyContent="SpaceBetween" alignItems="Center">
+                            <Text text="Rescheduled" class="dhistKpiLabel"/>
+                            <core:Icon src="sap-icon://calendar" class="dhistKpiIcon"/>
+                        </HBox>
+                        <Title text="{history>/kpis/rescheduled}" level="H2" class="dhistKpiValue"/>
+                        <Text text="Delivery reschedules" class="dhistKpiHint"/>
+                    </VBox>
 
-                    <GenericTile
-                        header="Delivery Attempted"
-                        subheader="Failed attempts"
-                        class="sapUiTinyMargin">
+                    <VBox class="dhistKpiCard">
+                        <HBox justifyContent="SpaceBetween" alignItems="Center">
+                            <Text text="Return Initiated" class="dhistKpiLabel"/>
+                            <core:Icon src="sap-icon://undo" class="dhistKpiIcon dhistWarning"/>
+                        </HBox>
+                        <Title text="{history>/kpis/return_initiated}" level="H2" class="dhistKpiValue"/>
+                        <Text text="Return requests" class="dhistKpiHint"/>
+                    </VBox>
 
-                        <TileContent>
-                            <NumericContent
-                                value="{history>/kpis/delivery_attempted}"
-                                icon="sap-icon://warning"/>
-                        </TileContent>
-                    </GenericTile>
+                    <VBox class="dhistKpiCard">
+                        <HBox justifyContent="SpaceBetween" alignItems="Center">
+                            <Text text="Returned" class="dhistKpiLabel"/>
+                            <core:Icon src="sap-icon://back" class="dhistKpiIcon dhistWarning"/>
+                        </HBox>
+                        <Title text="{history>/kpis/returned}" level="H2" class="dhistKpiValue"/>
+                        <Text text="Orders returned" class="dhistKpiHint"/>
+                    </VBox>
 
-                    <GenericTile
-                        header="Rescheduled"
-                        subheader="Delivery reschedules"
-                        class="sapUiTinyMargin">
-
-                        <TileContent>
-                            <NumericContent
-                                value="{history>/kpis/rescheduled}"
-                                icon="sap-icon://calendar"/>
-                        </TileContent>
-                    </GenericTile>
-
-                    <GenericTile
-                        header="Return Initiated"
-                        subheader="Return requests"
-                        class="sapUiTinyMargin">
-
-                        <TileContent>
-                            <NumericContent
-                                value="{history>/kpis/return_initiated}"
-                                icon="sap-icon://undo"/>
-                        </TileContent>
-                    </GenericTile>
-
-                    <GenericTile
-                        header="Returned"
-                        subheader="Orders returned"
-                        class="sapUiTinyMargin">
-
-                        <TileContent>
-                            <NumericContent
-                                value="{history>/kpis/returned}"
-                                icon="sap-icon://back"/>
-                        </TileContent>
-                    </GenericTile>
-
-                    <GenericTile
-                        header="Rejected"
-                        subheader="Assignments rejected"
-                        class="sapUiTinyMargin">
-
-                        <TileContent>
-                            <NumericContent
-                                value="{history>/kpis/rejected}"
-                                icon="sap-icon://decline"/>
-                        </TileContent>
-                    </GenericTile>
+                    <VBox class="dhistKpiCard">
+                        <HBox justifyContent="SpaceBetween" alignItems="Center">
+                            <Text text="Rejected" class="dhistKpiLabel"/>
+                            <core:Icon src="sap-icon://decline" class="dhistKpiIcon dhistWarning"/>
+                        </HBox>
+                        <Title text="{history>/kpis/rejected}" level="H2" class="dhistKpiValue"/>
+                        <Text text="Assignments rejected" class="dhistKpiHint"/>
+                    </VBox>
 
                 </HBox>
 
-                <!-- Search -->
-                <SearchField
-                    placeholder="Search order, event or remarks"
-                    liveChange=".onSearch"
-                    search=".onSearch"
-                    width="100%"
-                    class="sapUiSmallMarginBottom"/>
+                <!-- History Section -->
+                <VBox class="dhistHistorySection">
 
-                <!-- Table -->
-                <Table
-                    id="deliveryHistoryTable"
-                    items="{history>/filteredHistory}"
-                    growing="true"
-                    growingThreshold="20"
-                    growingScrollToLoad="true"
-                    noDataText="No delivery history found">
+                    <HBox
+                        class="dhistHistoryHeading"
+                        justifyContent="SpaceBetween"
+                        alignItems="Center">
 
-                    <headerToolbar>
-                        <Toolbar>
+                        <VBox>
                             <Title
                                 text="History Records"
-                                level="H3"/>
-
-                            <ToolbarSpacer/>
+                                level="H3"
+                                class="dhistSectionTitle"/>
 
                             <Text
-                                text="{history>/filteredCount} records"/>
-                        </Toolbar>
-                    </headerToolbar>
+                                text="{history>/filteredCount} records found"
+                                class="dhistSubtitle"/>
+                        </VBox>
 
-                    <columns>
+                    </HBox>
 
-                        <Column>
-                            <Text text="Order"/>
-                        </Column>
+                    <!-- Search -->
+                    <SearchField
+                        placeholder="Search order, event or remarks"
+                        liveChange=".onSearch"
+                        search=".onSearch"
+                        width="100%"
+                        class="dhistSearch"/>
 
-                        <Column>
-                            <Text text="Event"/>
-                        </Column>
+                    <!-- History Table -->
+                    <Table
+                        id="deliveryHistoryTable"
+                        class="dhistTable"
+                        items="{history>/filteredHistory}"
+                        growing="true"
+                        growingThreshold="20"
+                        growingScrollToLoad="true"
+                        noDataText="No delivery history found"
+                        width="100%">
 
-                        <Column>
-                            <Text text="Attempt"/>
-                        </Column>
+                        <columns>
+                            <Column minScreenWidth="Tablet" demandPopin="true">
+                                <Text text="Order"/>
+                            </Column>
 
-                        <Column>
-                            <Text text="Date &amp; Time"/>
-                        </Column>
+                            <Column>
+                                <Text text="Event"/>
+                            </Column>
 
-                        <Column>
-                            <Text text="Remarks"/>
-                        </Column>
+                            <Column minScreenWidth="Tablet" demandPopin="true">
+                                <Text text="Attempt"/>
+                            </Column>
 
-                        <Column>
-                            <Text text="Details"/>
-                        </Column>
+                            <Column minScreenWidth="Tablet" demandPopin="true">
+                                <Text text="Date &amp; Time"/>
+                            </Column>
 
-                    </columns>
+                            <Column minScreenWidth="Desktop" demandPopin="true">
+                                <Text text="Remarks"/>
+                            </Column>
 
-                    <items>
+                            <Column hAlign="Center">
+                                <Text text="Details"/>
+                            </Column>
+                        </columns>
 
-                        <ColumnListItem
-                            type="Active"
-                            press=".onHistoryPress">
+                        <items>
+                            <ColumnListItem
+                                type="Active"
+                                press=".onHistoryPress">
 
-                            <cells>
+                                <cells>
+                                    <ObjectIdentifier
+                                        title="{history>orderDisplay}"
+                                        text="ID: {history>order_id}"/>
 
-                                <ObjectIdentifier
-                                    title="{history>orderDisplay}"
-                                    text="ID: {history>order_id}"/>
+                                    <ObjectStatus
+                                        text="{history>eventDisplay}"
+                                        state="{history>eventState}"/>
 
-                                <ObjectStatus
-                                    text="{history>eventDisplay}"
-                                    state="{history>eventState}"/>
+                                    <Text text="{history>attemptDisplay}"/>
 
-                                <Text
-                                    text="{history>attemptDisplay}"/>
+                                    <Text text="{history>eventDateDisplay}"/>
 
-                                <Text
-                                    text="{history>eventDateDisplay}"/>
+                                    <Text
+                                        text="{history>remarks}"
+                                        maxLines="2"/>
 
-                                <Text
-                                    text="{history>remarks}"
-                                    maxLines="2"/>
+                                    <Button
+                                        icon="sap-icon://inspect"
+                                        type="Transparent"
+                                        tooltip="View details"
+                                        press=".onHistoryPress"/>
+                                </cells>
 
-                                <Button
-                                    icon="sap-icon://inspect"
-                                    type="Transparent"
-                                    tooltip="View details"
-                                    press=".onHistoryPress"/>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
 
-                            </cells>
+                </VBox>
 
-                        </ColumnListItem>
+                <!-- Footer -->
+                <HBox visible="false"
+                    class="dhistBrandFooter"
+                    justifyContent="Center"
+                    alignItems="Center">
 
-                    </items>
+                    <Text
+                        text="DEVELOPED &amp; MAINTAINED BY"
+                        class="dhistBrandCaption"/>
 
-                </Table>
+                    <Text
+                        text=" VAYVA"
+                        class="dhistBrandName"/>
+
+                </HBox>
 
             </VBox>
-
         </content>
-
     </Page>
-
 </mvc:View>

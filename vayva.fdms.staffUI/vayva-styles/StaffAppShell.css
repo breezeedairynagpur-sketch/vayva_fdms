@@ -24,8 +24,8 @@
 ========================= */
 
 .vayvaStaffAppShell .sapTntToolHeader {
-    height: 72px !important;
-    min-height: 72px !important;
+    height: 40px !important;
+    min-height: 40px !important;
     padding: 0 24px !important;
 
     background: #ffffff !important;
@@ -42,7 +42,7 @@
     gap: 12px !important;
 }
 
-.vayvaStaffAppShell .vayvaStaffAppLogo {
+/* .vayvaStaffAppShell .vayvaStaffAppLogo {
     width: 44px !important;
     height: 44px !important;
     object-fit: contain !important;
@@ -51,7 +51,7 @@
     border-radius: 12px !important;
     padding: 4px !important;
     border: 1px solid #f0e8d5 !important;
-}
+} */
 
 .vayvaStaffAppShell .vayvaStaffAppHeaderTitle {
     color: #173b74 !important;

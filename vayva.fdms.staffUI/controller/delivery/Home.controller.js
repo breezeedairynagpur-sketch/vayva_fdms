@@ -2,12 +2,14 @@ sap.ui.define([
     "../BaseController",
     "sap/ui/core/mvc/Controller",
     "sap/ui/model/json/JSONModel",
-    "sap/m/MessageBox"
+    "sap/m/MessageBox",
+    'sap/ui/core/BusyIndicator'
 ], function (
     BaseController,
     Controller,
     JSONModel,
-    MessageBox
+    MessageBox,
+    BusyIndicator
 ) {
     "use strict";
 
@@ -19,7 +21,21 @@ sap.ui.define([
 
                 this.userDetail = this.getSession()?.user;
 
-               
+
+
+
+                let bLoggedIn = this.setUpdateLoginUIFlag();
+                if (!bLoggedIn) {
+                    this.getOwnerComponent().getRouter().navTo("home");
+                }
+                var oRouter = this.getOwnerComponent().getRouter();
+                oRouter.getRoute("delivery").attachPatternMatched(this._onRouteMatched, this);
+            },
+            _onRouteMatched: function () {
+                let bLoggedIn = this.setUpdateLoginUIFlag();
+                if (!bLoggedIn) {
+                    this.getOwnerComponent().getRouter().navTo("home");
+                }
 
                 this.getView().setModel(
                     new JSONModel({
@@ -43,18 +59,6 @@ sap.ui.define([
                 );
 
                 this.loadDashboard();
-           let bLoggedIn = this.setUpdateLoginUIFlag();
-                if (!bLoggedIn) {
-                    this.getOwnerComponent().getRouter().navTo("home");
-                }
-                var oRouter = this.getOwnerComponent().getRouter();		
-                oRouter.getRoute("delivery").attachPatternMatched(this._onRouteMatched, this);
-            },
-            _onRouteMatched:function(){
-                let bLoggedIn = this.setUpdateLoginUIFlag();
-                if (!bLoggedIn) {
-                    this.getOwnerComponent().getRouter().navTo("home");
-                }
             },
 
 
@@ -63,6 +67,7 @@ sap.ui.define([
             // =========================================
 
             loadDashboard: async function () {
+                BusyIndicator.show(1)
 
                 const oView = this.getView();
 
@@ -146,9 +151,10 @@ sap.ui.define([
                         recentOrders: aOrders
 
                     });
+                    BusyIndicator.hide()
 
                 } catch (error) {
-
+                    BusyIndicator.hide()
                     console.error(
                         "Delivery dashboard error:",
                         error
@@ -160,6 +166,7 @@ sap.ui.define([
                     );
 
                 } finally {
+                    BusyIndicator.hide()
                     oView.setBusy(false);
                 }
             },
@@ -181,20 +188,20 @@ sap.ui.define([
             onViewActiveDeliveries: function () {
 
                 this.getOwnerComponent().getRouter().navTo("MyAssignedOrders", {
-    "?query": {
-        filter: "out_for_delivery"
-    }
-});
+                    "?query": {
+                        filter: "out_for_delivery"
+                    }
+                });
             },
 
 
             onViewAllActiveDeliveries: function () {
 
                 this.getOwnerComponent().getRouter().navTo("MyAssignedOrders", {
-    "?query": {
-        filter: "out_for_delivery"
-    }
-});
+                    "?query": {
+                        filter: "out_for_delivery"
+                    }
+                });
             },
 
             onOpenDeliveryHistory: function () {
@@ -224,6 +231,11 @@ sap.ui.define([
                         .getRouter()
                         .navTo("RouteDashboard", {}, true);
                 }
+            },
+            onNavToCODPending :function(){
+                this.getOwnerComponent()
+                        .getRouter()
+                        .navTo("deliveryCashManagement")
             }
 
         }

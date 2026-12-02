@@ -3,13 +3,15 @@ sap.ui.define([
     "sap/ui/model/json/JSONModel",
     "sap/m/MessageBox",
     "sap/m/MessageToast",
-    "sap/ui/core/Fragment"
+    "sap/ui/core/Fragment",
+    'sap/ui/core/BusyIndicator'
 ], function (
     BaseController,
     JSONModel,
     MessageBox,
     MessageToast,
-    Fragment
+    Fragment,
+    BusyIndicator
 ) {
     "use strict";
 
@@ -18,16 +20,7 @@ sap.ui.define([
         {
 
             onInit: function () {
-                this.getView().setModel(
-                    new JSONModel({
-                        deliveryPersons: [],
-                        period: "today",
-                        loading: false
-                    }),
-                    "delivery"
-                );
-
-                this._loadDeliveryPersons();
+                
              let bLoggedIn = this.setUpdateLoginUIFlag();
                 if (!bLoggedIn) {
                     this.getOwnerComponent().getRouter().navTo("home");
@@ -77,6 +70,7 @@ sap.ui.define([
             },
 
             _loadDeliveryPersons: async function () {
+                BusyIndicator.show()
     const oModel = this.getView().getModel("delivery");
     const oUser = this._getUser();
 
@@ -103,13 +97,17 @@ sap.ui.define([
             "/deliveryPersons",
             result.data.deliveryPersons || []
         );
+        BusyIndicator.hide()
+        MessageToast.show("Delivery Person Details loaded Successfully!.")
 
     } catch (error) {
+        BusyIndicator.hide()
         console.error(error);
         MessageBox.error(
             error.message || "Unable to load delivery persons"
         );
     } finally {
+        BusyIndicator.hide()
         oModel.setProperty("/loading", false);
     }
 },
@@ -120,15 +118,19 @@ sap.ui.define([
                 this.getView()
                     .getModel("delivery")
                     .setProperty("/period", key);
+                    BusyIndicator.show(1)
 
                 this._loadDeliveryPersons();
             },
 
             onRefreshDeliveryPersons: function () {
+                  BusyIndicator.show(1)
                 this._loadDeliveryPersons();
             },
 
            onOpenDeliveryPersonDetail: async function (oEvent) {
+            
+        BusyIndicator.show()
     const oContext = oEvent.getSource()
         .getBindingContext("delivery");
 
@@ -160,7 +162,7 @@ sap.ui.define([
         if (!this._oDeliveryDetailDialog) {
             this._oDeliveryDetailDialog = await Fragment.load({
                 id: this.getView().getId(),
-                name: "vayvaFDMSStaffUI.view.manager.fragments.DeliveryPersonDetail",
+                name: "vayvaFDMSStaffUI.view.manager.fragment.DeliveryPersonDetail",
                 controller: this
             });
 
@@ -176,8 +178,12 @@ sap.ui.define([
         );
 
         this._oDeliveryDetailDialog.open();
+        
+        BusyIndicator.hide()
 
     } catch (error) {
+        
+        BusyIndicator.hide()
         console.error(error);
 
         MessageBox.error(

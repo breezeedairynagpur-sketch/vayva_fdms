@@ -7,7 +7,8 @@ sap.ui.define([
     "sap/m/MessageBox",
     "sap/ui/core/Fragment",
     "sap/ui/model/Filter",
-    "sap/ui/model/FilterOperator"
+    "sap/ui/model/FilterOperator",
+    'sap/ui/core/BusyIndicator',"./formatter/formatter", 
 ], function (BaseController,
     Controller,
     JSONModel,
@@ -15,65 +16,66 @@ sap.ui.define([
     MessageBox,
     Fragment,
     Filter,
-    FilterOperator
+    FilterOperator,
+    BusyIndicator,formatter
 ) {
     "use strict";
 
     return BaseController.extend(
         "vayvaFDMSStaffUI.controller.delivery.MyAssignedOrders",
         {
-
+            formatter:formatter,
             onInit: function () {
                 this.userDetail = this.getSession()?.user;
 
-           let bLoggedIn = this.setUpdateLoginUIFlag();
+                let bLoggedIn = this.setUpdateLoginUIFlag();
                 if (!bLoggedIn) {
                     this.getOwnerComponent().getRouter().navTo("home");
                 }
-                var oRouter = this.getOwnerComponent().getRouter();		
+                var oRouter = this.getOwnerComponent().getRouter();
                 oRouter.getRoute("MyAssignedOrders").attachPatternMatched(this._onRouteMatched, this);
             },
-           
+
             _onRouteMatched: function (oEvent) {
 
-    let bLoggedIn = this.setUpdateLoginUIFlag();
+                let bLoggedIn = this.setUpdateLoginUIFlag();
 
-    if (!bLoggedIn) {
-        this.getOwnerComponent().getRouter().navTo("home");
-        return;
-    }
+                if (!bLoggedIn) {
+                    this.getOwnerComponent().getRouter().navTo("home");
+                    return;
+                }
 
-    // Get route query parameter
-    let oQuery = oEvent.getParameter("arguments")["?query"] || {};
+                // Get route query parameter
+                let oQuery = oEvent.getParameter("arguments")["?query"] || {};
 
-    let sFilter = oQuery.filter || "ALL";
+                let sFilter = oQuery.filter || "ALL";
 
-      this.getView().setModel(
-        new JSONModel({ items: [] }),
-        "orders"
-    );
+                this.getView().setModel(
+                    new JSONModel({ items: [] }),
+                    "orders"
+                );
 
-    this.getView().setModel(
-        new JSONModel({
-            assigned: 0,
-            accepted: 0,
-            outForDelivery: 0,
-            delivered: 0
-        }),
-        "summary"
-    );
- 
+                this.getView().setModel(
+                    new JSONModel({
+                        assigned: 0,
+                        accepted: 0,
+                        outForDelivery: 0,
+                        delivered: 0
+                    }),
+                    "summary"
+                );
 
 
-    this.getView().setModel(
-        new JSONModel({
-            status: sFilter
-        }),
-        "filters"
-    );
 
-    this.loadAssignedOrders(); 
-},
+                this.getView().setModel(
+                    new JSONModel({
+                        status: sFilter
+                    }),
+                    "filters"
+                );
+
+                this.loadAssignedOrders();
+            },
 
             // ================================
             // API HELPERS
@@ -83,77 +85,77 @@ sap.ui.define([
 
                 // Change these keys to match your existing login implementation.
                 return localStorage.getItem("token") ||
-                       localStorage.getItem("accessToken") ||
-                       "";
+                    localStorage.getItem("accessToken") ||
+                    "";
             },
 
-        
-_request: async function (url, options) {
 
-    options = options || {};
+            _request: async function (url, options) {
 
-    const userDetail = this.getSession()?.user;
+                options = options || {};
 
-    if (!userDetail || !userDetail.id) {
-        throw new Error("Logged-in user details not found");
-    }
+                const userDetail = this.getSession()?.user;
 
-    const method = (options.method || "GET").toUpperCase();
+                if (!userDetail || !userDetail.id) {
+                    throw new Error("Logged-in user details not found");
+                }
 
-    const headers = Object.assign(
-        {
-            "Accept": "application/json"
-        },
-        options.headers || {}
-    );
+                const method = (options.method || "GET").toUpperCase();
 
-    const requestOptions = {
-        method: method,
-        credentials: "same-origin",
-        headers: headers
-    };
+                const headers = Object.assign(
+                    {
+                        "Accept": "application/json"
+                    },
+                    options.headers || {}
+                );
 
-    if (method !== "GET" && method !== "HEAD") {
+                const requestOptions = {
+                    method: method,
+                    credentials: "same-origin",
+                    headers: headers
+                };
 
-        headers["Content-Type"] = "application/json";
+                if (method !== "GET" && method !== "HEAD") {
 
-        let bodyData = {};
+                    headers["Content-Type"] = "application/json";
 
-        if (options.body) {
-            bodyData = typeof options.body === "string"
-                ? JSON.parse(options.body)
-                : options.body;
-        }
+                    let bodyData = {};
 
-        requestOptions.body = JSON.stringify({
-            ...bodyData,
-            userDetail: {
-                id: userDetail.id,
-                role: userDetail.role
-            }
-        });
-    }
+                    if (options.body) {
+                        bodyData = typeof options.body === "string"
+                            ? JSON.parse(options.body)
+                            : options.body;
+                    }
 
-    const response = await fetch(url, requestOptions);
+                    requestOptions.body = JSON.stringify({
+                        ...bodyData,
+                        userDetail: {
+                            id: userDetail.id,
+                            role: userDetail.role
+                        }
+                    });
+                }
 
-    let result = {};
+                const response = await fetch(url, requestOptions);
 
-    try {
-        result = await response.json();
-    } catch (e) {
-        result = {};
-    }
+                let result = {};
 
-    if (!response.ok || result.success === false) {
-        throw new Error(
-            result.message ||
-            result.error ||
-            "Request failed"
-        );
-    }
+                try {
+                    result = await response.json();
+                } catch (e) {
+                    result = {};
+                }
 
-    return result;
-},
+                if (!response.ok || result.success === false) {
+                    throw new Error(
+                        result.message ||
+                        result.error ||
+                        "Request failed"
+                    );
+                }
+
+                return result;
+            },
 
 
             _api: function (path) {
@@ -165,199 +167,202 @@ _request: async function (url, options) {
             // LOAD ASSIGNED ORDERS
             // ================================
 
-loadAssignedOrders: async function (searchValue) {
-    const oView = this.getView();
+            loadAssignedOrders: async function (searchValue) {
+                BusyIndicator.show(1)
+                const oView = this.getView();
 
-    try {
-        oView.setBusy(true);
+                try {
+                    oView.setBusy(true);
 
-        const oUser = this.userDetail;
+                    const oUser = this.userDetail;
 
-        if (!oUser || !oUser.id) {
-            throw new Error("User details missing");
-        }
+                    if (!oUser || !oUser.id) {
+                        throw new Error("User details missing");
+                    }
 
-        const sUrl = this._api("/delivery/assigned-all-orders");
- 
-        const oParams = new URLSearchParams({
-            id: String(oUser.id),
-            role: oUser.role || "",
-            search: searchValue || ""
-        });
+                    const sUrl = this._api("/delivery/assigned-all-orders");
 
-        const response = await fetch(
-            `${sUrl}?${oParams.toString()}`,
-            {
-                method: "GET",
-                credentials: "same-origin",
-                headers: {
-                    "Accept": "application/json"
+                    const oParams = new URLSearchParams({
+                        id: String(oUser.id),
+                        role: oUser.role || "",
+                        search: searchValue || ""
+                    });
+
+                    const response = await fetch(
+                        `${sUrl}?${oParams.toString()}`,
+                        {
+                            method: "GET",
+                            credentials: "same-origin",
+                            headers: {
+                                "Accept": "application/json"
+                            }
+                        }
+                    );
+
+                    if (!response.ok) {
+                        throw new Error("Failed to load assigned orders");
+                    }
+
+                    const oResult = await response.json();
+
+                    if (!oResult.success) {
+                        throw new Error("Unable to fetch assigned orders");
+                    }
+
+                    // Get API orders
+                    let aOrders = Array.isArray(oResult.data)
+                        ? oResult.data
+                        : [];
+
+                    // Normalize API response
+                    aOrders = aOrders.map(function (order) {
+                        return this._normalizeOrder(order);
+                    }.bind(this));
+
+                    // Set orders model
+                    const oOrdersModel = oView.getModel("orders");
+
+                    if (oOrdersModel) {
+                        oOrdersModel.setData({
+                            items: aOrders,
+                            total: oResult.pagination?.total || aOrders.length
+                        });
+                    }
+
+                    // Update summary
+                    this._updateSummary(aOrders);
+
+                    // Apply existing filters
+                    this._applyFilter();
+                    BusyIndicator.hide()
+
+                } catch (error) {
+                    console.error("Assigned orders loading error:", error);
+                    BusyIndicator.hide()
+                    MessageBox.error(
+                        error.message || "Unable to load assigned orders. Please try again."
+                    );
+
+                } finally {
+                    BusyIndicator.hide()
+                    oView.setBusy(false);
                 }
-            }
-        );
-
-        if (!response.ok) {
-            throw new Error("Failed to load assigned orders");
-        }
-
-        const oResult = await response.json();
-
-        if (!oResult.success) {
-            throw new Error("Unable to fetch assigned orders");
-        }
-
-        // Get API orders
-        let aOrders = Array.isArray(oResult.data)
-            ? oResult.data
-            : [];
-
-        // Normalize API response
-        aOrders = aOrders.map(function (order) {
-            return this._normalizeOrder(order);
-        }.bind(this));
-
-        // Set orders model
-        const oOrdersModel = oView.getModel("orders");
-
-        if (oOrdersModel) {
-            oOrdersModel.setData({
-                items: aOrders,
-                total: oResult.pagination?.total || aOrders.length
-            });
-        }
-
-        // Update summary
-        this._updateSummary(aOrders);
-
-        // Apply existing filters
-        this._applyFilter();
-
-    } catch (error) {
-        console.error("Assigned orders loading error:", error);
-
-        MessageBox.error(
-            error.message || "Unable to load assigned orders. Please try again."
-        );
-
-    } finally {
-        oView.setBusy(false);
-    }
-},
+            },
 
 
- 
-           
 
-           
 
-_normalizeOrder: function (order) {
 
-    let address = {};
 
-    try {
-        address = typeof order.address_snapshot === "string"
-            ? JSON.parse(order.address_snapshot)
-            : (order.address_snapshot || {});
-    } catch (e) {
-        console.error("Invalid address snapshot", e);
-    }
 
-    const status = String(order.order_status || "").toLowerCase();
+            _normalizeOrder: function (order) {
 
-    return {
-        ...order,
+                let address = {};
 
-        // Common status property
-        status: status,
-        orderStatus: status,
+                try {
+                    address = typeof order.address_snapshot === "string"
+                        ? JSON.parse(order.address_snapshot)
+                        : (order.address_snapshot || {});
+                } catch (e) {
+                    console.error("Invalid address snapshot", e);
+                }
 
-        orderId: order.order_number,
-        orderNumber: order.order_number,
+                const status = String(order.order_status || "").toLowerCase();
 
-        // Customer
-        customerName: [
-            order.first_name,
-            order.last_name
-        ].filter(Boolean).join(" ") || order.contact_name || "Customer",
+                return {
+                    ...order,
 
-        customerPhone: order.contact_mobile || address.contact_mobile || "",
-        alternatePhone: order.alternative_mobile || "",
+                    // Common status property
+                    status: status,
+                    orderStatus: status,
 
-        // Address
-        deliveryAddress: [
-            order.address_line1 || address.address_line1,
-            order.address_line2 || address.address_line2
-        ].filter(Boolean).join(", "),
+                    orderId: order.order_number,
+                    orderNumber: order.order_number,
 
-        landmark: order.landmark || address.landmark || "",
-        city: order.city || address.city || "",
-        state: order.state || address.state || "",
-        country: order.country || address.country || "",
-        pincode: order.pincode || address.pincode || "",
+                    // Customer
+                    customerName: [
+                        order.first_name,
+                        order.last_name
+                    ].filter(Boolean).join(" ") || order.contact_name || "Customer",
 
-        fullAddress: [
-            order.address_line1 || address.address_line1,
-            order.address_line2 || address.address_line2,
-            order.landmark || address.landmark,
-            order.city || address.city,
-            order.state || address.state,
-            order.pincode || address.pincode,
-            order.country || address.country
-        ].filter(Boolean).join(", "),
+                    customerPhone: order.contact_mobile || address.contact_mobile || "",
+                    alternatePhone: order.alternative_mobile || "",
 
-        // Payment
-        paymentMethod: order.payment_method || "",
-        paymentStatus: order.payment_status || "",
+                    // Address
+                    deliveryAddress: [
+                        order.address_line1 || address.address_line1,
+                        order.address_line2 || address.address_line2
+                    ].filter(Boolean).join(", "),
 
-        subtotal: Number(order.subtotal || 0),
-        discount: Number(order.discount_amount || 0),
-        deliveryCharge: Number(order.delivery_charge || 0),
-        totalAmount: Number(order.grand_total || 0),
+                    landmark: order.landmark || address.landmark || "",
+                    city: order.city || address.city || "",
+                    state: order.state || address.state || "",
+                    country: order.country || address.country || "",
+                    pincode: order.pincode || address.pincode || "",
 
-        codAmount: Number(order.cod_amount || 0),
-        paidAmount: Number(order.paid_amount || 0),
-        pendingAmount: Number(order.payment_due_amount || 0),
+                    fullAddress: [
+                        order.address_line1 || address.address_line1,
+                        order.address_line2 || address.address_line2,
+                        order.landmark || address.landmark,
+                        order.city || address.city,
+                        order.state || address.state,
+                        order.pincode || address.pincode,
+                        order.country || address.country
+                    ].filter(Boolean).join(", "),
 
-        // Delivery
-        deliveryAgentId: order.delivery_agent_id,
-        assignmentId: order.assignment_id,
-        assignmentStatus: order.assignment_status,
+                    // Payment
+                    paymentMethod: order.payment_method || "",
+                    paymentStatus: order.payment_status || "",
 
-        // Dates
-        orderDate: order.order_date,
-        assignedAt: order.assigned_at,
+                    subtotal: Number(order.subtotal || 0),
+                    discount: Number(order.discount_amount || 0),
+                    deliveryCharge: Number(order.delivery_charge || 0),
+                    totalAmount: Number(order.grand_total || 0),
 
-        // Instructions
-        remarks: order.delivery_instructions ||
-                 address.delivery_instructions ||
-                 order.customer_notes || "",
+                    codAmount: Number(order.cod_amount || 0),
+                    paidAmount: Number(order.paid_amount || 0),
+                    pendingAmount: Number(order.payment_due_amount || 0),
 
-        // Google Maps
-        latitude: Number(order.latitude || address.latitude || 0),
-        longitude: Number(order.longitude || address.longitude || 0),
+                    // Delivery
+                    deliveryAgentId: order.delivery_agent_id,
+                    assignmentId: order.assignment_id,
+                    assignmentStatus: order.assignment_status,
 
-        mapLocationUrl: order.map_location_url ||
+                    // Dates
+                    orderDate: order.order_date,
+                    assignedAt: order.assigned_at,
+
+                    // Instructions
+                    remarks: order.delivery_instructions ||
+                        address.delivery_instructions ||
+                        order.customer_notes || "",
+
+                    // Google Maps
+                    latitude: Number(order.latitude || address.latitude || 0),
+                    longitude: Number(order.longitude || address.longitude || 0),
+
+                    mapLocationUrl: order.map_location_url ||
                         address.map_location_url || "",
 
-        // Product details
-        items: order.items || order.order_items || [],
+                    // Product details
+                    items: order.items || order.order_items || [],
 
-        // Dynamic action visibility
-        showAccept: status === "assigned",
-        showPickup: status === "accepted",
-        showOutForDelivery: status === "picked_up" || status === "rescheduled",
-        showDelivered: status === "out_for_delivery" ||
-                       status === "delivery_attempted" ,
+                    // Dynamic action visibility
+                    showAccept: status === "assigned",
+                    showPickup: status === "accepted",
+                    showOutForDelivery: status === "picked_up" || status === "rescheduled",
+                    showDelivered: status === "out_for_delivery" ||
+                        status === "delivery_attempted",
                     //  ||  status === "rescheduled",
-        showDeliveryAttempted: status === "out_for_delivery",
-        showReschedule: status === "delivery_attempted",
-        showInitiateReturn: status === "delivery_attempted",
-        showMarkReturned: status === "return_initiated",
+                    showDeliveryAttempted: status === "out_for_delivery",
+                    showReschedule: status === "delivery_attempted",
+                    showInitiateReturn: status === "delivery_attempted",
+                    showMarkReturned: status === "return_initiated",
 
-        // Status display
-        statusState: this._getStatusState(status)
-    };
-},
+                    // Status display
+                    statusState: this._getStatusState(status)
+                };
+            },
 
 
 
@@ -470,48 +475,50 @@ _normalizeOrder: function (order) {
             // VIEW ORDER
             // ================================
 
-            
-onViewOrder: async function (oEvent) {
 
-    const oContext = oEvent.getSource()
-        .getBindingContext("orders");
+            onViewOrder: async function (oEvent) {
+                BusyIndicator.show(1)
 
-    if (!oContext) {
-        MessageBox.error("Order information not found.");
-        return;
-    }
+                const oContext = oEvent.getSource()
+                    .getBindingContext("orders");
 
-    const oOrder = oContext.getObject();
+                if (!oContext) {
+                    MessageBox.error("Order information not found.");
+                    return;
+                }
 
-    this.getView().setModel(
-        new JSONModel({
-            ...oOrder
-        }),
-        "detail"
-    );
+                const oOrder = oContext.getObject();
 
-    if (!this._orderDetailsDialog) {
+                this.getView().setModel(
+                    new JSONModel({
+                        ...oOrder
+                    }),
+                    "detail"
+                );
 
-        this._orderDetailsDialog = await Fragment.load({
-            id: this.getView().getId(),
-            name: "vayvaFDMSStaffUI.view.delivery.fragment.AssignedOrderDetails",
-            controller: this
-        });
+                if (!this._orderDetailsDialog) {
 
-        this.getView().addDependent(
-            this._orderDetailsDialog
-        );
-    }
+                    this._orderDetailsDialog = await Fragment.load({
+                        id: this.getView().getId(),
+                        name: "vayvaFDMSStaffUI.view.delivery.fragment.AssignedOrderDetails",
+                        controller: this
+                    });
 
-    this._orderDetailsDialog.open();
-},
+                    this.getView().addDependent(
+                        this._orderDetailsDialog
+                    );
+                }
 
-onCloseOrderDetails: function () {
+                this._orderDetailsDialog.open();
+                BusyIndicator.hide()
+            },
 
-    if (this._orderDetailsDialog) {
-        this._orderDetailsDialog.close();
-    }
-},
+            onCloseOrderDetails: function () {
+
+                if (this._orderDetailsDialog) {
+                    this._orderDetailsDialog.close();
+                }
+            },
 
 
             onCloseOrderDetails: function () {
@@ -521,309 +528,310 @@ onCloseOrderDetails: function () {
                 }
             },
 
-            
-onGetDirections: function () {
 
-    const oOrder = this.getView()
-        .getModel("detail")
-        .getData();
+            onGetDirections: function () {
 
-    const latitude = Number(oOrder.latitude);
-    const longitude = Number(oOrder.longitude);
+                const oOrder = this.getView()
+                    .getModel("detail")
+                    .getData();
 
-    if (
-        !Number.isFinite(latitude) ||
-        !Number.isFinite(longitude) ||
-        (latitude === 0 && longitude === 0)
-    ) {
-        MessageBox.warning(
-            "Customer location coordinates are unavailable."
-        );
-        return;
-    }
+                const latitude = Number(oOrder.latitude);
+                const longitude = Number(oOrder.longitude);
 
-    const sUrl =
-        "https://www.google.com/maps/dir/?api=1" +
-        "&destination=" +
-        encodeURIComponent(latitude + "," + longitude) +
-        "&travelmode=driving";
-
-    sap.m.URLHelper.redirect(sUrl, true);
-},
-
-
-
-
-onDetailDeliveryAction: function (sStatus, sMessage) {
-
-    const oOrder = this.getView()
-        .getModel("detail")
-        .getData();
-
-    MessageBox.confirm(
-        sMessage + " for order " + oOrder.order_number + "?",
-        {
-            actions: [
-                MessageBox.Action.YES,
-                MessageBox.Action.NO
-            ],
-
-            onClose: async function (sAction) {
-
-                if (sAction !== MessageBox.Action.YES) {
-                    return;
-                }
-
-                await this._updateDeliveryStatus(
-                    oOrder,
-                    sStatus
-                );
-
-            }.bind(this)
-        }
-    );
-},
-
-onDetailAcceptOrder: function () {
-    const oOrder = this.getView().getModel("detail").getData();
-
-    this._respondToAssignment(oOrder, true);
-},
-
-onDetailPickupOrder: function () {
-    this.onDetailDeliveryAction(
-        "picked_up",
-        "Mark order as picked up"
-    );
-},
-
-onDetailOutForDelivery: function () {
-    this.onDetailDeliveryAction(
-        "out_for_delivery",
-        "Mark order as out for delivery"
-    );
-},
-
-onDetailDelivered: function () {
-
-    const oOrder = this.getView()
-        .getModel("detail")
-        .getData();
-
-    if (oOrder.payment_method === "cod") {
-        this._openCODDeliveryDialog(oOrder);
-        return;
-    }
-
-    this.onDetailDeliveryAction(
-        "delivered",
-        "Mark order as delivered"
-    );
-},
-_openCODDeliveryDialog: function (oOrder) {
-
-    const oInput = new sap.m.Input({
-        type: "Number",
-        value: String(oOrder.total_amount || 0),
-        width: "100%"
-    });
-
-    const oMethod = new sap.m.Select({
-        width: "100%",
-        selectedKey: "cash",
-        items: [
-            new sap.ui.core.Item({
-                key: "cash",
-                text: "Cash"
-            }),
-            new sap.ui.core.Item({
-                key: "upi",
-                text: "UPI"
-            })
-        ]
-    });
-
-    const oRemarks = new sap.m.TextArea({
-        width: "100%",
-        rows: 2,
-        placeholder: "Remarks (optional)"
-    });
-
-    const oDialog = new sap.m.Dialog({
-        title: "COD Collection",
-        contentWidth: "400px",
-        content: [
-            new sap.m.VBox({
-                width: "100%",
-                items: [
-                    new sap.m.Label({
-                        text: "Order Number"
-                    }),
-                    new sap.m.Text({
-                        text: oOrder.order_number
-                    }),
-
-                    new sap.m.Label({
-                        text: "Order Amount"
-                    }),
-                    new sap.m.ObjectNumber({
-                        number: Number(oOrder.total_amount || 0).toFixed(2),
-                        unit: "₹"
-                    }),
-
-                    new sap.m.Label({
-                        text: "Amount Received"
-                    }),
-                    oInput,
-
-                    new sap.m.Label({
-                        text: "Collection Method"
-                    }),
-                    oMethod,
-
-                    new sap.m.Label({
-                        text: "Remarks"
-                    }),
-                    oRemarks
-                ]
-            }).addStyleClass("sapUiSmallMargin")
-        ],
-
-        beginButton: new sap.m.Button({
-            text: "Received and Delivered",
-            type: "Accept",
-
-            press: async function () {
-
-                const amount = Number(oInput.getValue());
-
-                if (!Number.isFinite(amount) || amount < 0) {
-                    sap.m.MessageBox.error(
-                        "Please enter a valid collected amount"
+                if (
+                    !Number.isFinite(latitude) ||
+                    !Number.isFinite(longitude) ||
+                    (latitude === 0 && longitude === 0)
+                ) {
+                    MessageBox.warning(
+                        "Customer location coordinates are unavailable."
                     );
                     return;
                 }
 
-                if (amount > Number(oOrder.total_amount)) {
-                    sap.m.MessageBox.error(
-                        "Collected amount cannot exceed order amount"
-                    );
+                const sUrl =
+                    "https://www.google.com/maps/dir/?api=1" +
+                    "&destination=" +
+                    encodeURIComponent(latitude + "," + longitude) +
+                    "&travelmode=driving";
+
+                sap.m.URLHelper.redirect(sUrl, true);
+            },
+
+
+
+
+            onDetailDeliveryAction: function (sStatus, sMessage) {
+                
+                const oOrder = this.getView()
+                    .getModel("detail")
+                    .getData();
+
+                MessageBox.confirm(
+                    sMessage + " for order " + oOrder.order_number + "?",
+                    {
+                        actions: [
+                            MessageBox.Action.YES,
+                            MessageBox.Action.NO
+                        ],
+
+                        onClose: async function (sAction) {
+
+                            if (sAction !== MessageBox.Action.YES) {
+                                return;
+                            }
+
+                            await this._updateDeliveryStatus(
+                                oOrder,
+                                sStatus
+                            );
+                            this.onCloseOrderDetails()
+
+                        }.bind(this)
+                    }
+                );
+            },
+
+            onDetailAcceptOrder: function () {
+                const oOrder = this.getView().getModel("detail").getData();
+
+                this._respondToAssignment(oOrder, true);
+            },
+
+            onDetailPickupOrder: function () {
+                this.onDetailDeliveryAction(
+                    "picked_up",
+                    "Mark order as picked up"
+                );
+            },
+
+            onDetailOutForDelivery: function () {
+                this.onDetailDeliveryAction(
+                    "out_for_delivery",
+                    "Mark order as out for delivery"
+                );
+            },
+
+            onDetailDelivered: function () {
+
+                const oOrder = this.getView()
+                    .getModel("detail")
+                    .getData();
+
+                if (oOrder.payment_method === "cod") {
+                    this._openCODDeliveryDialog(oOrder);
                     return;
                 }
 
-                oDialog.close();
-
-                await this._completeCODDelivery(
-                    oOrder,
-                    amount,
-                    oMethod.getSelectedKey(),
-                    oRemarks.getValue()
+                this.onDetailDeliveryAction(
+                    "delivered",
+                    "Mark order as delivered"
                 );
+            },
+            _openCODDeliveryDialog: function (oOrder) {
 
-            }.bind(this)
-        }),
+                const oInput = new sap.m.Input({
+                    type: "Number",
+                    value: String(oOrder.total_amount || 0),
+                    width: "100%"
+                });
 
-        endButton: new sap.m.Button({
-            text: "Cancel",
-            press: function () {
-                oDialog.close();
-            }
-        }),
+                const oMethod = new sap.m.Select({
+                    width: "100%",
+                    selectedKey: "cash",
+                    items: [
+                        new sap.ui.core.Item({
+                            key: "cash",
+                            text: "Cash"
+                        }),
+                        new sap.ui.core.Item({
+                            key: "upi",
+                            text: "UPI"
+                        })
+                    ]
+                });
 
-        afterClose: function () {
-            oDialog.destroy();
-        }
-    });
+                const oRemarks = new sap.m.TextArea({
+                    width: "100%",
+                    rows: 2,
+                    placeholder: "Remarks (optional)"
+                });
 
-    oDialog.open();
-},
-_completeCODDelivery: async function (
-    oOrder,
-    amount,
-    method,
-    remarks
-) {
+                const oDialog = new sap.m.Dialog({
+                    title: "COD Collection",
+                    contentWidth: "400px",
+                    content: [
+                        new sap.m.VBox({
+                            width: "100%",
+                            items: [
+                                new sap.m.Label({
+                                    text: "Order Number"
+                                }),
+                                new sap.m.Text({
+                                    text: oOrder.order_number
+                                }),
 
-    try {
+                                new sap.m.Label({
+                                    text: "Order Amount"
+                                }),
+                                new sap.m.ObjectNumber({
+                                    number: Number(oOrder.total_amount || 0).toFixed(2),
+                                    unit: "₹"
+                                }),
 
-        // Step 1: Update delivery status
-        await this._request(
-            this._api(
-                "/orders/" + oOrder.id + "/delivery-action"
-            ),
-            {
-                method: "PATCH",
-                body: {
-                    status: "delivered",
-                    remarks: remarks || "Order delivered"
+                                new sap.m.Label({
+                                    text: "Amount Received"
+                                }),
+                                oInput,
+
+                                new sap.m.Label({
+                                    text: "Collection Method"
+                                }),
+                                oMethod,
+
+                                new sap.m.Label({
+                                    text: "Remarks"
+                                }),
+                                oRemarks
+                            ]
+                        }).addStyleClass("sapUiSmallMargin")
+                    ],
+
+                    beginButton: new sap.m.Button({
+                        text: "Received and Delivered",
+                        type: "Accept",
+
+                        press: async function () {
+
+                            const amount = Number(oInput.getValue());
+
+                            if (!Number.isFinite(amount) || amount < 0) {
+                                sap.m.MessageBox.error(
+                                    "Please enter a valid collected amount"
+                                );
+                                return;
+                            }
+
+                            if (amount > Number(oOrder.total_amount)) {
+                                sap.m.MessageBox.error(
+                                    "Collected amount cannot exceed order amount"
+                                );
+                                return;
+                            }
+
+                            oDialog.close();
+
+                            await this._completeCODDelivery(
+                                oOrder,
+                                amount,
+                                oMethod.getSelectedKey(),
+                                oRemarks.getValue()
+                            );
+
+                        }.bind(this)
+                    }),
+
+                    endButton: new sap.m.Button({
+                        text: "Cancel",
+                        press: function () {
+                            oDialog.close();
+                        }
+                    }),
+
+                    afterClose: function () {
+                        oDialog.destroy();
+                    }
+                });
+
+                oDialog.open();
+            },
+            _completeCODDelivery: async function (
+                oOrder,
+                amount,
+                method,
+                remarks
+            ) {
+
+                try {
+
+                    // Step 1: Update delivery status
+                    await this._request(
+                        this._api(
+                            "/orders/" + oOrder.id + "/delivery-action"
+                        ),
+                        {
+                            method: "PATCH",
+                            body: {
+                                status: "delivered",
+                                remarks: remarks || "Order delivered"
+                            }
+                        }
+                    );
+
+                    // Step 2: Record COD collection
+                    await this._request(
+                        this._api(
+                            "/orders/" + oOrder.id + "/cod-collection"
+                        ),
+                        {
+                            method: "POST",
+                            body: {
+                                amount: amount,
+                                method: method,
+                                remarks: remarks || "COD collected during delivery"
+                            }
+                        }
+                    );
+
+                    MessageToast.show(
+                        "Amount received and order delivered successfully"
+                    );
+
+                    // Step 3: Refresh orders
+                    await this.loadAssignedOrders();
+
+                    this._refreshDetailOrder(oOrder.id);
+
+                } catch (error) {
+
+                    MessageBox.error(
+                        "Delivery/COD update failed: " + error.message +
+                        "\n\nIf the order was already marked delivered, " +
+                        "verify the COD collection before retrying."
+                    );
+
                 }
-            }
-        );
-
-        // Step 2: Record COD collection
-        await this._request(
-            this._api(
-                "/orders/" + oOrder.id + "/cod-collection"
-            ),
-            {
-                method: "POST",
-                body: {
-                    amount: amount,
-                    method: method,
-                    remarks: remarks || "COD collected during delivery"
-                }
-            }
-        );
-
-        MessageToast.show(
-            "Amount received and order delivered successfully"
-        );
-
-        // Step 3: Refresh orders
-        await this.loadAssignedOrders();
-
-        this._refreshDetailOrder(oOrder.id);
-
-    } catch (error) {
-
-        MessageBox.error(
-            "Delivery/COD update failed: " + error.message +
-            "\n\nIf the order was already marked delivered, " +
-            "verify the COD collection before retrying."
-        );
-
-    }
-},
+            },
 
 
 
-onDetailDeliveryAttempted: function () {
-    this.onDetailDeliveryAction(
-        "delivery_attempted",
-        "Mark delivery as attempted"
-    );
-},
+            onDetailDeliveryAttempted: function () {
+                this.onDetailDeliveryAction(
+                    "delivery_attempted",
+                    "Mark delivery as attempted"
+                );
+            },
 
-onDetailReschedule: function () {
-    this.onDetailDeliveryAction(
-        "rescheduled",
-        "Reschedule delivery"
-    );
-},
+            onDetailReschedule: function () {
+                this.onDetailDeliveryAction(
+                    "rescheduled",
+                    "Reschedule delivery"
+                );
+            },
 
-onDetailInitiateReturn: function () {
-    this.onDetailDeliveryAction(
-        "return_initiated",
-        "Initiate return"
-    );
-},
+            onDetailInitiateReturn: function () {
+                this.onDetailDeliveryAction(
+                    "return_initiated",
+                    "Initiate return"
+                );
+            },
 
-onDetailMarkReturned: function () {
-    this.onDetailDeliveryAction(
-        "returned",
-        "Mark order as returned"
-    );
-},
+            onDetailMarkReturned: function () {
+                this.onDetailDeliveryAction(
+                    "returned",
+                    "Mark order as returned"
+                );
+            },
 
 
 
@@ -862,68 +870,68 @@ onDetailMarkReturned: function () {
                 );
             },
 
-            
-_respondToAssignment: async function (
-    order,
-    accept,
-    reason
-) {
-    try {
 
-        const result = await this._request(
-            this._api(
-                "/assignments/" +
-                order.assignment_id +
-                "/respond"
-            ),
-            {
-                method: "PATCH",
-                body: {
-                    accept: accept,
-                    reason: reason || undefined
+            _respondToAssignment: async function (
+                order,
+                accept,
+                reason
+            ) {
+                try {
+
+                    const result = await this._request(
+                        this._api(
+                            "/assignments/" +
+                            order.assignment_id +
+                            "/respond"
+                        ),
+                        {
+                            method: "PATCH",
+                            body: {
+                                accept: accept,
+                                reason: reason || undefined
+                            }
+                        }
+                    );
+
+                    MessageToast.show(
+                        accept
+                            ? "Order accepted successfully"
+                            : "Assignment rejected successfully"
+                    );
+
+                    await this.loadAssignedOrders();
+
+                    this._refreshDetailOrder(order.id);
+
+                } catch (error) {
+
+                    MessageBox.error(
+                        "Assignment update failed: " + error.message
+                    );
                 }
-            }
-        );
+            },
 
-        MessageToast.show(
-            accept
-                ? "Order accepted successfully"
-                : "Assignment rejected successfully"
-        );
+            _refreshDetailOrder: function (orderId) {
 
-        await this.loadAssignedOrders();
+                const oOrdersModel = this.getView().getModel("orders");
+                const oDetailModel = this.getView().getModel("detail");
 
-        this._refreshDetailOrder(order.id);
+                if (!oOrdersModel || !oDetailModel) {
+                    return;
+                }
 
-    } catch (error) {
+                const aOrders = oOrdersModel.getProperty("/items") || [];
 
-        MessageBox.error(
-            "Assignment update failed: " + error.message
-        );
-    }
-},
+                const oUpdatedOrder = aOrders.find(function (item) {
+                    return String(item.id) === String(orderId);
+                });
 
-_refreshDetailOrder: function (orderId) {
-
-    const oOrdersModel = this.getView().getModel("orders");
-    const oDetailModel = this.getView().getModel("detail");
-
-    if (!oOrdersModel || !oDetailModel) {
-        return;
-    }
-
-    const aOrders = oOrdersModel.getProperty("/items") || [];
-
-    const oUpdatedOrder = aOrders.find(function (item) {
-        return String(item.id) === String(orderId);
-    });
-
-    if (oUpdatedOrder) {
-        oDetailModel.setData({
-            ...oUpdatedOrder
-        });
-    }
-},
+                if (oUpdatedOrder) {
+                    oDetailModel.setData({
+                        ...oUpdatedOrder
+                    });
+                }
+            },
 
 
             // ================================
@@ -1035,116 +1043,117 @@ _refreshDetailOrder: function (orderId) {
                 );
             },
 
-           
 
-_updateDeliveryStatus: async function (order, status) {
 
-    try {
+            _updateDeliveryStatus: async function (order, status) {
+                BusyIndicator.show(1)
+                try {
 
-        const result = await this._request(
-            this._api(
-                "/orders/" + order.id + "/delivery-action"
-            ),
-            {
-                method: "PATCH",
-                body: {
-                    status: status
+                    const result = await this._request(
+                        this._api(
+                            "/orders/" + order.id + "/delivery-action"
+                        ),
+                        {
+                            method: "PATCH",
+                            body: {
+                                status: status
+                            }
+                        }
+                    );
+
+                    MessageToast.show(
+                        result.message || "Delivery status updated successfully"
+                    );
+
+                    await this.loadAssignedOrders();
+
+                    this._refreshDetailOrder(order.id);
+                    BusyIndicator.hide(1)
+
+                } catch (error) {
+                    BusyIndicator.hide(1)
+                    MessageBox.error(
+                        "Delivery update failed: " + error.message
+                    );
                 }
-            }
-        );
-
-        MessageToast.show(
-            result.message || "Delivery status updated successfully"
-        );
-
-        await this.loadAssignedOrders();
-
-        this._refreshDetailOrder(order.id);
-
-    } catch (error) {
-
-        MessageBox.error(
-            "Delivery update failed: " + error.message
-        );
-    }
-},
+            },
 
 
 
             onGetRowDirections: function (oEvent) {
 
-    const oContext = oEvent.getSource()
-        .getBindingContext("orders");
+                const oContext = oEvent.getSource()
+                    .getBindingContext("orders");
 
-    if (!oContext) {
-        MessageBox.error("Order information not found.");
-        return;
-    }
+                if (!oContext) {
+                    MessageBox.error("Order information not found.");
+                    return;
+                }
 
-    const oOrder = oContext.getObject();
+                const oOrder = oContext.getObject();
 
-    const latitude = Number(oOrder.latitude || 0);
-    const longitude = Number(oOrder.longitude || 0);
+                const latitude = Number(oOrder.latitude || 0);
+                const longitude = Number(oOrder.longitude || 0);
 
-    let sDestination = "";
+                let sDestination = "";
 
-    // Prefer coordinates
-    if (
-        latitude !== 0 &&
-        longitude !== 0 &&
-        Number.isFinite(latitude) &&
-        Number.isFinite(longitude)
-    ) {
-        sDestination = latitude + "," + longitude;
-    } else if (oOrder.fullAddress) {
-        // Fallback to address
-        sDestination = oOrder.fullAddress;
-    }
+                // Prefer coordinates
+                if (
+                    latitude !== 0 &&
+                    longitude !== 0 &&
+                    Number.isFinite(latitude) &&
+                    Number.isFinite(longitude)
+                ) {
+                    sDestination = latitude + "," + longitude;
+                } else if (oOrder.fullAddress) {
+                    // Fallback to address
+                    sDestination = oOrder.fullAddress;
+                }
 
-    if (!sDestination) {
-        MessageBox.warning(
-            "Customer delivery address is unavailable."
-        );
-        return;
-    }
+                if (!sDestination) {
+                    MessageBox.warning(
+                        "Customer delivery address is unavailable."
+                    );
+                    return;
+                }
 
-    const sUrl =
-        "https://www.google.com/maps/dir/?api=1" +
-        "&destination=" +
-        encodeURIComponent(sDestination) +
-        "&travelmode=driving";
+                const sUrl =
+                    "https://www.google.com/maps/dir/?api=1" +
+                    "&destination=" +
+                    encodeURIComponent(sDestination) +
+                    "&travelmode=driving";
 
-    sap.m.URLHelper.redirect(sUrl, true);
-},
+                sap.m.URLHelper.redirect(sUrl, true);
+            },
 
-onMakeCall: function (oEvent) {
+            onMakeCall: function (oEvent) {
 
-    const oContext = oEvent.getSource()
-        .getBindingContext("orders");
+                const oContext = oEvent.getSource()
+                    .getBindingContext("orders");
 
-    if (!oContext) {
-        MessageBox.error("Order information not found.");
-        return;
-    }
+                if (!oContext) {
+                    MessageBox.error("Order information not found.");
+                    return;
+                }
 
-    const oOrder = oContext.getObject();
+                const oOrder = oContext.getObject();
 
-    const sPhone = String(
-        oOrder.customerPhone || ""
-    ).replace(/[^\d+]/g, "");
+                const sPhone = String(
+                    oOrder.customerPhone || ""
+                ).replace(/[^\d+]/g, "");
 
-    if (!sPhone) {
-        MessageBox.warning(
-            "Customer mobile number is unavailable."
-        );
-        return;
-    }
+                if (!sPhone) {
+                    MessageBox.warning(
+                        "Customer mobile number is unavailable."
+                    );
+                    return;
+                }
 
-    sap.m.URLHelper.redirect(
-        "tel:" + sPhone,
-        true
-    );
-},
+                sap.m.URLHelper.redirect(
+                    "tel:" + sPhone,
+                    true
+                );
+            },
 
 
         }

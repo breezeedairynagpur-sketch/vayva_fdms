@@ -4,8 +4,9 @@ sap.ui.define([
     "sap/ui/core/mvc/Controller",
     "sap/ui/model/json/JSONModel",
     "sap/m/MessageBox",
-    "sap/m/MessageToast"
-], function (BaseController,Controller, JSONModel, MessageBox, MessageToast) {
+    "sap/m/MessageToast",
+    'sap/ui/core/BusyIndicator'
+], function (BaseController, Controller, JSONModel, MessageBox, MessageToast, BusyIndicator) {
     "use strict";
 
     return BaseController.extend(
@@ -28,14 +29,14 @@ sap.ui.define([
                 this.getView().setModel(oModel, "cash");
 
                 this._loadCollections("available");
-             let bLoggedIn = this.setUpdateLoginUIFlag();
+                let bLoggedIn = this.setUpdateLoginUIFlag();
                 if (!bLoggedIn) {
                     this.getOwnerComponent().getRouter().navTo("home");
                 }
-                var oRouter = this.getOwnerComponent().getRouter();		
+                var oRouter = this.getOwnerComponent().getRouter();
                 oRouter.getRoute("deliveryCashManagement").attachPatternMatched(this._onRouteMatched, this);
             },
-            _onRouteMatched:function(){
+            _onRouteMatched: function () {
                 let bLoggedIn = this.setUpdateLoginUIFlag();
                 if (!bLoggedIn) {
                     this.getOwnerComponent().getRouter().navTo("home");
@@ -70,9 +71,9 @@ sap.ui.define([
 
             _getUser: function () {
 
-                 
-                    return  this.getSession()?.user;
-                
+
+                return this.getSession()?.user;
+
             },
 
             _getIdentityQuery: function () {
@@ -109,6 +110,7 @@ sap.ui.define([
             },
 
             _loadCollections: async function (view) {
+                BusyIndicator.show()
                 var oModel = this.getView().getModel("cash");
 
                 oModel.setProperty("/canSubmit", false);
@@ -128,8 +130,10 @@ sap.ui.define([
 
                     this.getView().byId("codTable")
                         .removeSelections(true);
+                    BusyIndicator.hide()
 
                 } catch (err) {
+                    BusyIndicator.hide()
                     MessageBox.error(err.message);
                 }
             },
@@ -207,6 +211,7 @@ sap.ui.define([
             },
 
             onSubmitSettlement: async function () {
+                BusyIndicator.show(1)
                 if (!this._selectedIds.length) {
                     MessageToast.show("Select COD collections first");
                     return;
@@ -236,8 +241,10 @@ sap.ui.define([
                     }
 
                     this._openManagerDialog(managers, amount);
+                    BusyIndicator.hide()
 
                 } catch (err) {
+                    BusyIndicator.hide()
                     MessageBox.error(err.message);
                 }
             },

@@ -1,61 +1,88 @@
+
 <mvc:View
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m"
     xmlns:core="sap.ui.core"
     controllerName="vayvaFDMSStaffUI.controller.manager.ManagerOrders">
 
-    <VBox width="100%" class="managerOrdersPage sapUiContentPadding" fitContainer="true">
+    <VBox
+        width="100%"
+        class="managerOrdersPage"
+        fitContainer="true">
 
-        <!-- HEADER -->
-        <!-- <VBox class="managerWelcome">
-            <Title text="Manage Orders" level="H1"/>
-            <Text text="Review, confirm and manage customer orders."/>
-        </VBox> -->
+        <!-- COMPACT SUMMARY CARDS -->
+        <HBox
+            wrap="Wrap"
+            class="managerOrdersKpiGrid">
 
-        <!-- SUMMARY CARDS -->
-        <HBox wrap="Wrap" class="kpiGrid">
-
-            <VBox class="kpiCard">
-                <Text text="Total Orders"/>
-                <Title text="{orders>/summary/total_orders}" level="H2"/>
+            <VBox class="managerOrdersKpiCard">
+                <Text text="Total Orders" class="managerOrdersKpiLabel"/>
+                <Title
+                    text="{orders>/summary/total_orders}"
+                    level="H2"
+                    class="managerOrdersKpiValue"/>
+                <Text text="All orders" class="managerOrdersKpiHint"/>
             </VBox>
 
-            <VBox class="kpiCard">
-                <Text text="Pending"/>
-                <Title text="{orders>/summary/awaiting_confirmation}" level="H2"/>
-                <ObjectStatus text="Awaiting confirmation" state="Warning"/>
+            <VBox class="managerOrdersKpiCard">
+                <Text text="Pending" class="managerOrdersKpiLabel"/>
+                <Title
+                    text="{orders>/summary/awaiting_confirmation}"
+                    level="H2"
+                    class="managerOrdersKpiValue"/>
+                <ObjectStatus
+                    text="Awaiting confirmation"
+                    state="Warning"/>
             </VBox>
 
-            <VBox class="kpiCard">
-                <Text text="Confirmed"/>
-                <Title text="{orders>/summary/confirmed}" level="H2"/>
-                <ObjectStatus text="Confirmed" state="Success"/>
+            <VBox class="managerOrdersKpiCard">
+                <Text text="Confirmed" class="managerOrdersKpiLabel"/>
+                <Title
+                    text="{orders>/summary/confirmed}"
+                    level="H2"
+                    class="managerOrdersKpiValue"/>
+                <ObjectStatus
+                    text="Confirmed"
+                    state="Success"/>
             </VBox>
 
-            <VBox class="kpiCard">
-                <Text text="Processing"/>
-                <Title text="{orders>/summary/processing}" level="H2"/>
-                <ObjectStatus text="In progress" state="Information"/>
+            <VBox class="managerOrdersKpiCard">
+                <Text text="Processing" class="managerOrdersKpiLabel"/>
+                <Title
+                    text="{orders>/summary/processing}"
+                    level="H2"
+                    class="managerOrdersKpiValue"/>
+                <ObjectStatus
+                    text="In progress"
+                    state="Information"/>
             </VBox>
 
-            <VBox class="kpiCard">
-                <Text text="Ready for Dispatch"/>
-                <Title text="{orders>/summary/ready_for_dispatch}" level="H2"/>
-                <ObjectStatus text="Ready" state="Success"/>
+            <VBox class="managerOrdersKpiCard">
+                <Text text="Ready for Dispatch" class="managerOrdersKpiLabel"/>
+                <Title
+                    text="{orders>/summary/ready_for_dispatch}"
+                    level="H2"
+                    class="managerOrdersKpiValue"/>
+                <ObjectStatus
+                    text="Ready"
+                    state="Success"/>
             </VBox>
 
         </HBox>
 
-        <!-- FILTER TOOLBAR -->
-        <Toolbar class="sectionToolbar  sapUiContentPadding">
+        <!-- ORDERS TOOLBAR -->
+        <Toolbar class="managerOrdersToolbar">
 
-            <Title text="Orders" level="H2"/>
+            <Title
+                text="Orders Management"
+                level="H2"
+                class="managerOrdersSectionTitle"/>
 
             <ToolbarSpacer/>
 
             <SearchField
                 width="250px"
-                placeholder="Search order or customer"
+                placeholder="Search order or mobile no..."
                 liveChange="onSearchOrders"/>
 
             <Select
@@ -64,150 +91,166 @@
                 change="onOrderStatusFilter">
 
                 <core:Item key="ALL" text="All Statuses"/>
-                <core:Item key="order_placed" text="Order Placed"/>
-                <core:Item key="confirmed" text="Confirmed"/>
-                <core:Item key="processing" text="Processing"/>
-                <core:Item key="ready_for_dispatch" text="Ready for Dispatch"/>
-                <core:Item key="assigned" text="Assigned"/>
-                <core:Item key="rejected" text="Rejected"/>
+    <core:Item key="order_placed" text="Order Placed"/>
+    <core:Item key="payment_pending" text="Payment Pending"/>
+    <core:Item key="payment_failed" text="Payment Failed"/>
+    <core:Item key="confirmed" text="Confirmed"/>
+    <core:Item key="rejected" text="Rejected"/>
+    <core:Item key="processing" text="Processing"/>
+    <core:Item key="ready_for_dispatch" text="Ready for Dispatch"/>
+    <core:Item key="assigned" text="Assigned"/>
+    <core:Item key="accepted" text="Accepted"/>
+    <core:Item key="picked_up" text="Picked Up"/>
+    <core:Item key="out_for_delivery" text="Out for Delivery"/>
+    <core:Item key="delivery_attempted" text="Delivery Attempted"/>
+    <core:Item key="rescheduled" text="Rescheduled"/>
+    <core:Item key="cancelled" text="Cancelled"/>
+    <core:Item key="refund_initiated" text="Refund Initiated"/>
+    <core:Item key="refunded" text="Refunded"/>
 
             </Select>
 
             <Button
                 icon="sap-icon://refresh"
-                tooltip="Refresh"
-                press="onRefreshOrders"/>
+                tooltip="Refresh Orders"
+                press="onRefreshOrders"
+                type="Transparent"/>
 
         </Toolbar>
 
         <!-- ORDERS TABLE -->
-       <Table
-    id="managerOrdersTable"
-    items="{orders>/orders}" class="sapUiContentPadding"
-    growing="true"
-    growingThreshold="10"
-    growingScrollToLoad="true"
-    width="100%"
-    inset="false"
-    mode="None">
+        <Table
+            id="managerOrdersTable"
+            items="{orders>/orders}"
+            growing="true"
+            growingThreshold="10"
+            growingScrollToLoad="true"
+            width="100%"
+            inset="false"
+            mode="None"
+            class="managerOrdersTable">
 
-    <columns>
+            <columns>
 
-        <Column >
-            <Text text="Order Number"/>
-        </Column>
+                <!-- <Column>
+                    <Text text="Order ID"/>
+                </Column> -->
+                <Column>
+                    <Text text="Order Number"/>
+                </Column>
 
-        <Column  >
-            <Text text="Customer"/>
-        </Column>
+                <Column>
+                    <Text text="Customer"/>
+                </Column>
 
-        <Column  >
-            <Text text="Mobile"/>
-        </Column>
+                <Column>
+                    <Text text="Mobile"/>
+                </Column>
 
-        <Column  >
-            <Text text="Address"/>
-        </Column>
+                <Column visible="false">
+                    <Text text="Address"/>
+                </Column>
 
-        <Column   hAlign="End">
-            <Text text="Amount"/>
-        </Column>
+                <Column hAlign="End">
+                    <Text text="Amount"/>
+                </Column>
 
-        <Column  >
-            <Text text="Payment"/>
-        </Column>
+                <!-- <Column>
+                    <Text text="Payment"/>
+                </Column> -->
 
-        <Column  >
-            <Text text="Payment Status"/>
-        </Column>
+                <Column>
+                    <Text text="Payment"/>
+                </Column>
 
-        <Column  >
-            <Text text="Order Status"/>
-        </Column>
+                <Column>
+                    <Text text="Order Status"/>
+                </Column>
 
-        <Column >
-            <Text text="Order Date"/>
-        </Column>
+                <Column>
+                    <Text text="Order Date"/>
+                </Column>
 
-        <Column  >
-            <Text text="Actions"/>
-        </Column>
+                <Column>
+                    <Text text="Actions"/>
+                </Column>
 
-    </columns>
+            </columns>
 
-    <items>
-        <ColumnListItem type="Inactive">
+            <items>
+                <ColumnListItem type="Inactive">
 
-            <cells>
+                    <cells>
 
-                <!-- Order Number -->
-                <Text text="{orders>id}"/>
+                        <!-- <Text text="{orders>id}"/> -->
+                        <Text text="{orders>order_number}"/>
 
-                <!-- Customer -->
-                <VBox>
-                    <Text
-                        text="{orders>first_name} {orders>last_name}"
-                        wrapping="true"/>
+                        <VBox>
+                            <Text
+                                text="{orders>first_name} {orders>last_name}"
+                                wrapping="true"/>
 
-                    <Text
-                        text="{orders>contact_name}"
-                        wrapping="true"
-                        class="sapUiSmallText"/>
-                </VBox>
+                            <Text
+                                text="{orders>contact_name}"
+                                wrapping="true"
+                                class="sapUiSmallText"/>
+                        </VBox>
 
-                <!-- Mobile -->
-                <Text text="{orders>contact_mobile}"/>
+                        <Text text="{orders>contact_mobile}"/>
 
-                <!-- Address -->
-                <Text
-                    text="{orders>landmark} {orders>address_line_1}, {orders>address_line_2}"
-                    wrapping="true"/>
+                        <Text
+                            text="{orders>landmark} {orders>address_line_1}, {orders>address_line_2}"
+                            wrapping="true"/>
 
-                <!-- Amount -->
-                <ObjectNumber
-                    number="{orders>grand_total}"
-                    unit="₹"/>
+                        <ObjectNumber
+                            number="{orders>grand_total}"
+                            unit="₹"/>
 
-                <!-- Payment method -->
-                <Text text="{orders>payment_method}"/>
+                      
 
-                <!-- Payment status -->
-                <ObjectStatus
-                    text="{orders>payment_status}" />
+                        <ObjectStatus
+    text=" {
+        path: 'orders>payment_method',
+        formatter: '.formatter.formatPaymentMethod'
+    } - {
+        path: 'orders>payment_status',
+        formatter: '.formatter.formatPaymentStatus'
+    }"
+    />
 
-                <!-- Order status -->
-                <ObjectStatus
-                    text="{orders>order_status}" />
+                        <ObjectStatus
+    text="{
+        path: 'orders>order_status',
+        formatter: '.formatter.formatOrderStatus'
+    }"
+    />
 
-                <!-- Order Date -->
-               <Text text="{
-                    path: 'orders>order_date',
-                    formatter: '.formatter.formatDate'
-                }"/>
+                        <Text
+                            text="{
+                                path: 'orders>order_date',
+                                formatter: '.formatter.formatDate'
+                            }"/>
 
-                <!-- Actions -->
-                <HBox
-                    alignItems="Center"
-                    wrap="Wrap">
+                        <HBox
+                            alignItems="Center"
+                            wrap="Wrap">
 
-                    <Button
-    icon="sap-icon://display"
-    tooltip="View Order Details"
-    text="Open Order"
-    type="Transparent"
-    press="onViewOrder"/>
+                            <Button
+                                icon="sap-icon://display"
+                                tooltip="View Order Details"
+                                text=" "
+                                type="Transparent"
+                                press="onViewOrder"/>
 
-                     
+                        </HBox>
 
-                </HBox>
+                    </cells>
 
-            </cells>
+                </ColumnListItem>
+            </items>
 
-        </ColumnListItem>
-    </items>
-
-</Table>
+        </Table>
 
     </VBox>
- 
+
 </mvc:View>
