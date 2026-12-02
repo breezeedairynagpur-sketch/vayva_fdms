@@ -23,18 +23,18 @@ sap.ui.define([
             this._forgotOTPVerified = false;
             this._resetToken = "";
         },
-        
-_updateLoginUI: function (bLoggedIn) {
 
-    var oAppState = this.getOwnerComponent()
-        .getModel("appState");
+        _updateLoginUI: function (bLoggedIn) {
 
-    if (oAppState) {
-        oAppState.setProperty("/isLoggedIn", bLoggedIn);
-    }
-    oAppState.refresh()
+            var oAppState = this.getOwnerComponent()
+                .getModel("appState");
 
-},
+            if (oAppState) {
+                oAppState.setProperty("/isLoggedIn", bLoggedIn);
+            }
+            oAppState.refresh()
+
+        },
 
 
         // =====================================
@@ -50,11 +50,11 @@ _updateLoginUI: function (bLoggedIn) {
         },
 
         _call: async function (api, params) {
-            
+
 
             try {
                 const response = await UserServices.execute(api, params);
- 
+
                 if (!response || typeof response.success !== "boolean") {
                     throw new Error("Invalid server response");
                 }
@@ -62,7 +62,7 @@ _updateLoginUI: function (bLoggedIn) {
                 return response;
 
             } catch (error) {
-                 
+
                 console.error("Authentication Error:", error);
 
                 return {
@@ -108,8 +108,8 @@ _updateLoginUI: function (bLoggedIn) {
                 MessageBox.warning(
                     "Enter your mobile number/email and password."
                 );
-                
-this._updateLoginUI(false);
+
+                this._updateLoginUI(false);
                 return;
             }
 
@@ -125,42 +125,42 @@ this._updateLoginUI(false);
 
                 if (!response.success) {
                     this._showResult(response);
-                    
-this._updateLoginUI(false);
+
+                    this._updateLoginUI(false);
                     return;
                 }
-                
-this._updateLoginUI(true);
 
-               const data = response.data;
-               
-                    this.setSession(data);
-const user = data.user;
+                this._updateLoginUI(true);
 
-MessageToast.show("Welcome " + user.full_name);
+                const data = response.data;
+
+                this.setSession(data);
+                const user = data.user;
+
+                MessageToast.show("Welcome " + user.full_name);
 
 
- 
-let ORouter = this.getOwnerComponent().getRouter();
-switch (user.role) {
-                                case "admin":
-                                    ORouter.navTo("adminDashboard");
-                                    break;
-                                case "customer":
-                                    ORouter.navTo("home");
-                                    break;
-                                case "delivery":
-                                    ORouter.navTo("DeliveryDashboard");
-                                    break;
-                                case "manager":
-                                    ORouter.navTo("ManagerDashboard");
-                                    break;
-                                default:
-                                    MessageBox.error("Invalid user role");
-                                    break;
-                            }
 
-                
+                let ORouter = this.getOwnerComponent().getRouter();
+                switch (user.role) {
+                    case "admin":
+                        ORouter.navTo("adminDashboard");
+                        break;
+                    case "customer":
+                        ORouter.navTo("home");
+                        break;
+                    case "delivery":
+                        ORouter.navTo("DeliveryDashboard");
+                        break;
+                    case "manager":
+                        ORouter.navTo("ManagerDashboard");
+                        break;
+                    default:
+                        MessageBox.error("Invalid user role");
+                        break;
+                }
+
+
 
             } finally {
                 button.setEnabled(true);
@@ -438,7 +438,7 @@ switch (user.role) {
         // =====================================
 
         onUpdatePassword: async function () {
-            
+
             if (!this._forgotOTPVerified || !this._resetToken) {
                 MessageBox.warning("Verify OTP first.");
                 return;
@@ -451,7 +451,7 @@ switch (user.role) {
                 return;
             }
 
-            
+
             const password = this._get("forgotNewPassword").getValue();
             const confirm = this._get("forgotConfirmPassword").getValue();
 
@@ -468,16 +468,16 @@ switch (user.role) {
             }
 
             const response = await this._call("RESET_PASSWORD", {
-    resetToken: this._forgotResetToken,
-    new_password: password
-});
-this._forgotResetToken = "";
+                resetToken: this._forgotResetToken,
+                new_password: password
+            });
+            this._forgotResetToken = "";
 
             if (!response.success) {
                 this._showResult(response);
                 return;
             }
- 
+
             MessageBox.success(
                 "Password updated successfully. Please login again.",
                 {

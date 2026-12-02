@@ -50,6 +50,11 @@ sap.ui.define([
 
             _onRouteMatched: function (oEvent) {
 
+                let bLoggedIn = this.setUpdateLoginUIFlag();
+                if (!bLoggedIn) {
+                    this.getOwnerComponent().getRouter().navTo("home");
+                }
+
                 var oArgs = oEvent.getParameter("arguments");
 
                 this._orderId = oArgs.orderId;

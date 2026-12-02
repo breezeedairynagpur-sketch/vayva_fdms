@@ -7,7 +7,7 @@
         id="deliveryPincodeDialog"
         title=""
         contentWidth="480px"
-        resizable="false"
+        resizable="false" 
         stretchOnPhone="true"
         verticalScrolling="false"
         class="deliveryPincodeDialog vayvaPincodeDialog">
@@ -47,22 +47,23 @@
                 class="deliveryPincodeContent vayvaPincodeContent">
 
                 <!-- Hero Section -->
-                <VBox
+                <HBox
                     alignItems="Center"
                     class="deliveryPincodeHeader vayvaPincodeHero">
-
+            <HBox>
                     <VBox
                         alignItems="Center"
                         justifyContent="Center"
                         class="vayvaPincodeIconCircle">
-
+ <!-- id="idDeliveryPincodeCheckmapColor" -->
                         <core:Icon
-                            id="idDeliveryPincodeCheckmapColor"
+                           
                             src="sap-icon://map"
                             class="deliveryPincodeMainIcon vayvaPincodeMainIcon"/>
 
                     </VBox>
-
+</HBox>
+<VBox>
                     <Text
                         text="Let's get your order to your doorstep!"
                         wrapping="true"
@@ -74,8 +75,8 @@
                         wrapping="true"
                         textAlign="Center"
                         class="deliveryPincodeDescription vayvaPincodeDescription"/>
-
-                </VBox>
+</VBox>
+                </HBox>
 
                 <!-- Location Detection -->
                 <VBox class="vayvaPincodeLocationCard">
@@ -180,10 +181,10 @@
 
         <!-- Cancel -->
         <endButton>
-            <Button
+            <Button  icon="sap-icon://decline"
                 text="Cancel"
                 press=".onCancelPincode"
-                class="vayvaPincodeCancelButton"/>
+                class="deliveryVerifyButton vayvaPincodeVerifyButton"/>
         </endButton>
 
     </Dialog>

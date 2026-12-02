@@ -55,7 +55,7 @@ sap.ui.define([
 		
 		_handleWindowResize: function (oDevice) {
 			if ((oDevice.name === "Tablet" && this._bExpanded) || oDevice.name === "Desktop") {
-				this.onSideNavButtonPress();
+				// this.onSideNavButtonPress();
 				// set the _bExpanded to false on tablet devices
 				// extending and collapsing of side navigation should be done when resizing from
 				// desktop to tablet screen sizes)
@@ -71,14 +71,16 @@ sap.ui.define([
 			// this.getModel('side').setProperty('/selectedKey', oEvent.getParameter('name'));
 
 			if (Device.system.phone) {
-				this.onSideNavButtonPress();
+				// this.onSideNavButtonPress();
 			}
 		},
 	 
 
 
 
-		
+		onCustomerHome: function () {
+			this.getRouter().navTo("home", {}, true);	
+		},
 		onCustomerOrders: function () {
 			this.getOwnerComponent().getRouter().navTo("customerOrders");
 		},

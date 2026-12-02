@@ -38,6 +38,24 @@
 
                 <ToolbarSpacer/>
 
+                <!-- Home -->
+                <Button
+                    visible="{appState>/isLoggedIn}"
+                    text=" "
+                    type="Transparent"
+                    icon="sap-icon://home"
+                    press=".onCustomerHome"
+                    tooltip="Go Home"
+                    class="vayvaCustomerHeaderButton vayvaCustomerOrdersButton">
+
+                    <layoutData>
+                        <OverflowToolbarLayoutData
+                            closeOverflowOnInteraction="false"/>
+                    </layoutData>
+
+                </Button>
+
+                
                 <!-- ORDERS -->
                 <Button
                     visible="{appState>/isLoggedIn}"

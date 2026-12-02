@@ -95,13 +95,12 @@
 					"viewId": "home",
 					"viewName": "Home"
 				},
+				"customerCheckout": {
+					"viewId": "customerCheckout",
+					"viewName": "customerCheckout"
+				},
 				 
-				
-"customerCheckout": {
-    "viewName": "customerCheckout",
-    "viewType": "XML",
-    "viewLevel": 2
-},
+	 
 "customerOrders": {
     "viewName": "CustomerOrders",
     "viewType": "XML",

@@ -141,9 +141,31 @@ getGlobalData: function (sPath) {
                 this.getOwnerComponent()
                     .getRouter()
                     .navTo(route, parameters || {});
+            },
+
+
+
+        setUpdateLoginUIFlag: function () {
+
+            let userData = this.getSession();
+            let bLoggedIn = false;
+            let role = "";
+            if(userData && userData.user && userData.user.role){
+                bLoggedIn = true;
+                role = userData.user.role;
             }
 
+var ovayvaStaffAddState = this.getOwnerComponent().getModel("appState");
 
+            if (ovayvaStaffAddState) {
+                ovayvaStaffAddState.setProperty("/isLoggedIn", bLoggedIn);
+                ovayvaStaffAddState.setProperty("/role", role || "");
+            }
+            ovayvaStaffAddState.refresh()
+
+            return bLoggedIn;
+
+        },
 
 
 

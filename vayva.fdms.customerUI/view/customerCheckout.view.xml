@@ -12,7 +12,7 @@
         class="checkoutPage vayvaCheckout-page">
 
         <content>
-            <VBox class="checkoutContainer vayvaCheckout-container" width="100%">
+            <VBox class="checkoutContainer vayvaCheckout-container" width="100%" id="idCustomerCheckoutContainer" visible="false">
 
                 <!-- STEP INDICATOR -->
                 <HBox

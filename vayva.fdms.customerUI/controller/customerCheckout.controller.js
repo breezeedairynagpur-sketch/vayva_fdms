@@ -10,507 +10,530 @@ sap.ui.define([
 
     return BaseController.extend("vayvaFDMSCustomerUI.controller.customerCheckout", {
 
-        onInit: function () {
-            var oSessionUser = this.getSession()?.user;
 
+        onInit: function () {
+            this.getView().byId("idCustomerCheckoutContainer").setVisible(false);
+            var oSessionUser = this.getSession()?.user;
             this._customer = oSessionUser;
 
-            // Automatically fetch current location
-            // MapHelper.getCurrentLocation();
-
             var oRouter = this.getOwnerComponent().getRouter();
-            oRouter.attachRouteMatched(this._onRouteMatched, this);
+
+            var oRoute = oRouter.getRoute("customerCheckout");
+
+            oRoute.attachPatternMatched(
+                this._onRouteMatched,
+                this
+            );
+
         },
-        _onRouteMatched: function (oEvent) {
-            var sRouteName = oEvent.getParameter("name");
-            if (sRouteName === "customerCheckout") {
-                this._setModels();
+        _onRouteMatched: async function (oEvent) {
+
+            
+                let bLoggedIn = this.setUpdateLoginUIFlag();
+                if (!bLoggedIn) {
+                    this.getOwnerComponent().getRouter().navTo("home");
+                }
+
+
+            var aCart = this.getCustomerCart();
+            if (!aCart || aCart.length === 0) {
+            this.getView().byId("idCustomerCheckoutContainer").setVisible(false);
+                this.getOwnerComponent()
+                    .getRouter()
+                    .navTo("home", {}, true);
+
+                return;
             }
+            else{
+                this.getView().byId("idCustomerCheckoutContainer").setVisible(true);
+            }
+            await this._setModels();
+
         },
         _setModels: async function () {
 
-    var oAddress = await this.getAddress();
+            var oAddress = await this.getAddress();
 
-    var oCheckoutModel = new JSONModel({
-        step: 1,
+            var oCheckoutModel = new JSONModel({
+                step: 1,
 
-        couponCode: "",
-        couponDiscount: 0,
+                couponCode: "",
+                couponDiscount: 0,
 
-        subtotal: 0,
-        deliveryCharge: 0,
-        codCharge: 0,
-        total: 0,
+                subtotal: 0,
+                deliveryCharge: 0,
+                codCharge: 0,
+                total: 0,
 
-        freeDeliveryApplied: false,
-        minimumOrderAmount: 0,
-        maximumOrderAmount: null,
+                freeDeliveryApplied: false,
+                minimumOrderAmount: 0,
+                maximumOrderAmount: null,
 
-        availablePaymentMethods: {
-            cod: true,
-            online: true
+                availablePaymentMethods: {
+                    cod: true,
+                    online: true
+                },
+
+                makeDefaultAddress: false,
+
+                paymentIndex: 0,
+                paymentMethod: "cod",
+
+                address: oAddress,
+
+                order: {
+                    order_id: "",
+                    order_number: "",
+                    order_status: "",
+                    payment_status: "",
+                    payment_method: "",
+                    payment_transaction_id: "",
+                    grand_total: 0,
+                    paid_amount: 0,
+                    payment_due_amount: 0
+                }
+            });
+
+            this.getView().setModel(oCheckoutModel, "checkout");
+
+            this.getView().setModel(
+                new JSONModel([]),
+                "cart"
+            );
+
+            await this._refreshCheckoutSummary("");
         },
-
-        makeDefaultAddress: false,
-
-        paymentIndex: 0,
-        paymentMethod: "cod",
-
-        address: oAddress,
-
-        order: {
-            order_id: "",
-            order_number: "",
-            order_status: "",
-            payment_status: "",
-            payment_method: "",
-            payment_transaction_id: "",
-            grand_total: 0,
-            paid_amount: 0,
-            payment_due_amount: 0
-        }
-    });
-
-    this.getView().setModel(oCheckoutModel, "checkout");
-
-    this.getView().setModel(
-        new JSONModel([]),
-        "cart"
-    );
-
-    await this._refreshCheckoutSummary("");
-},
         _setModelsBK1: async function () {
 
-    var oAddress = await this.getAddress();
+            var oAddress = await this.getAddress();
 
-    var oCheckoutModel = new JSONModel({
-        step: 1,
+            var oCheckoutModel = new JSONModel({
+                step: 1,
 
-        couponCode: "",
-        couponDiscount: 0,
+                couponCode: "",
+                couponDiscount: 0,
 
-        subtotal: 0,
-        deliveryCharge: 0,
-        total: 0,
+                subtotal: 0,
+                deliveryCharge: 0,
+                total: 0,
 
-        makeDefaultAddress: false,
+                makeDefaultAddress: false,
 
-        paymentIndex: 0,
-        paymentMethod: "cod",
+                paymentIndex: 0,
+                paymentMethod: "cod",
 
-        address: oAddress,
+                address: oAddress,
 
-        order: {
-            order_id: "",
-            order_number: "",
-            order_status: "",
-            payment_status: "",
-            payment_method: "",
-            payment_transaction_id: "",
-            grand_total: 0,
-            paid_amount: 0,
-            payment_due_amount: 0
-        }
-    });
+                order: {
+                    order_id: "",
+                    order_number: "",
+                    order_status: "",
+                    payment_status: "",
+                    payment_method: "",
+                    payment_transaction_id: "",
+                    grand_total: 0,
+                    paid_amount: 0,
+                    payment_due_amount: 0
+                }
+            });
 
-    this.getView().setModel(oCheckoutModel, "checkout");
+            this.getView().setModel(oCheckoutModel, "checkout");
 
-    this.getView().setModel(
-        new JSONModel([]),
-        "cart"
-    );
+            this.getView().setModel(
+                new JSONModel([]),
+                "cart"
+            );
 
-    await this._refreshCheckoutSummary("");
-},
+            await this._refreshCheckoutSummary("");
+        },
         _setModelsBK: async function () {
 
-    var oAddress = await this.getAddress();
+            var oAddress = await this.getAddress();
 
-    var oCheckoutModel = new JSONModel({
-        step: 1,
+            var oCheckoutModel = new JSONModel({
+                step: 1,
 
-        couponCode: "",
-        couponDiscount: 0,
+                couponCode: "",
+                couponDiscount: 0,
 
-        subtotal: 0,
-        deliveryCharge: 0,
-        total: 0,
+                subtotal: 0,
+                deliveryCharge: 0,
+                total: 0,
 
-        makeDefaultAddress: false,
+                makeDefaultAddress: false,
 
-        paymentIndex: 0,
-        paymentMethod: "cod",
+                paymentIndex: 0,
+                paymentMethod: "cod",
 
-        address: oAddress,
+                address: oAddress,
 
-        order: {
-            order_number: "",
-            order_status: "",
-            payment_status: "",
-            payment_method: ""
-        }
-    });
-
-    this.getView().setModel(oCheckoutModel, "checkout");
-
-    // Get existing cart
-    var oCartData = this.getCustomerCart();
-
-    if (oCartData instanceof JSONModel) {
-        oCartData = oCartData.getData();
-    }
-
-    if (!Array.isArray(oCartData)) {
-        oCartData = [];
-    }
-
-    this.getView().setModel(
-        new JSONModel([]),
-        "cart"
-    );
-
-    // Call backend checkout API
-    await this._refreshCheckoutSummary("");
-
-},
-_refreshCheckoutSummary: function (sCouponCode) {
-
-    var that = this;
-
-    var aCart = this.getCustomerCart();
-
-    var oCheckoutModel = this.getView()
-        .getModel("checkout");
-
-    var sPaymentMethod = oCheckoutModel.getProperty(
-        "/paymentMethod"
-    ) || "online";
-
-    var aItems = aCart.map(function (oItem) {
-
-        return {
-            product_id: Number(
-                oItem.product_id || oItem.id
-            ),
-            qty: Number(
-                oItem.qty || oItem.quantity
-            )
-        };
-
-    });
-
-    var oPayload = {
-
-        user_id: Number(this._customer.id),
-
-        items: aItems,
-
-        coupon_code: sCouponCode || "",
-
-        payment_method: sPaymentMethod
-
-    };
-
-    return new Promise(function (resolve, reject) {
-
-        $.ajax({
-
-            url: "/api/customers/checkout/getCheckoutItems",
-
-            type: "POST",
-
-            contentType: "application/json",
-
-            dataType: "json",
-
-            data: JSON.stringify(oPayload),
-
-            success: function (oResponse) {
-
-                if (!oResponse.success) {
-                    reject(oResponse.message);
-                    return;
+                order: {
+                    order_number: "",
+                    order_status: "",
+                    payment_status: "",
+                    payment_method: ""
                 }
+            });
 
-                var oData = oResponse.data;
+            this.getView().setModel(oCheckoutModel, "checkout");
 
-                var oCartModel = that.getView()
-                    .getModel("cart");
+            // Get existing cart
+            var oCartData = this.getCustomerCart();
 
-                oCartModel.setData(oData.items || []);
+            if (oCartData instanceof JSONModel) {
+                oCartData = oCartData.getData();
+            }
 
-                oCheckoutModel.setProperty(
-                    "/subtotal",
-                    Number(oData.subtotal || 0)
-                );
+            if (!Array.isArray(oCartData)) {
+                oCartData = [];
+            }
 
-                oCheckoutModel.setProperty(
-                    "/deliveryCharge",
-                    Number(oData.delivery_charge || 0)
-                );
+            this.getView().setModel(
+                new JSONModel([]),
+                "cart"
+            );
 
-                oCheckoutModel.setProperty(
-                    "/codCharge",
-                    Number(oData.cod_charge || 0)
-                );
+            // Call backend checkout API
+            await this._refreshCheckoutSummary("");
 
-                oCheckoutModel.setProperty(
-                    "/couponDiscount",
-                    Number(oData.discount || 0)
-                );
+        },
+        _refreshCheckoutSummary: function (sCouponCode) {
 
-                oCheckoutModel.setProperty(
-                    "/couponCode",
-                    oData.coupon_code || sCouponCode || ""
-                );
+            var that = this;
 
-                oCheckoutModel.setProperty(
-                    "/total",
-                    Number(oData.total || 0)
-                );
+            var aCart = this.getCustomerCart();
 
-                oCheckoutModel.setProperty(
-                    "/freeDeliveryApplied",
-                    Boolean(oData.free_delivery_applied)
-                );
+            var oCheckoutModel = this.getView()
+                .getModel("checkout");
 
-                oCheckoutModel.setProperty(
-                    "/minimumOrderAmount",
-                    Number(oData.minimum_order_amount || 0)
-                );
+            var sPaymentMethod = oCheckoutModel.getProperty(
+                "/paymentMethod"
+            ) || "online";
 
-                oCheckoutModel.setProperty(
-                    "/maximumOrderAmount",
-                    oData.maximum_order_amount == null
-                        ? null
-                        : Number(oData.maximum_order_amount)
-                );
+            var aItems = aCart.map(function (oItem) {
 
-                oCheckoutModel.setProperty(
-                    "/availablePaymentMethods",
-                    oData.available_payment_methods || {
-                        cod: true,
-                        online: true
+                return {
+                    product_id: Number(
+                        oItem.product_id || oItem.id
+                    ),
+                    qty: Number(
+                        oItem.qty || oItem.quantity
+                    )
+                };
+
+            });
+
+            var oPayload = {
+
+                user_id: Number(this._customer.id),
+
+                items: aItems,
+
+                coupon_code: sCouponCode || "",
+
+                payment_method: sPaymentMethod
+
+            };
+
+            return new Promise(function (resolve, reject) {
+
+                $.ajax({
+
+                    url: "/api/customers/checkout/getCheckoutItems",
+
+                    type: "POST",
+
+                    contentType: "application/json",
+
+                    dataType: "json",
+
+                    data: JSON.stringify(oPayload),
+
+                    success: function (oResponse) {
+
+                        if (!oResponse.success) {
+                            reject(oResponse.message);
+                            return;
+                        }
+
+                        var oData = oResponse.data;
+
+                        var oCartModel = that.getView()
+                            .getModel("cart");
+
+                        oCartModel.setData(oData.items || []);
+
+                        oCheckoutModel.setProperty(
+                            "/subtotal",
+                            Number(oData.subtotal || 0)
+                        );
+
+                        oCheckoutModel.setProperty(
+                            "/deliveryCharge",
+                            Number(oData.delivery_charge || 0)
+                        );
+
+                        oCheckoutModel.setProperty(
+                            "/codCharge",
+                            Number(oData.cod_charge || 0)
+                        );
+
+                        oCheckoutModel.setProperty(
+                            "/couponDiscount",
+                            Number(oData.discount || 0)
+                        );
+
+                        oCheckoutModel.setProperty(
+                            "/couponCode",
+                            oData.coupon_code || sCouponCode || ""
+                        );
+
+                        oCheckoutModel.setProperty(
+                            "/total",
+                            Number(oData.total || 0)
+                        );
+
+                        oCheckoutModel.setProperty(
+                            "/freeDeliveryApplied",
+                            Boolean(oData.free_delivery_applied)
+                        );
+
+                        oCheckoutModel.setProperty(
+                            "/minimumOrderAmount",
+                            Number(oData.minimum_order_amount || 0)
+                        );
+
+                        oCheckoutModel.setProperty(
+                            "/maximumOrderAmount",
+                            oData.maximum_order_amount == null
+                                ? null
+                                : Number(oData.maximum_order_amount)
+                        );
+
+                        oCheckoutModel.setProperty(
+                            "/availablePaymentMethods",
+                            oData.available_payment_methods || {
+                                cod: true,
+                                online: true
+                            }
+                        );
+
+                        resolve(oData);
+
+                    },
+
+                    error: function (xhr) {
+
+                        reject(
+                            xhr.responseJSON?.message ||
+                            "Unable to calculate checkout summary"
+                        );
+
                     }
-                );
 
-                resolve(oData);
+                });
 
-            },
+            });
 
-            error: function (xhr) {
+        },
 
-                reject(
-                    xhr.responseJSON?.message ||
-                    "Unable to calculate checkout summary"
-                );
+        _refreshCheckoutSummaryBK1: function (sCouponCode) {
 
-            }
+            var that = this;
 
-        });
+            var aCart = this.getCustomerCart();
 
-    });
+            var aItems = aCart.map(function (oItem) {
 
-},
+                return {
+                    product_id: Number(
+                        oItem.product_id || oItem.id
+                    ),
+                    qty: Number(
+                        oItem.qty || oItem.quantity
+                    )
+                };
 
-_refreshCheckoutSummaryBK1: function (sCouponCode) {
+            });
 
-    var that = this;
+            var oPayload = {
+                user_id: Number(this._customer.id),
+                items: aItems,
+                coupon_code: sCouponCode || ""
+            };
 
-    var aCart = this.getCustomerCart();
+            return new Promise(function (resolve, reject) {
 
-    var aItems = aCart.map(function (oItem) {
+                $.ajax({
 
-        return {
-            product_id: Number(
-                oItem.product_id || oItem.id
-            ),
-            qty: Number(
-                oItem.qty || oItem.quantity
-            )
-        };
+                    url: "/api/customers/checkout/getCheckoutItems",
+                    type: "POST",
+                    contentType: "application/json",
+                    dataType: "json",
+                    data: JSON.stringify(oPayload),
 
-    });
+                    success: function (oResponse) {
 
-    var oPayload = {
-        user_id: Number(this._customer.id),
-        items: aItems,
-        coupon_code: sCouponCode || ""
-    };
+                        if (!oResponse.success) {
+                            reject(oResponse.message);
+                            return;
+                        }
 
-    return new Promise(function (resolve, reject) {
+                        var oData = oResponse.data;
 
-        $.ajax({
+                        that.getView()
+                            .getModel("cart")
+                            .setData(oData.items || []);
 
-            url: "/api/customers/checkout/getCheckoutItems",
-            type: "POST",
-            contentType: "application/json",
-            dataType: "json",
-            data: JSON.stringify(oPayload),
+                        var oModel = that.getView()
+                            .getModel("checkout");
 
-            success: function (oResponse) {
+                        oModel.setProperty(
+                            "/subtotal",
+                            Number(oData.subtotal || 0)
+                        );
 
-                if (!oResponse.success) {
-                    reject(oResponse.message);
-                    return;
-                }
+                        oModel.setProperty(
+                            "/deliveryCharge",
+                            Number(oData.delivery_charge || 0)
+                        );
 
-                var oData = oResponse.data;
+                        oModel.setProperty(
+                            "/couponDiscount",
+                            Number(oData.discount || 0)
+                        );
 
-                that.getView()
-                    .getModel("cart")
-                    .setData(oData.items || []);
+                        oModel.setProperty(
+                            "/couponCode",
+                            oData.coupon_code || sCouponCode || ""
+                        );
 
-                var oModel = that.getView()
-                    .getModel("checkout");
+                        oModel.setProperty(
+                            "/total",
+                            Number(oData.total || 0)
+                        );
 
-                oModel.setProperty(
-                    "/subtotal",
-                    Number(oData.subtotal || 0)
-                );
+                        resolve(oData);
 
-                oModel.setProperty(
-                    "/deliveryCharge",
-                    Number(oData.delivery_charge || 0)
-                );
+                    },
 
-                oModel.setProperty(
-                    "/couponDiscount",
-                    Number(oData.discount || 0)
-                );
+                    error: function (xhr) {
 
-                oModel.setProperty(
-                    "/couponCode",
-                    oData.coupon_code || sCouponCode || ""
-                );
+                        reject(
+                            xhr.responseJSON?.message ||
+                            "Unable to calculate checkout summary"
+                        );
 
-                oModel.setProperty(
-                    "/total",
-                    Number(oData.total || 0)
-                );
+                    }
 
-                resolve(oData);
+                });
 
-            },
+            });
 
-            error: function (xhr) {
+        },
+        _refreshCheckoutSummaryBK: function (sCouponCode) {
 
-                reject(
-                    xhr.responseJSON?.message ||
-                    "Unable to calculate checkout summary"
-                );
+            var that = this;
 
-            }
+            var oCart = this.getCustomerCart();
 
-        });
+            var aItems = oCart.map(function (oItem) {
 
-    });
+                return {
+                    product_id: Number(oItem.id),
+                    qty: Number(oItem.qty || oItem.quantity)
+                };
 
-},
-_refreshCheckoutSummaryBK: function (sCouponCode) {
+            });
 
-    var that = this;
+            var oPayload = {
 
-    var oCart = this.getCustomerCart();
+                user_id: this._customer.id,
 
-    var aItems = oCart.map(function (oItem) {
+                items: aItems,
 
-        return {
-            product_id: Number(oItem.id),
-            qty: Number(oItem.qty || oItem.quantity)
-        };
+                coupon_code: sCouponCode || ""
 
-    });
+            };
 
-    var oPayload = {
+            return new Promise(function (resolve, reject) {
 
-        user_id: this._customer.id,
+                $.ajax({
 
-        items: aItems,
+                    url: "/api/customers/checkout/getCheckoutItems",
 
-        coupon_code: sCouponCode || ""
+                    type: "POST",
 
-    };
+                    contentType: "application/json",
 
-    return new Promise(function (resolve, reject) {
+                    dataType: "json",
 
-        $.ajax({
+                    data: JSON.stringify(oPayload),
 
-            url: "/api/customers/checkout/getCheckoutItems",
+                    success: function (oResponse) {
 
-            type: "POST",
+                        if (!oResponse.success) {
+                            reject(oResponse.message);
+                            return;
+                        }
 
-            contentType: "application/json",
+                        var oData = oResponse.data;
 
-            dataType: "json",
+                        // Update cart items
+                        that.getView()
+                            .getModel("cart")
+                            .setData(oData.items || []);
 
-            data: JSON.stringify(oPayload),
+                        // Update checkout summary
+                        var oCheckoutModel = that.getView()
+                            .getModel("checkout");
 
-            success: function (oResponse) {
+                        oCheckoutModel.setProperty(
+                            "/subtotal",
+                            oData.subtotal
+                        );
 
-                if (!oResponse.success) {
-                    reject(oResponse.message);
-                    return;
-                }
+                        oCheckoutModel.setProperty(
+                            "/deliveryCharge",
+                            oData.delivery_charge
+                        );
 
-                var oData = oResponse.data;
+                        oCheckoutModel.setProperty(
+                            "/couponDiscount",
+                            oData.discount
+                        );
 
-                // Update cart items
-                that.getView()
-                    .getModel("cart")
-                    .setData(oData.items || []);
+                        oCheckoutModel.setProperty(
+                            "/couponCode",
+                            oData.coupon_code || ""
+                        );
 
-                // Update checkout summary
-                var oCheckoutModel = that.getView()
-                    .getModel("checkout");
+                        oCheckoutModel.setProperty(
+                            "/total",
+                            oData.total
+                        );
 
-                oCheckoutModel.setProperty(
-                    "/subtotal",
-                    oData.subtotal
-                );
+                        resolve(oData);
 
-                oCheckoutModel.setProperty(
-                    "/deliveryCharge",
-                    oData.delivery_charge
-                );
+                    },
 
-                oCheckoutModel.setProperty(
-                    "/couponDiscount",
-                    oData.discount
-                );
+                    error: function (xhr) {
 
-                oCheckoutModel.setProperty(
-                    "/couponCode",
-                    oData.coupon_code || ""
-                );
+                        var sMessage = "Unable to calculate checkout summary";
 
-                oCheckoutModel.setProperty(
-                    "/total",
-                    oData.total
-                );
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            sMessage = xhr.responseJSON.message;
+                        }
 
-                resolve(oData);
+                        reject(sMessage);
 
-            },
+                    }
 
-            error: function (xhr) {
+                });
 
-                var sMessage = "Unable to calculate checkout summary";
+            });
 
-                if (xhr.responseJSON && xhr.responseJSON.message) {
-                    sMessage = xhr.responseJSON.message;
-                }
-
-                reject(sMessage);
-
-            }
-
-        });
-
-    });
-
-},
+        },
         // INITIALIZE MODELS
         _setModels1: async function () {
             var oAddress = await this.getAddress();
@@ -600,15 +623,15 @@ _refreshCheckoutSummaryBK: function (sCouponCode) {
         },// DUMMY ADDRESS JSON
         getCustomerCart: function () {
 
-    var oCart = sap.ui.getCore().getModel("checkOutCart");
+            var oCart = sap.ui.getCore().getModel("checkOutCart");
 
-    if (oCart instanceof JSONModel) {
-        return oCart.getData() || [];
-    }
+            if (oCart instanceof JSONModel) {
+                return oCart.getData() || [];
+            }
 
-    return Array.isArray(oCart) ? oCart : [];
+            return Array.isArray(oCart) ? oCart : [];
 
-},
+        },
         getCustomerCartBK: function () {
 
             return sap.ui.getCore().getModel("checkOutCart") || [];
@@ -847,36 +870,36 @@ _refreshCheckoutSummaryBK: function (sCouponCode) {
         // APPLY COUPON
         onApplyCoupon: async function () {
 
-    var oModel = this.getView().getModel("checkout");
+            var oModel = this.getView().getModel("checkout");
 
-    var sCouponCode = oModel.getProperty("/couponCode");
+            var sCouponCode = oModel.getProperty("/couponCode");
 
-    sCouponCode = (sCouponCode || "").trim().toUpperCase();
+            sCouponCode = (sCouponCode || "").trim().toUpperCase();
 
-    if (!sCouponCode) {
+            if (!sCouponCode) {
 
-        MessageToast.show("Please enter coupon code");
+                MessageToast.show("Please enter coupon code");
 
-        return;
-    }
+                return;
+            }
 
-    try {
+            try {
 
-        await this._refreshCheckoutSummary(sCouponCode);
+                await this._refreshCheckoutSummary(sCouponCode);
 
-        MessageToast.show("Coupon applied successfully!");
+                MessageToast.show("Coupon applied successfully!");
 
-    } catch (error) {
+            } catch (error) {
 
-        MessageBox.error(
-            typeof error === "string"
-                ? error
-                : "Unable to apply coupon"
-        );
+                MessageBox.error(
+                    typeof error === "string"
+                        ? error
+                        : "Unable to apply coupon"
+                );
 
-    }
+            }
 
-},
+        },
 
         // VALIDATE ADDRESS
         _validateAddress: function () {
@@ -901,12 +924,12 @@ _refreshCheckoutSummaryBK: function (sCouponCode) {
             }
 
             if (!oAddress.contact_mobile ||
-    !/^[0-9]{10}$/.test(String(oAddress.contact_mobile))) {
+                !/^[0-9]{10}$/.test(String(oAddress.contact_mobile))) {
 
-    MessageBox.warning("Please enter a valid 10 digit mobile number");
+                MessageBox.warning("Please enter a valid 10 digit mobile number");
 
-    return false;
-}
+                return false;
+            }
 
             if (!/^[0-9]{6}$/.test(String(oAddress.pincode))) {
                 MessageBox.warning("Please enter a valid 6 digit pincode");
@@ -944,62 +967,62 @@ _refreshCheckoutSummaryBK: function (sCouponCode) {
         // PAYMENT SELECTION
         onPaymentSelection: function (oEvent) {
 
-    var iIndex = oEvent.getParameter("selectedIndex");
+            var iIndex = oEvent.getParameter("selectedIndex");
 
-    var oModel = this.getView()
-        .getModel("checkout");
+            var oModel = this.getView()
+                .getModel("checkout");
 
-    var sPaymentMethod = iIndex === 0
-        ? "cod"
-        : "online";
+            var sPaymentMethod = iIndex === 0
+                ? "cod"
+                : "online";
 
-    var oAvailable = oModel.getProperty(
-        "/availablePaymentMethods"
-    ) || {};
+            var oAvailable = oModel.getProperty(
+                "/availablePaymentMethods"
+            ) || {};
 
-    if (
-        sPaymentMethod === "cod" &&
-        !oAvailable.cod
-    ) {
-        MessageBox.warning(
-            "Cash on Delivery is currently unavailable"
-        );
-        return;
-    }
+            if (
+                sPaymentMethod === "cod" &&
+                !oAvailable.cod
+            ) {
+                MessageBox.warning(
+                    "Cash on Delivery is currently unavailable"
+                );
+                return;
+            }
 
-    if (
-        sPaymentMethod === "online" &&
-        !oAvailable.online
-    ) {
-        MessageBox.warning(
-            "Online payment is currently unavailable"
-        );
-        return;
-    }
+            if (
+                sPaymentMethod === "online" &&
+                !oAvailable.online
+            ) {
+                MessageBox.warning(
+                    "Online payment is currently unavailable"
+                );
+                return;
+            }
 
-    oModel.setProperty(
-        "/paymentIndex",
-        iIndex
-    );
+            oModel.setProperty(
+                "/paymentIndex",
+                iIndex
+            );
 
-    oModel.setProperty(
-        "/paymentMethod",
-        sPaymentMethod
-    );
+            oModel.setProperty(
+                "/paymentMethod",
+                sPaymentMethod
+            );
 
-    this._refreshCheckoutSummary(
-        oModel.getProperty("/couponCode") || ""
-    ).catch(function (error) {
+            this._refreshCheckoutSummary(
+                oModel.getProperty("/couponCode") || ""
+            ).catch(function (error) {
 
-        MessageBox.error(
-            typeof error === "string"
-                ? error
-                : "Unable to update payment calculation"
-        );
+                MessageBox.error(
+                    typeof error === "string"
+                        ? error
+                        : "Unable to update payment calculation"
+                );
 
-    });
+            });
 
-},
+        },
         onPaymentSelectionBK: function (oEvent) {
 
             var iIndex = oEvent.getParameter("selectedIndex");
@@ -1023,51 +1046,51 @@ _refreshCheckoutSummaryBK: function (sCouponCode) {
         // SUBMIT ORDER
         onSubmitOrderBK: function () {
 
-    var oModel = this.getView().getModel("checkout");
+            var oModel = this.getView().getModel("checkout");
 
-    var aCart = this.getView()
-        .getModel("cart")
-        .getData();
+            var aCart = this.getView()
+                .getModel("cart")
+                .getData();
 
-    if (!aCart || aCart.length === 0) {
-        MessageBox.warning("Your cart is empty");
-        return;
-    }
+            if (!aCart || aCart.length === 0) {
+                MessageBox.warning("Your cart is empty");
+                return;
+            }
 
-    var sPaymentMethod = oModel.getProperty("/paymentMethod");
+            var sPaymentMethod = oModel.getProperty("/paymentMethod");
 
-    if (sPaymentMethod === "cod") {
+            if (sPaymentMethod === "cod") {
 
-        // Cash on Delivery
-        this._placeOrder();
+                // Cash on Delivery
+                this._placeOrder();
 
-    } else if (sPaymentMethod === "online") {
+            } else if (sPaymentMethod === "online") {
 
-        // Online payment
-        this._placeOnlineOrder();
+                // Online payment
+                this._placeOnlineOrder();
 
-    }
+            }
 
-},
-_placeOnlineOrder: function () {
+        },
+        _placeOnlineOrder: function () {
 
-    var oModel = this.getView().getModel("checkout");
+            var oModel = this.getView().getModel("checkout");
 
-    // First create the order through your backend API.
-    // After successful order creation, initiate your
-    // payment gateway (Razorpay, Stripe, etc.).
+            // First create the order through your backend API.
+            // After successful order creation, initiate your
+            // payment gateway (Razorpay, Stripe, etc.).
 
-    MessageToast.show("Initiating online payment...");
+            MessageToast.show("Initiating online payment...");
 
-    // TODO:
-    // 1. Create order in backend.
-    // 2. Get payment order ID.
-    // 3. Open payment gateway.
-    // 4. Verify payment response.
-    // 5. Update order payment status.
-    // 6. Show success screen after confirmation.
+            // TODO:
+            // 1. Create order in backend.
+            // 2. Get payment order ID.
+            // 3. Open payment gateway.
+            // 4. Verify payment response.
+            // 5. Update order payment status.
+            // 6. Show success screen after confirmation.
 
-},
+        },
 
 
         // PLACE ORDER
@@ -1158,522 +1181,522 @@ _placeOnlineOrder: function () {
 
         _callPlaceOrderAPI: function (sPaymentType) {
 
-    var that = this;
+            var that = this;
 
-    var oModel = this.getView().getModel("checkout");
+            var oModel = this.getView().getModel("checkout");
 
-    var oAddress = oModel.getProperty("/address");
+            var oAddress = oModel.getProperty("/address");
 
-    var aCart = this.getCustomerCart();
+            var aCart = this.getCustomerCart();
 
-    // Prepare product IDs and quantities
-    var aItems = aCart.map(function (oItem) {
+            // Prepare product IDs and quantities
+            var aItems = aCart.map(function (oItem) {
 
-        return {
-            product_id: Number(
-                oItem.product_id || oItem.id
-            ),
+                return {
+                    product_id: Number(
+                        oItem.product_id || oItem.id
+                    ),
 
-            qty: Number(
-                oItem.qty || oItem.quantity
-            )
-        };
+                    qty: Number(
+                        oItem.qty || oItem.quantity
+                    )
+                };
 
-    });
+            });
 
-    // Validate cart
-    if (!aItems.length) {
+            // Validate cart
+            if (!aItems.length) {
 
-        MessageBox.warning("Your cart is empty");
-
-        return;
-    }
-
-    // Prepare final address from UI model
-    // This includes manually edited address fields
-    // and latest selected GPS coordinates.
-
-    var oFinalAddress = {
-
-        address_type: oAddress.address_type || "home",
-
-        first_name: oAddress.first_name || "",
-
-        last_name: oAddress.last_name || "",
-
-        contact_name: oAddress.contact_name || "",
-
-        contact_mobile: oAddress.contact_mobile || "",
-
-        alternative_mobile: oAddress.alternative_mobile || null,
-
-        address_line1: oAddress.address_line1 || "",
-
-        address_line2: oAddress.address_line2 || null,
-
-        landmark: oAddress.landmark || null,
-
-        city: oAddress.city || "",
-
-        state: oAddress.state || "",
-
-        country: oAddress.country || "India",
-
-        pincode: oAddress.pincode || "",
-
-        latitude: oAddress.latitude || null,
-
-        longitude: oAddress.longitude || null,
-
-        map_location_url: oAddress.map_location_url || null,
-
-        location_accuracy_meters:
-            oAddress.location_accuracy_meters || null,
-
-        location_captured_at:
-            oAddress.location_captured_at || null,
-
-        location_source:
-            oAddress.location_source || null,
-
-        delivery_instructions:
-            oAddress.delivery_instructions || null
-
-    };
-
-    // Final request payload
-
-    var oPayload = {
-
-        user_id: Number(this._customer.id),
-
-        payment_type: sPaymentType,
-
-        coupon_code:
-            oModel.getProperty("/couponCode") || null,
-
-        address: oFinalAddress,
-
-        items: aItems
-
-    };
-
-    // Prevent duplicate order submissions
-
-    var oButton = this.byId("placeOrderButton");
-
-    if (oButton) {
-        oButton.setEnabled(false);
-    }
-
-    MessageToast.show("Placing your order...");
-
-    $.ajax({
-
-        url: "/api/orders/placeOrder",
-
-        type: "POST",
-
-        contentType: "application/json",
-
-        dataType: "json",
-
-        data: JSON.stringify(oPayload),
-
-        success: function (oResponse) {
-
-            if (!oResponse.success) {
-
-                MessageBox.error(
-                    oResponse.message || "Unable to place order"
-                );
+                MessageBox.warning("Your cart is empty");
 
                 return;
             }
 
-            var oOrder = oResponse.data;
+            // Prepare final address from UI model
+            // This includes manually edited address fields
+            // and latest selected GPS coordinates.
 
-            // Save actual backend order details
+            var oFinalAddress = {
 
-            oModel.setProperty("/order", {
+                address_type: oAddress.address_type || "home",
 
-                order_id: oOrder.order_id,
+                first_name: oAddress.first_name || "",
 
-                order_number: oOrder.order_number,
+                last_name: oAddress.last_name || "",
 
-                order_status: oOrder.order_status,
+                contact_name: oAddress.contact_name || "",
 
-                payment_status: oOrder.payment_status,
+                contact_mobile: oAddress.contact_mobile || "",
 
-                payment_method: oOrder.payment_type,
+                alternative_mobile: oAddress.alternative_mobile || null,
 
-                payment_transaction_id:
-                    oOrder.payment_transaction_id,
+                address_line1: oAddress.address_line1 || "",
 
-                grand_total: oOrder.grand_total
+                address_line2: oAddress.address_line2 || null,
+
+                landmark: oAddress.landmark || null,
+
+                city: oAddress.city || "",
+
+                state: oAddress.state || "",
+
+                country: oAddress.country || "India",
+
+                pincode: oAddress.pincode || "",
+
+                latitude: oAddress.latitude || null,
+
+                longitude: oAddress.longitude || null,
+
+                map_location_url: oAddress.map_location_url || null,
+
+                location_accuracy_meters:
+                    oAddress.location_accuracy_meters || null,
+
+                location_captured_at:
+                    oAddress.location_captured_at || null,
+
+                location_source:
+                    oAddress.location_source || null,
+
+                delivery_instructions:
+                    oAddress.delivery_instructions || null
+
+            };
+
+            // Final request payload
+
+            var oPayload = {
+
+                user_id: Number(this._customer.id),
+
+                payment_type: sPaymentType,
+
+                coupon_code:
+                    oModel.getProperty("/couponCode") || null,
+
+                address: oFinalAddress,
+
+                items: aItems
+
+            };
+
+            // Prevent duplicate order submissions
+
+            var oButton = this.byId("placeOrderButton");
+
+            if (oButton) {
+                oButton.setEnabled(false);
+            }
+
+            MessageToast.show("Placing your order...");
+
+            $.ajax({
+
+                url: "/api/orders/placeOrder",
+
+                type: "POST",
+
+                contentType: "application/json",
+
+                dataType: "json",
+
+                data: JSON.stringify(oPayload),
+
+                success: function (oResponse) {
+
+                    if (!oResponse.success) {
+
+                        MessageBox.error(
+                            oResponse.message || "Unable to place order"
+                        );
+
+                        return;
+                    }
+
+                    var oOrder = oResponse.data;
+
+                    // Save actual backend order details
+
+                    oModel.setProperty("/order", {
+
+                        order_id: oOrder.order_id,
+
+                        order_number: oOrder.order_number,
+
+                        order_status: oOrder.order_status,
+
+                        payment_status: oOrder.payment_status,
+
+                        payment_method: oOrder.payment_type,
+
+                        payment_transaction_id:
+                            oOrder.payment_transaction_id,
+
+                        grand_total: oOrder.grand_total
+
+                    });
+
+                    // COD order
+
+                    if (sPaymentType === "cod") {
+
+                        oModel.setProperty("/step", 2);
+
+                        MessageToast.show(
+                            "Order placed successfully!"
+                        );
+
+                        // Clear cart only after successful order creation
+                        sap.ui.getCore().setModel(
+                            new JSONModel([]),
+                            "checkOutCart"
+                        );
+
+                    }
+
+                    // ONLINE order
+
+                    else if (sPaymentType === "online") {
+
+                        if (oOrder.payment_url) {
+
+                            // Navigate to the payment page returned by backend.
+                            // window.location.href = oOrder.payment_url;
+                            // alert("Payment URL: " + oOrder.payment_url);
+                            that._openPaymentResultDialog();
+                        } else {
+
+                            MessageBox.error(
+                                "Order created, but payment URL was not received."
+                            );
+
+                        }
+
+                    }
+
+                },
+
+                error: function (xhr) {
+
+                    var sMessage =
+                        xhr.responseJSON?.message ||
+                        "Failed to place order. Please try again.";
+
+                    MessageBox.error(sMessage);
+
+                },
+
+                complete: function () {
+
+                    if (oButton) {
+                        oButton.setEnabled(true);
+                    }
+
+                }
 
             });
 
-            // COD order
+        },
+        onSubmitOrder: function () {
 
-            if (sPaymentType === "cod") {
+            var oModel = this.getView().getModel("checkout");
 
-                oModel.setProperty("/step", 2);
+            var aCart = this.getView()
+                .getModel("cart")
+                .getData();
 
-                MessageToast.show(
-                    "Order placed successfully!"
-                );
+            if (!aCart || !aCart.length) {
 
-                // Clear cart only after successful order creation
-                sap.ui.getCore().setModel(
-                    new JSONModel([]),
-                    "checkOutCart"
-                );
+                MessageBox.warning("Your cart is empty");
 
+                return;
             }
 
-            // ONLINE order
+            if (!this._validateAddress()) {
+                return;
+            }
 
-            else if (sPaymentType === "online") {
+            var sPaymentType = oModel.getProperty("/paymentMethod");
 
-                if (oOrder.payment_url) {
+            if (sPaymentType !== "cod" &&
+                sPaymentType !== "online") {
 
-                    // Navigate to the payment page returned by backend.
-                   // window.location.href = oOrder.payment_url;
-                    // alert("Payment URL: " + oOrder.payment_url);
-                    that._openPaymentResultDialog();
-                } else {
+                MessageBox.warning("Please select a payment method");
+
+                return;
+            }
+
+            this._callPlaceOrderAPI(sPaymentType);
+
+        },
+
+
+
+        // onGetOrderDetails
+
+        onGetOrderDetails: function (iOrderId) {
+
+            var that = this;
+
+            $.ajax({
+
+                url: "/api/orders/getOrderDetails",
+
+                type: "POST",
+
+                contentType: "application/json",
+
+                dataType: "json",
+
+                data: JSON.stringify({
+
+                    user_id: Number(this._customer.id),
+
+                    order_id: Number(iOrderId)
+
+                }),
+
+                success: function (oResponse) {
+
+                    if (!oResponse.success) {
+
+                        MessageBox.error(oResponse.message);
+
+                        return;
+                    }
+
+                    var oOrderDetails = oResponse.data;
+
+                    // Store complete order details
+
+                    that.getView().setModel(
+                        new JSONModel(oOrderDetails),
+                        "orderDetails"
+                    );
+
+                    console.log("Complete Order Details:", oOrderDetails);
+
+                },
+
+                error: function (xhr) {
 
                     MessageBox.error(
-                        "Order created, but payment URL was not received."
+                        xhr.responseJSON?.message ||
+                        "Unable to fetch order details"
                     );
 
                 }
 
+            });
+
+        },
+
+        // this.onGetOrderDetails(
+        //     this.getView()
+        //         .getModel("checkout")
+        //         .getProperty("/order/order_id")
+        // );
+
+        _openPaymentResultDialog: function () {
+
+            var that = this;
+
+            if (!this._oPaymentResultDialog) {
+
+                this._oPaymentResultDialog =
+                    sap.ui.xmlfragment(
+                        this.getView().getId(),
+                        "vayvaFDMSCustomerUI.view.fragments.PaymentResult",
+                        this
+                    );
+
+                this.getView().addDependent(
+                    this._oPaymentResultDialog
+                );
             }
 
-        },
-
-        error: function (xhr) {
-
-            var sMessage =
-                xhr.responseJSON?.message ||
-                "Failed to place order. Please try again.";
-
-            MessageBox.error(sMessage);
+            this._oPaymentResultDialog.open();
 
         },
 
-        complete: function () {
+        onManualPaymentSuccess: function () {
 
-            if (oButton) {
-                oButton.setEnabled(true);
-            }
+            var that = this;
 
-        }
+            var oModel = this.getView().getModel("checkout");
 
-    });
+            var oOrder = oModel.getProperty("/order");
 
-},
-onSubmitOrder: function () {
+            var oPayload = {
 
-    var oModel = this.getView().getModel("checkout");
+                order_id: Number(oOrder.order_id),
 
-    var aCart = this.getView()
-        .getModel("cart")
-        .getData();
+                transaction_id: Number(
+                    oOrder.payment_transaction_id
+                ),
 
-    if (!aCart || !aCart.length) {
+                gateway_payment_id:
+                    "TEST_PAY_" + Date.now(),
 
-        MessageBox.warning("Your cart is empty");
+                gateway_signature: "TEST_SIGNATURE"
 
-        return;
-    }
+            };
 
-    if (!this._validateAddress()) {
-        return;
-    }
+            $.ajax({
 
-    var sPaymentType = oModel.getProperty("/paymentMethod");
+                url: "/api/orders/paymentSuccess",
 
-    if (sPaymentType !== "cod" &&
-        sPaymentType !== "online") {
+                type: "POST",
 
-        MessageBox.warning("Please select a payment method");
+                contentType: "application/json",
 
-        return;
-    }
+                dataType: "json",
 
-    this._callPlaceOrderAPI(sPaymentType);
+                headers: {
+                    "x-payment-callback-secret": "OKOKOK"
+                },
 
-},
+                data: JSON.stringify(oPayload),
 
+                success: function (oResponse) {
 
+                    // UPDATE CHECKOUT MODEL
+                    oModel.setProperty(
+                        "/order/order_status",
+                        "confirmed"
+                    );
 
-// onGetOrderDetails
+                    oModel.setProperty(
+                        "/order/payment_status",
+                        "paid"
+                    );
 
-onGetOrderDetails: function (iOrderId) {
+                    oModel.setProperty(
+                        "/order/paid_amount",
+                        oOrder.grand_total
+                    );
 
-    var that = this;
+                    oModel.setProperty(
+                        "/order/payment_due_amount",
+                        0
+                    );
 
-    $.ajax({
+                    oModel.setProperty(
+                        "/order/order_status",
+                        oResponse.data.order_status || "confirmed"
+                    );
 
-        url: "/api/orders/getOrderDetails",
+                    oModel.setProperty(
+                        "/order/payment_status",
+                        oResponse.data.payment_status || "paid"
+                    );
 
-        type: "POST",
+                    // CLOSE PAYMENT POPUP
+                    that._oPaymentResultDialog.close();
 
-        contentType: "application/json",
+                    // CLEAR CART
+                    sap.ui.getCore().setModel(
+                        new JSONModel([]),
+                        "checkOutCart"
+                    );
 
-        dataType: "json",
+                    // SHOW SUCCESS SCREEN
+                    oModel.setProperty("/step", 2);
 
-        data: JSON.stringify({
+                    MessageBox.success(
+                        "Order Placed Successfully!\nThank you for shopping with us."
+                    );
 
-            user_id: Number(this._customer.id),
+                },
 
-            order_id: Number(iOrderId)
+                error: function (xhr) {
 
-        }),
+                    MessageBox.error(
+                        xhr.responseJSON?.message ||
+                        "Payment success callback failed"
+                    );
 
-        success: function (oResponse) {
-
-            if (!oResponse.success) {
-
-                MessageBox.error(oResponse.message);
-
-                return;
-            }
-
-            var oOrderDetails = oResponse.data;
-
-            // Store complete order details
-
-            that.getView().setModel(
-                new JSONModel(oOrderDetails),
-                "orderDetails"
-            );
-
-            console.log("Complete Order Details:", oOrderDetails);
-
-        },
-
-        error: function (xhr) {
-
-            MessageBox.error(
-                xhr.responseJSON?.message ||
-                "Unable to fetch order details"
-            );
-
-        }
-
-    });
-
-},
-
-// this.onGetOrderDetails(
-//     this.getView()
-//         .getModel("checkout")
-//         .getProperty("/order/order_id")
-// );
-
-_openPaymentResultDialog: function () {
-
-    var that = this;
-
-    if (!this._oPaymentResultDialog) {
-
-        this._oPaymentResultDialog =
-            sap.ui.xmlfragment(
-                this.getView().getId(),
-                "vayvaFDMSCustomerUI.view.fragments.PaymentResult",
-                this
-            );
-
-        this.getView().addDependent(
-            this._oPaymentResultDialog
-        );
-    }
-
-    this._oPaymentResultDialog.open();
-
-},
-
-onManualPaymentSuccess: function () {
-
-    var that = this;
-
-    var oModel = this.getView().getModel("checkout");
-
-    var oOrder = oModel.getProperty("/order");
-
-    var oPayload = {
-
-        order_id: Number(oOrder.order_id),
-
-        transaction_id: Number(
-            oOrder.payment_transaction_id
-        ),
-
-        gateway_payment_id:
-            "TEST_PAY_" + Date.now(),
-
-        gateway_signature: "TEST_SIGNATURE"
-
-    };
-
-    $.ajax({
-
-        url: "/api/orders/paymentSuccess",
-
-        type: "POST",
-
-        contentType: "application/json",
-
-        dataType: "json",
-
-        headers: {
-            "x-payment-callback-secret": "OKOKOK"
-        },
-
-        data: JSON.stringify(oPayload),
-
-        success: function (oResponse) {
-
-            // UPDATE CHECKOUT MODEL
-            oModel.setProperty(
-                "/order/order_status",
-                "confirmed"
-            );
-
-            oModel.setProperty(
-                "/order/payment_status",
-                "paid"
-            );
-
-            oModel.setProperty(
-                "/order/paid_amount",
-                oOrder.grand_total
-            );
-
-            oModel.setProperty(
-                "/order/payment_due_amount",
-                0
-            );
-
-            oModel.setProperty(
-                "/order/order_status",
-                oResponse.data.order_status || "confirmed"
-            );
-
-            oModel.setProperty(
-                "/order/payment_status",
-                oResponse.data.payment_status || "paid"
-            );
-
-            // CLOSE PAYMENT POPUP
-            that._oPaymentResultDialog.close();
-
-            // CLEAR CART
-            sap.ui.getCore().setModel(
-                new JSONModel([]),
-                "checkOutCart"
-            );
-
-            // SHOW SUCCESS SCREEN
-            oModel.setProperty("/step", 2);
-
-            MessageBox.success(
-                "Order Placed Successfully!\nThank you for shopping with us."
-            );
-
-        },
-
-        error: function (xhr) {
-
-            MessageBox.error(
-                xhr.responseJSON?.message ||
-                "Payment success callback failed"
-            );
-
-        }
-
-    });
-
-},
-
-
-onManualPaymentFailed: function () {
-
-    var that = this;
-
-    var oOrder = this.getView()
-        .getModel("checkout")
-        .getProperty("/order");
-
-    var oPayload = {
-
-        order_id: Number(oOrder.order_id),
-
-        transaction_id: Number(
-            oOrder.payment_transaction_id
-        ),
-
-        failure_reason: "Manual test payment declined"
-
-    };
-
-    $.ajax({
-
-        url: "/api/orders/paymentFailed",
-
-        type: "POST",
-
-        contentType: "application/json",
-
-        dataType: "json",
-
-        headers: {
-            "x-payment-callback-secret": "OKOKOK"
-        },
-
-        data: JSON.stringify(oPayload),
-
-        success: function (response) {
-            
-            MessageBox.error(
-                "Payment failed!\nOrder payment status updated.",
-                {
-                    onClose: function () {
-
-                        that._oPaymentResultDialog.close();
-                        that.onProceedToCustomerDashboard();
-                    }
                 }
-            );
-            
+
+            });
 
         },
 
-        error: function (xhr) {
 
-            MessageBox.error(
-                xhr.responseJSON?.message ||
-                "Payment failure callback failed"
-            );
+        onManualPaymentFailed: function () {
 
+            var that = this;
+
+            var oOrder = this.getView()
+                .getModel("checkout")
+                .getProperty("/order");
+
+            var oPayload = {
+
+                order_id: Number(oOrder.order_id),
+
+                transaction_id: Number(
+                    oOrder.payment_transaction_id
+                ),
+
+                failure_reason: "Manual test payment declined"
+
+            };
+
+            $.ajax({
+
+                url: "/api/orders/paymentFailed",
+
+                type: "POST",
+
+                contentType: "application/json",
+
+                dataType: "json",
+
+                headers: {
+                    "x-payment-callback-secret": "OKOKOK"
+                },
+
+                data: JSON.stringify(oPayload),
+
+                success: function (response) {
+
+                    MessageBox.error(
+                        "Payment failed!\nOrder payment status updated.",
+                        {
+                            onClose: function () {
+
+                                that._oPaymentResultDialog.close();
+                                that.onProceedToCustomerDashboard();
+                            }
+                        }
+                    );
+
+
+                },
+
+                error: function (xhr) {
+
+                    MessageBox.error(
+                        xhr.responseJSON?.message ||
+                        "Payment failure callback failed"
+                    );
+
+                }
+
+            });
+
+        },
+
+        onProceedToCustomerDashboard: function () {
+
+
+
+            this.getOwnerComponent()
+                .getRouter()
+                .navTo("CustomerDashboard");
         }
-
-    });
-
-},
-
-onProceedToCustomerDashboard: function () {
-   
-       
-
-    this.getOwnerComponent()
-        .getRouter()
-        .navTo("CustomerDashboard");
-}
 
 
     });

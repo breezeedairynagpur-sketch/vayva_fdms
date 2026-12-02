@@ -12,7 +12,7 @@ sap.ui.define([
 	"vayvaFDMSCustomerUI/service/PublicProductService",
 	"vayvaFDMSCustomerUI/util/Util",
 	"vayvaFDMSCustomerUI/util/PublicDetailsUtil",
-    "vayvaFDMSCustomerUI/model/formatter"
+	"vayvaFDMSCustomerUI/model/formatter"
 ], function (BaseController, Device,
 	Controller,
 	Fragment,
@@ -23,90 +23,87 @@ sap.ui.define([
 	PublicHomeService,
 	PublicProductService,
 	Util,
-	PublicDetailsUtil,formatter
-	) {
+	PublicDetailsUtil, formatter
+) {
 	"use strict";
 
 	var CART_STORAGE_KEY = "vayva_fdms_public_cart";
 
 	return BaseController.extend("vayvaFDMSCustomerUI.controller.Home", {
-		formatter:formatter,
+		formatter: formatter,
 
 		onInit: function () {
-				// Router pattern matched
-			var oRouter = this.getOwnerComponent().getRouter();		
-			// oRouter.getRoute("Home").attachPatternMatched(this._onRouteMatched,this);
-
-				oRouter.getRoute("home").attachPatternMatched(this._onRouteMatched, this);
-		 
-
+			// Router pattern matched
+			var oRouter = this.getOwnerComponent().getRouter();
+			oRouter.getRoute("home").attachPatternMatched(this._onRouteMatched, this);
 
 			var oViewModel = new JSONModel({
 				isPhone: Device.system.phone
 			});
 			this.setModel(oViewModel, "view");
+
 			Device.media.attachHandler(function (oDevice) {
 				this.getModel("view").setProperty("/isPhone", oDevice.name === "Phone");
 			}.bind(this));
-			this.OnInitCall();
+
 
 
 			var oEventBus = sap.ui.getCore().getEventBus();
 
-    oEventBus.subscribe(
-        "CustomerChannel",
-        "onOpenCart",
-        this._onOpenCart,
-        this
-    );
+			oEventBus.subscribe(
+				"CustomerChannel",
+				"onOpenCart",
+				this._onOpenCart,
+				this
+			);
 
 
-    oEventBus.subscribe(
-        "CustomerChannel",
-        "OpenCustomerProfile",
-        this._onOpenCustomerProfileEvent,
-        this
-    );
+			oEventBus.subscribe(
+				"CustomerChannel",
+				"OpenCustomerProfile",
+				this._onOpenCustomerProfileEvent,
+				this
+			);
 
 		},
 		_onOpenCart: function (sChannel, sEvent, oData) {
-    this.onOpenCart(oData.source);
-},
+			this.onOpenCart(oData.source);
+		},
 		_onOpenCustomerProfileEvent: function (sChannel, sEvent, oData) {
-    this.onOpenCustomerProfile(oData.source);
-},
-onExit: function () {
+			this.onOpenCustomerProfile(oData.source);
+		},
+		onExit: function () {
 
-    sap.ui.getCore().getEventBus().unsubscribe(
-        "CustomerChannel",
-        "onOpenCart",
-        this._onOpenCart,
-        this
-    );
-    sap.ui.getCore().getEventBus().unsubscribe(
-        "CustomerChannel",
-        "OpenCustomerProfile",
-        this._onOpenCustomerProfileEvent,
-        this
-    );
+			sap.ui.getCore().getEventBus().unsubscribe(
+				"CustomerChannel",
+				"onOpenCart",
+				this._onOpenCart,
+				this
+			);
+			sap.ui.getCore().getEventBus().unsubscribe(
+				"CustomerChannel",
+				"OpenCustomerProfile",
+				this._onOpenCustomerProfileEvent,
+				this
+			);
 
-},
-
-
-_updateLoginUI: function (bLoggedIn) {
-
-    var oAppState = this.getOwnerComponent()
-        .getModel("appState");
-
-    if (oAppState) {
-        oAppState.setProperty("/isLoggedIn", bLoggedIn);
-    }
-	oAppState.refresh()
-
-},
+		},
 
 
-		OnInitCall: function () {
+		_updateLoginUI: function (bLoggedIn) {
+
+			var oAppState = this.getOwnerComponent()
+				.getModel("appState");
+
+			if (oAppState) {
+				oAppState.setProperty("/isLoggedIn", bLoggedIn);
+			}
+			oAppState.refresh()
+
+		},
+
+
+		OnInitCall: async function () {
 
 			this.getView().setModel(
 				new JSONModel({
@@ -146,31 +143,58 @@ _updateLoginUI: function (bLoggedIn) {
 				"checkoutModelCart"
 			);
 
+			this.oSessionUser = this.getSession()?.user;
 
 
-			this._loadHome();
+
+
+
+			await this._loadHome();
 			// this._loadProducts();
 
+
+
+			// if (!this.getGlobalData("/verifyPinCode")) {
+			// 	// No verified pincode, ask customer to verify
+			// 	this._openPincodeDialog();
+
+			// }
+
+
+			this.checkDefaultPincodetoOpenDialog();
+			this.fnResetButtons()
+
+
+		},
+		checkDefaultPincodetoOpenDialog: function () {
 			// Reuse already verified pincode
 
-			if (!this.getGlobalData("/verifyPinCode")) {
-				// No verified pincode, ask customer to verify
-				this._openPincodeDialog();
+			console.log("Default Pincode: " + this.oSessionUser?.default_pincode);
+			var bDefaultPincodeVerified = this.checkDefaultPincode(
+				this.oSessionUser?.default_pincode
+			);
+
+			console.log("Default Pincode: Status" + bDefaultPincodeVerified);
+			if (!bDefaultPincodeVerified) {
+
+				if (!this.getGlobalData("/verifyPinCode")) {
+
+					// No valid default pincode, ask customer to verify manually
+					// this._openPincodeDialog();
+
+				}
 
 			}
-
-
-
-			this.fnResetButtons()
-		
-
 		},
 		_onRouteMatched: function (oEvent) {
 
 			// Your logic when Login route is matched
-			
+
+
+			this.OnInitCall();
+
 			this.fnResetButtons()
-			
+
 		},
 		fnResetButtons: function () {
 			if (this.getSession()) {
@@ -189,6 +213,45 @@ _updateLoginUI: function (bLoggedIn) {
 				// this.getView().byId("idCustomerHomeOrders").setVisible(false)
 			}
 		},
+
+		checkDefaultPincode: function (sDefaultPincode) {
+
+			if (!sDefaultPincode) {
+				return false;
+			}
+
+			var sPincode = String(sDefaultPincode).trim();
+
+			if (!/^\d{6}$/.test(sPincode)) {
+				return false;
+			}
+
+			var aPincodes = this.getView()
+				.getModel("home")
+				.getProperty("/pincodes") || [];
+
+			var oPincode = aPincodes.find(function (item) {
+				return String(item.pincode).trim() === sPincode;
+			});
+
+			if (!oPincode) {
+				return false;
+			}
+
+			if (Number(oPincode.delivery_available) !== 1) {
+				return false;
+			}
+
+			// Default pincode successfully verified
+			this._verifiedPincode = sPincode;
+			this._verifiedPincodeDetails = oPincode;
+
+			this.setGlobalData("/verifyPinCode", true);
+			this.setGlobalData("/verifedPinCode", oPincode);
+
+			return true;
+		},
+
 
 		// ====================================
 		// HOME API
@@ -229,13 +292,15 @@ _updateLoginUI: function (bLoggedIn) {
 
 				this._applySettings(settings);
 
-				view.byId("homeError").setVisible(false);
+				this.checkDefaultPincodetoOpenDialog();
+
+				// view.byId("homeError").setVisible(false);
 
 			} catch (error) {
-				view.byId("homeError").setText(
-					error.message || "Failed to load homepage data."
-				);
-				view.byId("homeError").setVisible(true);
+				// view.byId("homeError").setText(
+				// 	error.message || "Failed to load homepage data."
+				// );
+				// view.byId("homeError").setVisible(true);
 			}
 		},
 
@@ -783,9 +848,9 @@ _updateLoginUI: function (bLoggedIn) {
 			 * this is where we can navigate to customerCheckout.
 			 */
 
-			MessageToast.show(
-				"Cart ready. Connect this action to your checkout page."
-			);
+			// MessageToast.show(
+			// 	"Cart ready. Connect this action to your checkout page."
+			// );
 
 			// Logged in - proceed to checkout
 			const oCartModel = this.getView().getModel("checkoutModelCart");
@@ -848,8 +913,12 @@ _updateLoginUI: function (bLoggedIn) {
 		// ====================================
 		// LOGIN
 		// ====================================
-		 
+
 		onLogout: async function () {
+			if (this._oProfilePopover) {
+				this._oProfilePopover.close();
+			}
+			
 			const response = await this._call("LOGOUT", {});
 
 			if (!response.success) {
@@ -857,8 +926,8 @@ _updateLoginUI: function (bLoggedIn) {
 				return;
 			}
 
-			
-				
+
+
 			sessionStorage.removeItem("VAYVA_USER");
 			sessionStorage.removeItem("VAYVA_USER_SESSION");
 
@@ -1071,7 +1140,7 @@ _updateLoginUI: function (bLoggedIn) {
 			sap.m.MessageToast.show(
 				"Delivery available in " + (oPincode.area_name || sPincode)
 			);
-			this.byId("idDeliveryPincodeCheckmapColor").setColor("#008000")
+			// this.byId("idDeliveryPincodeCheckmapColor").setColor("#008000")
 
 			setTimeout(() => {
 				this._pincodeDialog.close();
@@ -1176,7 +1245,152 @@ _updateLoginUI: function (bLoggedIn) {
 		},
 
 
-		onOpenCustomerProfile: function (oSource) {
+onOpenCustomerProfile: function (oSource) {
+    var oView = this.getView();
+
+    // Get user session
+    var sUserData = this.getSession();
+
+    if (!sUserData) {
+        sap.m.MessageToast.show("User session not found");
+        return;
+    }
+
+    var oUser;
+
+    try {
+        // Support both { user: {...} } and direct user objects
+        oUser = sUserData.user || sUserData;
+
+        if (!oUser || typeof oUser !== "object" || Array.isArray(oUser)) {
+            sap.m.MessageToast.show("Invalid user session");
+            return;
+        }
+
+    } catch (e) {
+        sap.m.MessageToast.show("Invalid user session");
+        return;
+    }
+
+    var oModel = new sap.ui.model.json.JSONModel(oUser);
+
+    if (!this._oProfilePopover) {
+
+        this._oProfilePopover = new sap.m.ResponsivePopover({
+            title: "My Account",
+            placement: sap.m.PlacementType.Bottom,
+            contentWidth: "340px",
+            showHeader: true,
+            horizontalScrolling: false,
+            verticalScrolling: true,
+
+            content: [
+
+                // PROFILE HEADER
+                new sap.m.VBox({
+                    alignItems: "Center",
+                    items: [
+
+                        // new sap.m.Avatar({
+                        //     displaySize: "S",
+                        //     displayShape: "Circle",
+                        //     icon: "sap-icon://person-placeholder"
+                        // }).addStyleClass("vayvaProfileAvatar sapUiSmallMarginTop"),
+
+                        new sap.m.Title({
+                            text: "{/full_name}",
+                            level: "H3"
+                        }).addStyleClass("vayvaProfileName sapUiSmallMarginTop"),
+
+                        new sap.m.Text({
+                            text: "{/role}"
+                        }).addStyleClass("vayvaProfileRole")
+                    ]
+                }).addStyleClass("vayvaProfileHeader"),
+
+                // CUSTOMER INFORMATION
+                new sap.m.VBox({
+                    items: [
+
+                        new sap.m.Label({
+                            text: "EMAIL ADDRESS"
+                        }).addStyleClass("vayvaProfileLabel"),
+
+                        new sap.m.Text({
+                            text: "{/email}",
+                            wrapping: true
+                        }).addStyleClass("vayvaProfileValue"),
+
+                        new sap.m.Label({
+                            text: "MOBILE NUMBER"
+                        }).addStyleClass("vayvaProfileLabel"),
+
+                        new sap.m.Text({
+                            text: "{/mobile}"
+                        }).addStyleClass("vayvaProfileValue"),
+
+                        new sap.m.Label({
+                            text: "CUSTOMER ID"
+                        }).addStyleClass("vayvaProfileLabel"),
+
+                        new sap.m.Text({
+                            text: "{/user_code}"
+                        }).addStyleClass("vayvaProfileValue")
+
+                    ]
+                }).addStyleClass("vayvaProfileDetails"),
+
+                // PROFILE ACTIONS
+                new sap.m.VBox({
+                    items: [
+
+                        new sap.m.Button({
+                            text: "Update Address",
+                            icon: "sap-icon://addresses",
+                            type: "Default",
+                            width: "100%",
+                            press: this.onOpenAddress.bind(this)
+                        }).addStyleClass("vayvaProfileAction"),
+
+                        new sap.m.Button({
+                            text: "Change Password",
+                            icon: "sap-icon://key",
+                            type: "Default",
+                            width: "100%",
+                            press: this.onChangePassword.bind(this)
+                        }).addStyleClass("vayvaProfileAction"),
+
+                        new sap.m.Button({
+                            text: "Logout",
+                            icon: "sap-icon://log",
+                            type: "Reject",
+                            width: "100%",
+                            press: this.onLogout.bind(this)
+                        }).addStyleClass("vayvaProfileLogout")
+
+                    ]
+                }).addStyleClass("vayvaProfileActions")
+
+            ]
+
+        }).addStyleClass("vayvaCustomerProfilePopover");
+
+        this._oProfilePopover.setModel(oModel);
+        oView.addDependent(this._oProfilePopover);
+
+    } else {
+
+        this._oProfilePopover.setModel(oModel);
+
+    }
+
+    // OPEN POPOVER
+    if (this._oProfilePopover && oSource) {
+        this._oProfilePopover.openBy(oSource);
+    }
+},
+
+		onOpenCustomerProfileBK: function (oSource) {
 			var oView = this.getView();
 
 			// Get user details from sessionStorage
@@ -1293,9 +1507,9 @@ _updateLoginUI: function (bLoggedIn) {
 			}
 
 			// this._oProfilePopover.openBy(oEvent.getSource());
-			 if (this._oProfilePopover && oSource) {
-        this._oProfilePopover.openBy(oSource);
-    }
+			if (this._oProfilePopover && oSource) {
+				this._oProfilePopover.openBy(oSource);
+			}
 		},
 
 		// change password
@@ -1492,6 +1706,10 @@ _updateLoginUI: function (bLoggedIn) {
 		// Address Start
 
 		onOpenAddress: function () {
+			if (this._oProfilePopover) {
+				this._oProfilePopover.close();
+			}
+
 			this.getUserAddresses();
 		},
 
@@ -2151,6 +2369,7 @@ _updateLoginUI: function (bLoggedIn) {
 		},
 
 		// Address End
+		
 
 
 	});

@@ -22,9 +22,26 @@ sap.ui.define([
         onInit: function () {
             
                 this.oCustomer = this.getSession()?.user;
-            
+             
+              
+            var oRouter = this.getOwnerComponent().getRouter();
 
-            this._oCurrencyFormat = NumberFormat.getCurrencyInstance({
+            var oRoute = oRouter.getRoute("customerOrders");
+
+            oRoute.attachPatternMatched(
+                this._onRouteMatched,
+                this
+            );
+
+        },
+        _onRouteMatched: async function (oEvent) {
+
+             let bLoggedIn = this.setUpdateLoginUIFlag();
+                if (!bLoggedIn) {
+                    this.getOwnerComponent().getRouter().navTo("home");
+                }
+
+              this._oCurrencyFormat = NumberFormat.getCurrencyInstance({
                 currencyCode: false
             });
 

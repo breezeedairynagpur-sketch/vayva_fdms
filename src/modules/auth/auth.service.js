@@ -226,13 +226,39 @@ const login = async (identifier, password) => {
     let role = null;
 
     // CHECK CUSTOMER
+    // const [customers] = await pool.execute(
+    //     `SELECT id, user_code, full_name, email, mobile, password_hash, status, user_role
+    //      FROM users
+    //      WHERE (email = ? OR mobile = ?) AND deleted_at IS NULL
+    //      LIMIT 1`,
+    //     [identifier, identifier]
+    // );
     const [customers] = await pool.execute(
-        `SELECT id, user_code, full_name, email, mobile, password_hash, status, user_role
-         FROM users
-         WHERE (email = ? OR mobile = ?) AND deleted_at IS NULL
-         LIMIT 1`,
-        [identifier, identifier]
-    );
+    `SELECT
+        u.id,
+        u.user_code,
+        u.full_name,
+        u.email,
+        u.mobile,
+        u.password_hash,
+        u.status,
+        u.user_role,
+
+        (
+            SELECT ca.pincode
+            FROM customer_addresses ca
+            WHERE ca.customer_id = u.id
+              AND ca.is_default = 1
+              AND ca.status = 1
+            LIMIT 1
+        ) AS default_pincode
+
+     FROM users u
+     WHERE (u.email = ? OR u.mobile = ?)
+       AND u.deleted_at IS NULL
+     LIMIT 1`,
+    [identifier, identifier]
+);
 
     if (customers.length > 0) {
         account = customers[0];
@@ -291,7 +317,8 @@ const login = async (identifier, password) => {
         full_name: account.full_name,
         email: account.email,
         mobile: account.mobile,
-        role: applicationRole
+        role: applicationRole,
+        default_pincode: account.default_pincode
     }
 };
 };
