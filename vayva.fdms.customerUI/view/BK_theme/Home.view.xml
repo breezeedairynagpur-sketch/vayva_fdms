@@ -71,7 +71,7 @@
                                         width="100%"
                                         class="vayvaBatchInput"
                                         submit=".onBatchSearch"/>
-                                    <Button
+                                    <Button id="batchSearchButton"
                                         text="Search"
                                         icon="sap-icon://search"
                                         type="Emphasized"

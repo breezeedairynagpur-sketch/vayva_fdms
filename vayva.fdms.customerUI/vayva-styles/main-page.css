@@ -2034,3 +2034,308 @@
         line-height: 42px !important;
     }
 }
+
+
+/* =========================================================
+   DESKTOP - PRODUCTS & CONTACT AS SEPARATE SECTIONS
+   Mobile layout remains unchanged
+========================================================= */
+
+@media (min-width: 1024px) {
+
+    /* Products section */
+    .breezeeProductsSection {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 100% !important;
+        grid-column: 1 / -1 !important;
+        margin: 45px auto !important;
+        clear: both;
+    }
+
+    /* Contact section */
+    .breezeeContactSection {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 100% !important;
+        grid-column: 1 / -1 !important;
+        margin: 45px auto !important;
+        clear: both;
+    }
+
+}
+
+/* =========================================================
+   BREEZEE DAIRY FOODS
+   DESKTOP SECTION STRUCTURE & PRODUCT IMAGE FIX
+   Existing theme preserved | Mobile unchanged
+========================================================= */
+
+@media (min-width: 1024px) {
+
+    /* ---------- PRODUCTS SECTION ---------- */
+
+    .breezeeProductsSection {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        grid-column: 1 / -1 !important;
+        flex: 0 0 100% !important;
+        clear: both;
+        margin: 45px auto !important;
+    }
+
+    /* Product image sizing */
+    .breezeeProductsSection img {
+        width: 100%;
+        height: 220px !important;
+        max-height: 220px !important;
+        object-fit: contain !important;
+        object-position: center;
+        display: block;
+    }
+
+    /* Prevent product cards from stretching */
+    .breezeeProductsSection .sapMFlexItem {
+        min-width: 0;
+    }
+
+    /* ---------- PURE TRADITION ---------- */
+
+    .breezeeHeritageSection {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        grid-column: 1 / -1 !important;
+        flex: 0 0 100% !important;
+        clear: both;
+        margin: 45px auto !important;
+    }
+
+    /* ---------- STORE & DELIVERY ---------- */
+
+    .breezeeStoreSection {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        grid-column: 1 / -1 !important;
+        flex: 0 0 100% !important;
+        clear: both;
+        margin: 45px auto !important;
+    }
+
+    /* ---------- CONTACT ---------- */
+
+    .breezeeContactSection {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        grid-column: 1 / -1 !important;
+        flex: 0 0 100% !important;
+        clear: both;
+        margin: 45px auto !important;
+    }
+
+}
+
+/* =========================================================
+   FINAL DESKTOP FIX
+   HERITAGE: TWO EQUAL COLUMNS
+   ICONS: PERFECT CENTER ALIGNMENT
+   MOBILE: UNCHANGED
+========================================================= */
+
+@media (min-width: 1024px) {
+
+    /* PURE TRADITION + FROM OUR FARMS TO YOUR HOME */
+    .breezeeHeritageSection {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        align-items: stretch !important;
+        gap: 24px !important;
+
+        width: min(1200px, calc(100% - 64px)) !important;
+        max-width: 1200px !important;
+        margin: 35px auto !important;
+        padding: 25px 0 !important;
+    }
+
+    /* Intro and cards occupy the two columns */
+    .breezeeHeritageSection > .breezeeHeritageIntro {
+        grid-column: 1 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        flex: none !important;
+        align-self: center !important;
+    }
+
+    .breezeeHeritageSection > .breezeeHeritageCards {
+        grid-column: 2 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        flex: none !important;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        align-items: stretch !important;
+        gap: 12px !important;
+    }
+
+    .breezeeHeritageSection > .breezeeHeritageIntro,
+    .breezeeHeritageSection > .breezeeHeritageCards {
+        margin: 0 !important;
+    }
+
+    /* HERITAGE CARD ICON CENTER */
+    .breezeeHeritageCard {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+    }
+
+    .breezeeHeritageCard > .sapUiIcon {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 48px !important;
+        height: 48px !important;
+        margin: 0 auto 10px !important;
+        text-align: center !important;
+    }
+
+    /* PROCESS ICON CENTER */
+    .breezeeProcessStep {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+    }
+
+    .breezeeProcessIcon {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin: 0 auto 9px !important;
+    }
+
+    /* BUTTER ICON CENTER */
+    .breezeeButterTitleRow {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+    }
+
+    .breezeeButterIcon {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-shrink: 0 !important;
+    }
+
+    .breezeeButterIcon .sapUiIcon {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin: 0 auto !important;
+    }
+
+    /* CONTACT ICON CENTER */
+    .breezeeContactIcon {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-shrink: 0 !important;
+    }
+
+    .breezeeContactIcon .sapUiIcon {
+        margin: 0 auto !important;
+    }
+}
+
+
+
+
+/* =========================================================
+   DESKTOP: BUTTER BENEFITS + FARM TO TABLE SIDE BY SIDE
+   Mobile and tablet layouts remain unchanged
+========================================================= */
+
+@media (min-width: 1024px) {
+
+    /* Both sections share the same row */
+    .breezeeHomeRoot > .breezeeButterSection {
+        grid-column: 1 / 7 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+    }
+
+    .breezeeHomeRoot > .breezeeProcessSection {
+        grid-column: 7 / 13 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* Consistent section spacing */
+    .breezeeButterSection,
+    .breezeeProcessSection {
+        align-self: stretch !important;
+        box-sizing: border-box !important;
+        padding: 35px 22px !important;
+    }
+
+    /* Prevent content overflow */
+    .breezeeButterCards,
+    .breezeeProcessSteps {
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Butter cards */
+    .breezeeButterCards {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 15px !important;
+    }
+
+    .breezeeButterCard {
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Farm-to-table steps */
+    .breezeeProcessSteps {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 15px !important;
+    }
+
+    .breezeeProcessStep {
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+}
+
+
+
+
+
+
+
+
+.breezeeHomePage .vayvaBatchInput input {
+    caret-color: transparent !important;
+}
+
+.breezeeHomePage .vayvaBatchInput.sapMInputBaseFocused
+.sapMInputBaseContentWrapper {
+    outline: none !important;
+    box-shadow: none !important;
+}

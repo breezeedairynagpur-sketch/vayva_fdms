@@ -41,7 +41,7 @@
                 <!-- Home -->
                 <Button
                     visible="{appState>/isLoggedIn}"
-                    text=" "
+                    text="Home"
                     type="Transparent"
                     icon="sap-icon://home"
                     press=".onCustomerHome"

@@ -31,8 +31,21 @@ sap.ui.define([
 
 	return BaseController.extend("vayvaFDMSCustomerUI.controller.Home", {
 		formatter: formatter,
+_removeBatchAutoFocus: function () {
+    var oInput = this.byId("batchInput");
 
+    if (oInput) {
+        oInput.setEnabled(false);
+
+        setTimeout(function () {
+            oInput.getDomRef("inner")?.blur();
+            oInput.setEnabled(true);
+        }, 100);
+    }
+	
+},
 		onInit: function () {
+    this._removeBatchAutoFocus();
 			// Router pattern matched
 			var oRouter = this.getOwnerComponent().getRouter();
 			oRouter.getRoute("home").attachPatternMatched(this._onRouteMatched, this);
