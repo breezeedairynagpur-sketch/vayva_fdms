@@ -52,14 +52,7 @@
 .vayva-manager-hero-content {
     max-width: 650px;
 }
-
-.vayva-manager-eyebrow {
-    color: #EAB13B !important;
-    font-size: 0.70rem !important;
-    font-weight: 800 !important;
-    letter-spacing: 3px;
-    margin-bottom: 0.8rem;
-}
+ 
 
 .vayva-manager-hero-title {
     color: #FFFDF7 !important;
@@ -94,23 +87,7 @@
 .vayva-manager-refresh .sapMBtnIcon {
     color: #102B50 !important;
 }
-
-.vayva-manager-hero-meta {
-    gap: 1.7rem;
-    margin-top: 1.7rem;
-}
-
-.vayva-manager-hero-meta .sapMText {
-    color: #DCE5F2 !important;
-    font-size: 0.77rem !important;
-    font-weight: 600 !important;
-}
-
-.vayva-manager-meta-icon {
-    color: #EAB13B !important;
-    margin-right: 0.5rem;
-}
-
+ 
 /* ================= SECTION HEADER ================= */
 
 .vayva-manager-section-header {

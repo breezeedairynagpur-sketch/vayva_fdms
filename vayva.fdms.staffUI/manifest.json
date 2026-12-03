@@ -92,12 +92,12 @@
 				},
 				{
 					"name": "AdminViewDeliveryPersons",
-					"pattern": "admin-delivery-persons",
+					"pattern": "AdminViewDeliveryPersons",
 					"target": "AdminViewDeliveryPersons"
 				},
 				{
 					"name": "AdminViewManagerPersons",
-					"pattern": "admin-manager-persons",
+					"pattern": "AdminViewManagerPersons",
 					"target": "AdminViewManagerPersons"
 				},
 				{

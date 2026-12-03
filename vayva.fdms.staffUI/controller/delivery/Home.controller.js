@@ -3,20 +3,22 @@ sap.ui.define([
     "sap/ui/core/mvc/Controller",
     "sap/ui/model/json/JSONModel",
     "sap/m/MessageBox",
-    'sap/ui/core/BusyIndicator'
+    'sap/ui/core/BusyIndicator',
+    "./formatter/formatter"
 ], function (
     BaseController,
     Controller,
     JSONModel,
     MessageBox,
-    BusyIndicator
+    BusyIndicator,
+    formatter
 ) {
     "use strict";
 
     return BaseController.extend(
         "vayvaFDMSStaffUI.controller.delivery.Home",
         {
-
+            formatter:formatter,
             onInit: function () {
 
                 this.userDetail = this.getSession()?.user;

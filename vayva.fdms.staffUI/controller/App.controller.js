@@ -60,13 +60,23 @@ sap.ui.define([
 
 		_handleWindowResize: function (oDevice) {
 			if ((oDevice.name === "Tablet" && this._bExpanded) || oDevice.name === "Desktop") {
-				this.onSideNavButtonPress();
+				this.onToggleSideNavigation();
 				// set the _bExpanded to false on tablet devices
 				// extending and collapsing of side navigation should be done when resizing from
 				// desktop to tablet screen sizes)
 				this._bExpanded = (oDevice.name === "Desktop");
 			}
 		},
+		onToggleSideNavigation: function () {
+    var oToolPage = this.byId("app");
+
+    if (!oToolPage) {
+        return;
+    }
+
+    oToolPage.setSideExpanded(!oToolPage.getSideExpanded());
+},
+ 
 
 		onExit: function () {
 			Device.media.detachHandler(this._handleWindowResize, this);
@@ -74,7 +84,7 @@ sap.ui.define([
 
 		onRouteChange: function (oEvent) {
 			if (Device.system.phone) {
-				// this.onSideNavButtonPress();
+				//  this.onToggleSideNavigation();
 			}
 		},
 
@@ -510,6 +520,10 @@ _call: async function (api, params) {
 			}
 
 			this.getOwnerComponent().getRouter().navTo(sKey);
+			 // Close navigation drawer on mobile
+    if (sap.ui.Device.system.phone) {
+        this.byId("app").setSideExpanded(false);
+    }
 		},
 	
 		onAdmin:function(){

@@ -20,18 +20,29 @@
                         wrap="Wrap">
 
                         <VBox>
-                            <Text
-                                text="FINANCE MANAGEMENT"
-                                class="vayvaACSH-eyebrow"/>
 
                             <Title
                                 text="COD Settlement History"
                                 level="H1"
                                 class="vayvaACSH-mainTitle"/>
 
-                            <Text
-                                text="Review completed manager-to-admin cash handovers."
-                                class="vayvaACSH-subtitle"/>
+                             <HBox
+                        alignItems="Center"
+                        class="vayvaACSH-heroMeta">
+                        <core:Icon
+                            src="sap-icon://history"
+                            class="vayvaACSH-heroIcon"/>
+                        <Text
+                            text="ADMINISTRATOR • SETTLEMENT AUDIT TRAIL"
+                            class="vayvaACSH-heroMetaText"/>
+                           
+                    </HBox>
+                     <Text
+                                text="Manager-to-Admin Settlement History"
+                                class="vayvaACSH-eyebrow"/>
+                                <Text
+                                text="Completed and recorded cash settlement transactions"
+                                class="vayvaACSH-sectionSubtitle"/>
                         </VBox>
 
                         <Button
@@ -42,44 +53,13 @@
                             press=".onRefresh"/>
                     </HBox>
 
-                    <HBox
-                        alignItems="Center"
-                        class="vayvaACSH-heroMeta">
-                        <core:Icon
-                            src="sap-icon://history"
-                            class="vayvaACSH-heroIcon"/>
-                        <Text
-                            text="ADMINISTRATOR • SETTLEMENT AUDIT TRAIL"
-                            class="vayvaACSH-heroMetaText"/>
-                    </HBox>
+                   
                 </VBox>
 
                 <!-- HISTORY TABLE -->
                 <VBox class="vayvaACSH-tableSection">
 
-                    <HBox
-                        class="vayvaACSH-tableHeader"
-                        alignItems="Center"
-                        justifyContent="SpaceBetween"
-                        wrap="Wrap">
-
-                        <VBox>
-                            <Title
-                                text="Manager-to-Admin Settlement History"
-                                level="H2"
-                                class="vayvaACSH-sectionTitle"/>
-
-                            <Text
-                                text="Completed and recorded cash settlement transactions"
-                                class="vayvaACSH-sectionSubtitle"/>
-                        </VBox>
-
-                        <ObjectStatus
-                            text="Historical Records"
-                            state="Information"
-                            icon="sap-icon://database"
-                            class="vayvaACSH-historyBadge"/>
-                    </HBox>
+                    
 
                     <Table
                         id="historyTable"
@@ -96,27 +76,27 @@
                                 <Text text="SETTLEMENT NO"/>
                             </Column>
 
-                            <Column width="9rem">
+                            <Column width="4rem">
                                 <Text text="MANAGER ID"/>
                             </Column>
 
-                            <Column width="9rem" hAlign="End">
+                            <Column width="5rem" hAlign="End">
                                 <Text text="SUBMITTED"/>
                             </Column>
 
-                            <Column width="9rem" hAlign="End">
+                            <Column width="5rem" hAlign="End">
                                 <Text text="RECEIVED"/>
                             </Column>
 
-                            <Column width="9rem" hAlign="End">
+                            <Column width="5rem" hAlign="End">
                                 <Text text="DIFFERENCE"/>
                             </Column>
 
-                            <Column width="10rem">
+                            <Column width="5rem">
                                 <Text text="STATUS"/>
                             </Column>
 
-                            <Column width="12rem">
+                            <Column width="10rem">
                                 <Text text="CONFIRMED AT"/>
                             </Column>
 
@@ -163,7 +143,7 @@
                                         class="vayvaACSH-status"/>
 
                                     <Text
-                                        text="{history>confirmed_at}"
+                                        text="{ path: 'history>confirmed_at', formatter: '.formatter.formatDateTime'}"
                                         class="vayvaACSH-date"/>
 
                                     <Button
@@ -178,45 +158,10 @@
                         </items>
                     </Table>
 
-                    <HBox
-                        class="vayvaACSH-tableFooter"
-                        alignItems="Center"
-                        justifyContent="SpaceBetween"
-                        wrap="Wrap">
-
-                        <HBox alignItems="Center">
-                            <core:Icon
-                                src="sap-icon://shield"
-                                class="vayvaACSH-footerIcon"/>
-                            <Text
-                                text="Settlement history is maintained for financial verification."
-                                class="vayvaACSH-footerNote"/>
-                        </HBox>
-
-                        <Text
-                            text="VAYVA FINANCE"
-                            class="vayvaACSH-footerBrand"/>
-                    </HBox>
+                    
                 </VBox>
 
-                <!-- BRAND FOOTER -->
-                <VBox visible="false"
-                    class="vayvaACSH-brandFooter"
-                    alignItems="Center">
-
-                    <Text
-                        text="DEVELOPED &amp; MAINTAINED BY"
-                        class="vayvaACSH-brandCaption"/>
-
-                    <Title
-                        text="VAYVA"
-                        level="H2"
-                        class="vayvaACSH-brandName"/>
-
-                    <Text
-                        text="Crafting Digital Experiences"
-                        class="vayvaACSH-brandTagline"/>
-                </VBox>
+                
 
             </VBox>
         </content>

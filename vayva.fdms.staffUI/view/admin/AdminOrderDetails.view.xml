@@ -135,7 +135,8 @@
 
                                         <VBox class="vayvaAOD-infoItem">
                                             <Label text="Order Date" class="vayvaAOD-label"/>
-                                            <Text text="{order>/order/order_date}" class="vayvaAOD-value"/>
+                                            <Text text="{ path: 'order>/order/order_date', formatter: '.formatter.formatDateTime'}" class="vayvaAOD-value"/>
+                                           
                                         </VBox>
 
                                         <VBox class="vayvaAOD-infoItem">
@@ -146,48 +147,191 @@
                                     </l:Grid>
                                 </Panel>
 
-                                <Panel
-                                    headerText="Delivery Address"
-                                    class="vayvaAOD-panel">
+                                
+<Panel
+    headerText="Delivery Address"
+    class="vayvaAOD-panel"
+    visible="{= !!(${order>/order/address_line1} || ${order>/order/address_snapshot}) }">
 
-                                    <VBox class="vayvaAOD-addressContent">
+    <VBox class="vayvaAOD-addressContent">
 
-                                        <Text
-                                            text="{order>/order/address_snapshot}"
-                                            wrapping="true"
-                                            class="vayvaAOD-addressMain"/>
+        <!-- ADDRESS TYPE AND CONTACT -->
+        <HBox
+            alignItems="Center"
+            justifyContent="SpaceBetween"
+            wrap="Wrap"
+            class="vayvaAOD-addressTop">
 
-                                        <Text text="{order>/order/address_line1}" class="vayvaAOD-value" wrapping="true"/>
-                                        <Text text="{order>/order/address_line2}" class="vayvaAOD-value" wrapping="true"/>
-                                        <Text text="{order>/order/landmark}" class="vayvaAOD-value" wrapping="true"/>
+            <ObjectStatus
+                text="{order>/order/address_type}"
+                icon="sap-icon://home"
+                state="Information"
+                class="vayvaAOD-addressType"/>
 
-                                        <HBox wrap="Wrap" class="vayvaAOD-addressLocation">
-                                            <Text text="{order>/order/city}"/>
-                                            <Text text=", "/>
-                                            <Text text="{order>/order/state}"/>
-                                            <Text text=", "/>
-                                            <Text text="{order>/order/country}"/>
-                                            <Text text=" - "/>
-                                            <Text text="{order>/order/pincode}"/>
-                                        </HBox>
+            <Text
+                text="{order>/order/contact_name}"
+                class="vayvaAOD-addressContact"/>
 
-                                        <Link
-                                            text="Open Google Maps Location"
-                                            href="{order>/order/map_location_url}"
-                                            target="_blank"
-                                            visible="{= !!${order>/order/map_location_url} }"
-                                            class="vayvaAOD-mapLink"/>
+        </HBox>
 
-                                        <VBox class="vayvaAOD-instructionBox">
-                                            <Label text="Delivery Instructions" class="vayvaAOD-label"/>
-                                            <Text
-                                                text="{order>/order/delivery_instructions}"
-                                                wrapping="true"
-                                                class="vayvaAOD-value"/>
-                                        </VBox>
+        <!-- CUSTOMER DETAILS -->
+        <VBox class="vayvaAOD-addressBlock">
 
-                                    </VBox>
-                                </Panel>
+            <Label
+                text="CONTACT INFORMATION"
+                class="vayvaAOD-addressHeading"/>
+
+            <HBox
+                alignItems="Center"
+                wrap="Wrap"
+                class="vayvaAOD-addressContactRow">
+
+                <core:Icon
+                    src="sap-icon://call"
+                    class="vayvaAOD-addressIcon"/>
+
+                <Text
+                    text="{order>/order/contact_mobile}"
+                    class="vayvaAOD-addressMain"/>
+
+            </HBox>
+
+            <HBox
+                alignItems="Center"
+                wrap="Wrap"
+                class="vayvaAOD-addressContactRow"
+                visible="{= !!${order>/order/alternative_mobile} }">
+
+                <core:Icon
+                    src="sap-icon://iphone"
+                    class="vayvaAOD-addressIcon"/>
+
+                <Text
+                    text="{order>/order/alternative_mobile}"
+                    class="vayvaAOD-value"/>
+
+                <Text
+                    text="(Alternative)"
+                    class="vayvaAOD-cellMuted"/>
+
+            </HBox>
+
+        </VBox>
+
+        <!-- FULL ADDRESS -->
+        <VBox class="vayvaAOD-addressBlock">
+
+            <Label
+                text="DELIVERY ADDRESS"
+                class="vayvaAOD-addressHeading"/>
+
+            <Text
+                text="{order>/order/first_name}"
+                class="vayvaAOD-value"
+                visible="{= !!${order>/order/first_name} }"/>
+
+            <Text
+                text="{order>/order/address_line1}"
+                wrapping="true"
+                class="vayvaAOD-addressMain"
+                visible="{= !!${order>/order/address_line1} }"/>
+
+            <Text
+                text="{order>/order/address_line2}"
+                wrapping="true"
+                class="vayvaAOD-value"
+                visible="{= !!${order>/order/address_line2} }"/>
+
+            <Text
+                text="{= 'Landmark: ' + ${order>/order/landmark} }"
+                wrapping="true"
+                class="vayvaAOD-value"
+                visible="{= !!${order>/order/landmark} }"/>
+
+            <Text
+                text="{= ${order>/order/city} + ', ' + ${order>/order/state} + ', ' + ${order>/order/country} }"
+                wrapping="true"
+                class="vayvaAOD-addressMain"
+                visible="{= !!${order>/order/city} || !!${order>/order/state} || !!${order>/order/country} }"/>
+
+            <Text
+                text="{= 'PIN Code: ' + ${order>/order/pincode} }"
+                class="vayvaAOD-value"
+                visible="{= !!${order>/order/pincode} }"/>
+
+        </VBox>
+
+        <!-- LOCATION COORDINATES -->
+        <VBox
+            class="vayvaAOD-addressBlock"
+            visible="{= !!${order>/order/latitude} &amp;&amp; !!${order>/order/longitude} }">
+
+            <Label
+                text="GEO LOCATION"
+                class="vayvaAOD-addressHeading"/>
+
+            <HBox
+                alignItems="Center"
+                wrap="Wrap"
+                class="vayvaAOD-coordinateRow">
+
+                <core:Icon
+                    src="sap-icon://map"
+                    class="vayvaAOD-addressIcon"/>
+
+                <Text
+                    text="{= 'Latitude: ' + ${order>/order/latitude} }"
+                    class="vayvaAOD-value"/>
+
+                <Text
+                    text="{= 'Longitude: ' + ${order>/order/longitude} }"
+                    class="vayvaAOD-value"/>
+
+            </HBox>
+
+            <Text
+                text="{= 'Accuracy: ' + ${order>/order/location_accuracy_meters} + ' metres' }"
+                class="vayvaAOD-cellMuted"
+                visible="{= !!${order>/order/location_accuracy_meters} }"/>
+
+            <Text
+                text="{= 'Source: ' + ${order>/order/location_source} }"
+                class="vayvaAOD-cellMuted"
+                visible="{= !!${order>/order/location_source} }"/>
+
+            <Text
+                text="{= 'Captured: ' + ${order>/order/location_captured_at} }"
+                class="vayvaAOD-cellMuted"
+                visible="{= !!${order>/order/location_captured_at} }"/>
+
+            <Link
+                text="Open Google Maps Location"
+                href="{order>/order/map_location_url}"
+                target="_blank"
+                visible="{= !!${order>/order/map_location_url} }"
+                class="vayvaAOD-mapLink"/>
+
+        </VBox>
+
+        <!-- DELIVERY INSTRUCTIONS -->
+        <VBox
+            class="vayvaAOD-instructionBox"
+            visible="{= !!${order>/order/delivery_instructions} }">
+
+            <Label
+                text="DELIVERY INSTRUCTIONS"
+                class="vayvaAOD-addressHeading"/>
+
+            <Text
+                text="{order>/order/delivery_instructions}"
+                wrapping="true"
+                class="vayvaAOD-value"/>
+
+        </VBox>
+
+    </VBox>
+</Panel>
+
 
                                 <Panel
                                     headerText="Order Amount Breakdown"
@@ -273,7 +417,7 @@
                                                         <Text text="{order>assignedByMobile}" class="vayvaAOD-cellMuted"/>
                                                     </VBox>
                                                     <ObjectStatus text="{order>assignment_status}" class="vayvaAOD-cellStatus"/>
-                                                    <Text text="{order>assigned_at}" class="vayvaAOD-cellMuted"/>
+                                                    <Text text="{ path: 'order>assigned_at', formatter: '.formatter.formatDateTime'}" class="vayvaAOD-cellMuted"/>
                                                 </cells>
                                             </ColumnListItem>
                                         </items>
@@ -302,7 +446,7 @@
                                                     <ObjectStatus text="{order>event_type}" class="vayvaAOD-cellStatus"/>
                                                     <Text text="{order>deliveryPersonName}" class="vayvaAOD-cellText"/>
                                                     <Text text="{order>remarks}" wrapping="true" class="vayvaAOD-cellText"/>
-                                                    <Text text="{order>event_time}" class="vayvaAOD-cellMuted"/>
+                                                    <Text text="{ path: 'order>event_time', formatter: '.formatter.formatDateTime'}" class="vayvaAOD-cellMuted"/>
                                                 </cells>
                                             </ColumnListItem>
                                         </items>
@@ -413,7 +557,7 @@
                                                     <Text text="{order>gateway_payment_id}" class="vayvaAOD-cellMuted"/>
                                                     <Text text="{order>recorded_by_name}" class="vayvaAOD-cellText"/>
                                                     <Text text="{order>remarks}" wrapping="true" class="vayvaAOD-cellText"/>
-                                                    <Text text="{order>initiated_at}" class="vayvaAOD-cellMuted"/>
+                                                    <Text text="{ path: 'order>initiated_at', formatter: '.formatter.formatDateTime'}" class="vayvaAOD-cellMuted"/>
                                                 </cells>
                                             </ColumnListItem>
                                         </items>
@@ -608,7 +752,7 @@
                                                     <ObjectStatus text="{order>new_status}" class="vayvaAOD-cellStatus"/>
                                                     <Text text="{order>changedByName}" class="vayvaAOD-cellText"/>
                                                     <Text text="{order>remarks}" wrapping="true" class="vayvaAOD-cellText"/>
-                                                    <Text text="{order>created_at}" class="vayvaAOD-cellMuted"/>
+                                                    <Text text="{ path: 'order>created_at', formatter: '.formatter.formatDateTime'}" class="vayvaAOD-cellMuted"/>
                                                 </cells>
                                             </ColumnListItem>
                                         </items>

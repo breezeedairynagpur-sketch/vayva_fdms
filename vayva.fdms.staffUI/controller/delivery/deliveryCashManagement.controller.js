@@ -5,19 +5,21 @@ sap.ui.define([
     "sap/ui/model/json/JSONModel",
     "sap/m/MessageBox",
     "sap/m/MessageToast",
-    'sap/ui/core/BusyIndicator'
-], function (BaseController, Controller, JSONModel, MessageBox, MessageToast, BusyIndicator) {
+    'sap/ui/core/BusyIndicator',
+    "./formatter/formatter"
+], function (BaseController, Controller, JSONModel, MessageBox, MessageToast, BusyIndicator,formatter) {
     "use strict";
 
     return BaseController.extend(
         "vayvaFDMSStaffUI.controller.delivery.deliveryCashManagement",
         {
+            formatter:formatter,
             onInit: function () {
                 this._selectedIds = [];
 
                 var oModel = new JSONModel({
                     items: [],
-                    view: "available",
+                    view: "all",
                     availableTotal: "0.00",
                     pendingTotal: "0.00",
                     settledTotal: "0.00",
@@ -28,7 +30,7 @@ sap.ui.define([
 
                 this.getView().setModel(oModel, "cash");
 
-                this._loadCollections("available");
+                this._loadCollections("all");
                 let bLoggedIn = this.setUpdateLoginUIFlag();
                 if (!bLoggedIn) {
                     this.getOwnerComponent().getRouter().navTo("home");
@@ -226,12 +228,13 @@ sap.ui.define([
                     MessageBox.error("Invalid selected amount");
                     return;
                 }
-
+                BusyIndicator.show(1)
                 try {
                     var managers = await this._api(
                         "/api/manage-order-cash/users/role/manager" +
                         this._getIdentityQuery()
                     );
+                    BusyIndicator.hide(1)
 
                     if (!managers || !managers.length) {
                         MessageBox.error(
@@ -249,75 +252,139 @@ sap.ui.define([
                 }
             },
 
-            _openManagerDialog: function (managers, amount) {
-                var that = this;
 
-                var oSelect = new sap.m.Select({
-                    width: "100%",
-                    items: managers.map(function (manager) {
-                        return new sap.ui.core.Item({
-                            key: manager.id,
-                            text: manager.full_name
-                        });
-                    })
-                });
+_openManagerDialog: function (managers, amount) {
+    var that = this;
 
-                var oDialog = new sap.m.Dialog({
-                    title: "Cash Handover",
-                    content: [
-                        new sap.m.VBox({
-                            width: "100%",
-                            items: [
-                                new sap.m.Label({
-                                    text: "Cash Amount"
-                                }),
-                                new sap.m.ObjectNumber({
-                                    number: amount.toFixed(2),
-                                    unit: "₹"
-                                }),
-                                new sap.m.Label({
-                                    text: "Manager"
-                                }),
-                                oSelect
-                            ]
-                        }).addStyleClass("sapUiSmallMargin")
-                    ],
-                    beginButton: new sap.m.Button({
-                        text: "Submit",
-                        type: "Emphasized",
-                        press: async function () {
-                            var managerId = oSelect.getSelectedKey();
+    var oSelect = new sap.m.Select({
+        width: "100%",
+        selectedKey: "",
+        forceSelection: false,
+        items: (Array.isArray(managers) ? managers : []).map(function (manager) {
+            return new sap.ui.core.Item({
+                key: String(manager.id),
+                text: manager.full_name
+            });
+        })
+    }).addStyleClass("vayvaHandoverSelect");
 
-                            if (!managerId) {
-                                MessageBox.error(
-                                    "Select a manager"
-                                );
-                                return;
-                            }
+    var oDialog = new sap.m.Dialog({
+        title: "Cash Handover",
+        contentWidth: "430px",
+        resizable: false,
+        draggable: true,
+        stretchOnPhone: true,
 
-                            oDialog.close();
+        content: [
+            new sap.m.VBox({
+                width: "100%",
+                items: [
 
-                            await that._createSettlement(
-                                managerId,
-                                amount
-                            );
-                        }
-                    }),
-                    endButton: new sap.m.Button({
-                        text: "Cancel",
-                        press: function () {
-                            oDialog.close();
-                        }
-                    }),
-                    afterClose: function () {
-                        oDialog.destroy();
-                    }
-                });
+                    new sap.m.HBox({
+                        alignItems: "Center",
+                        items: [
+                            new sap.ui.core.Icon({
+                                src: "sap-icon://wallet",
+                                size: "1.8rem"
+                            }).addStyleClass("vayvaHandoverHeroIcon"),
 
-                oDialog.open();
-            },
+                            new sap.m.VBox({
+                                items: [
+                                    new sap.m.Title({
+                                        text: "Manager Cash Settlement",
+                                        level: "H3"
+                                    }).addStyleClass("vayvaHandoverHeroTitle"),
+
+                                    new sap.m.Text({
+                                        text: "Transfer collected COD cash to your manager"
+                                    }).addStyleClass("vayvaHandoverHeroSubtitle")
+                                ]
+                            })
+                        ]
+                    }).addStyleClass("vayvaHandoverHero"),
+
+                    new sap.m.VBox({
+                        items: [
+                            new sap.m.Label({
+                                text: "TOTAL CASH TO HAND OVER"
+                            }).addStyleClass("vayvaHandoverLabel"),
+
+                            new sap.m.ObjectNumber({
+                                number: Number(amount || 0).toFixed(2),
+                                unit: "₹",
+                                emphasized: true
+                            }).addStyleClass("vayvaHandoverAmount"),
+
+                            new sap.m.Text({
+                                text: "Please verify the amount before submitting."
+                            }).addStyleClass("vayvaHandoverHint")
+                        ]
+                    }).addStyleClass("vayvaHandoverSummary"),
+
+                    new sap.m.VBox({
+                        items: [
+                            new sap.m.Label({
+                                text: "Select Receiving Manager"
+                            }).addStyleClass("vayvaHandoverFieldLabel"),
+
+                            oSelect,
+
+                            new sap.m.Text({
+                                text: "The selected manager will receive this cash settlement for confirmation."
+                            }).addStyleClass("vayvaHandoverInfo")
+                        ]
+                    }).addStyleClass("vayvaHandoverForm")
+                ]
+            }).addStyleClass("vayvaHandoverContent")
+        ],
+
+        beginButton: new sap.m.Button({
+            text: "Submit Cash Handover",
+            icon: "sap-icon://accept",
+            type: "Emphasized",
+
+            press: async function () {
+                var managerId = oSelect.getSelectedKey();
+
+                if (!managerId) {
+                    sap.m.MessageBox.error("Select a manager");
+                    return;
+                }
+
+                if (!Number.isFinite(Number(amount)) || Number(amount) <= 0) {
+                    sap.m.MessageBox.error("Invalid cash handover amount");
+                    return;
+                }
+
+                oDialog.close();
+
+                await that._createSettlement(
+                    managerId,
+                    amount
+                );
+            }
+        }).addStyleClass("vayvaHandoverSubmitButton"),
+
+        endButton: new sap.m.Button({
+            text: "Cancel",
+            press: function () {
+                oDialog.close();
+            }
+        }).addStyleClass("vayvaHandoverCancelButton"),
+
+        afterClose: function () {
+            oDialog.destroy();
+        }
+    }).addStyleClass("vayvaHandoverDialog");
+
+    oDialog.open();
+},
+
+
+          
 
             _createSettlement: async function (managerId, amount) {
+                BusyIndicator.show(1)
                 try {
                     var payload = {
                         settlementType: "delivery_to_manager",
@@ -334,6 +401,7 @@ sap.ui.define([
                             body: JSON.stringify(payload)
                         }
                     );
+                    BusyIndicator.hide(1)
 
                     MessageToast.show(
                         "Cash submitted to manager successfully"
@@ -350,6 +418,7 @@ sap.ui.define([
                     );
 
                 } catch (err) {
+                    BusyIndicator.hide(1)
                     MessageBox.error(err.message);
                 }
             },

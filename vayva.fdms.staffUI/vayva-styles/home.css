@@ -24,3 +24,48 @@
         height: 120px;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Mobile menu button */
+.vayvaMobileMenuButton {
+    display: none !important;
+}
+
+/* Desktop sidebar */
+.vayvaStaffSideNav {
+    transition: all 0.3s ease;
+}
+
+/* Mobile layout */
+@media (max-width: 767px) {
+
+    .vayvaMobileMenuButton {
+        display: inline-flex !important;
+        margin-right: 8px;
+    }
+
+    .vayvaStaffAppBrand {
+        display: none !important;
+    }
+
+    .vayvaStaffAppHeaderTitle {
+        font-size: 1rem !important;
+    }
+
+    .vayvaStaffSideNav {
+        max-width: 280px;
+    }
+
+}

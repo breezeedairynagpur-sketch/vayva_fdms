@@ -4,12 +4,13 @@ sap.ui.define([
     "sap/ui/model/json/JSONModel",
     "sap/m/MessageToast",
     "sap/m/MessageBox",
-     "vayvaFDMSStaffUI/model/formatter"
+    'sap/ui/core/BusyIndicator',
+      "./formatter/formatter"
 ], function (BaseController,
     Controller,
     JSONModel,
     MessageToast,
-    MessageBox,formatter
+    MessageBox,BusyIndicator,formatter
 ) {
     "use strict";
 
@@ -19,24 +20,31 @@ sap.ui.define([
             formatter:formatter,
             // Formatter Start
             
-_formatStatus: function (status) {
-   var mStates = {
-        order_placed: "Order Placed",
-        confirmed: "Confirmed",
-        processing: "Processing",
-        ready_for_dispatch: "Ready for Dispatch",
-        assigned: "Assigned",
-        accepted: "Accepted",
-        picked_up: "Picked Up",
-        shipped: "Shipped",
-        out_for_delivery: "Out for Delivery",
-        delivered: "Delivered",
-        cancelled: "Cancelled",
-        returned: "Returned"
-    };
-    return mStates[status] || status;
-		
-},
+_formatStatus: function (sStatus) {
+    var mStatus = {
+                order_placed: "Order Placed",
+                payment_pending: "Payment Pending",
+                payment_failed: "Payment Failed",
+                confirmed: "Confirmed",
+                rejected: "Rejected",
+                processing: "Processing",
+                ready_for_dispatch: "Ready for Dispatch",
+                assigned: "Assigned",
+                accepted: "Accepted",
+                picked_up: "Picked Up",
+                out_for_delivery: "Out for Delivery",
+                delivery_attempted: "Delivery Attempted",
+                rescheduled: "Rescheduled",
+                cancelled: "Cancelled",
+                refund_initiated: "Refund Initiated",
+                refunded: "Refunded"
+            };
+
+            return mStatus[sStatus] ||
+                sStatus.replace(/_/g, " ").replace(/\b\w/g, function (c) {
+                    return c.toUpperCase();
+                });
+        },
 _getStatusState: function (status) {
     var mStates = {
         order_placed: "Information",
@@ -77,7 +85,23 @@ _getStatusIcon: function (status) {
             // Formatter End
             onInit: function () {
 
-                this.getView().setModel(
+               
+
+                
+
+                let bLoggedIn = this.setUpdateLoginUIFlag();
+                if (!bLoggedIn) {
+                    this.getOwnerComponent().getRouter().navTo("home");
+                }
+                var oRouter = this.getOwnerComponent().getRouter();		
+                oRouter.getRoute("admin").attachPatternMatched(this._onRouteMatched, this);
+            },
+            _onRouteMatched:function(){
+                let bLoggedIn = this.setUpdateLoginUIFlag();
+                if (!bLoggedIn) {
+                    this.getOwnerComponent().getRouter().navTo("home");
+                }
+                 this.getView().setModel(
                     new JSONModel({
                         overview: {
                             totalUsers: 0,
@@ -95,21 +119,6 @@ _getStatusIcon: function (status) {
                 );
 
                 this.loadDashboard();
-
-                
-
-                let bLoggedIn = this.setUpdateLoginUIFlag();
-                if (!bLoggedIn) {
-                    this.getOwnerComponent().getRouter().navTo("home");
-                }
-                var oRouter = this.getOwnerComponent().getRouter();		
-                oRouter.getRoute("admin").attachPatternMatched(this._onRouteMatched, this);
-            },
-            _onRouteMatched:function(){
-                let bLoggedIn = this.setUpdateLoginUIFlag();
-                if (!bLoggedIn) {
-                    this.getOwnerComponent().getRouter().navTo("home");
-                }
             },
 
 
@@ -120,7 +129,7 @@ _getStatusIcon: function (status) {
             _request: async function (url, options) {
 
                 options = options || {};
-
+                BusyIndicator.show()
                 const response = await fetch(url, {
                     ...options,
                     headers: {
@@ -130,7 +139,7 @@ _getStatusIcon: function (status) {
                 });
 
                 const result = await response.json();
-
+                BusyIndicator.hide()
                 if (!response.ok || result.success === false) {
                     throw new Error(
                         result.message || "Request failed"
@@ -236,6 +245,9 @@ _getStatusIcon: function (status) {
                 MessageToast.show(
                     "Dashboard refreshed"
                 );
+            },
+            onViewAllActiveOrderes :function(){
+                    this.getOwnerComponent().getRouter().navTo("AdminViewOrders");
             }
 
         }

@@ -15,7 +15,7 @@
         <content>
             <VBox class="vayva-delivery-intel-content">
 
-                <!-- PROFILE HEADER -->
+                <!-- PROFILE HEADER --> 
                 <VBox class="vdi-profile-card">
                     <HBox
                         alignItems="Center"
@@ -50,13 +50,13 @@
                                     text="Mobile: {deliveryDetail>/profile/mobile}"
                                     class="vdi-profile-meta"/>
 
-                                <ObjectStatus
+                               
+                            </VBox>
+                        </HBox>
+ <ObjectStatus
                                     text="{deliveryDetail>/profile/status}"
                                     state="{deliveryDetail>/profile/statusState}"
                                     class="vdi-profile-status"/>
-                            </VBox>
-                        </HBox>
-
                         <Button
                             icon="sap-icon://refresh"
                             text="Refresh Data"
@@ -65,14 +65,7 @@
                             class="vdi-refresh-button"/>
                     </HBox>
 
-                    <HBox
-                        alignItems="Center"
-                        class="vdi-profile-footer"
-                        wrap="Wrap">
-
-                        <Text text="VAYVA DELIVERY OPERATIONS"/>
-                        <Text text="Performance &amp; Cash Collection Overview"/>
-                    </HBox>
+                    
                 </VBox>
 
                 <!-- PERFORMANCE -->
@@ -92,7 +85,7 @@
                     </HBox>
 
                     <l:Grid
-                        defaultSpan="XL4 L4 M6 S12"
+                       defaultSpan="XL2 L2 M4 S12"
                         class="vdi-kpi-grid">
 
                         <VBox class="vdi-kpi-card vdi-kpi-navy">
@@ -167,7 +160,7 @@
                     </HBox>
 
                     <l:Grid
-                        defaultSpan="XL4 L4 M6 S12"
+                         defaultSpan="XL2 L2 M4 S12"
                         class="vdi-kpi-grid">
 
                         <VBox class="vdi-cod-card vdi-cod-total">

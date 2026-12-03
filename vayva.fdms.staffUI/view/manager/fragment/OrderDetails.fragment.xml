@@ -126,7 +126,7 @@
 
                             <Label text="Select Delivery Person" required="true"/>
 
-                            <Select 
+                            <Select  id="idSelectManagerAssignselect"
                                 width="100%"
                                 selectedKey="{selectedOrder>/selectedAgentId}"
                                 items="{selectedOrder>/deliveryAgents}" >
@@ -236,7 +236,7 @@
                                             text="Select New Delivery Person"
                                             required="true"/>
 
-                                        <Select
+                                        <Select id="idSelectManagerRe_Assignselect"
                                             width="100%"
                                             selectedKey="{selectedOrder>/selectedAgentId}"
                                             items="{selectedOrder>/deliveryAgents}"

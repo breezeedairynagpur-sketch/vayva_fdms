@@ -11,12 +11,15 @@ sap.ui.define([
     "sap/m/Switch",
     "sap/m/Button",
     "sap/m/Text",
+    "sap/m/Title",
     "sap/m/TimePicker",
     "sap/m/Toolbar",
     "sap/ui/model/Filter",
     "sap/ui/model/FilterOperator",
     "sap/ui/core/HTML",
-    "sap/ui/core/routing/History"
+    "sap/ui/core/routing/History",
+    'sap/ui/core/BusyIndicator'
+
 ], function (
     BaseController,
     JSONModel,
@@ -29,13 +32,13 @@ sap.ui.define([
     Input,
     Switch,
     Button,
-    Text,
+    Text,Title,
     TimePicker,
     Toolbar,
     Filter,
     FilterOperator,
     HTML,
-    History
+    History, BusyIndicator
 ) {
     "use strict";
 
@@ -45,40 +48,40 @@ sap.ui.define([
             API: "/api/site-settings/admin",
 
             formatter: {
-    toBoolean: function (value) {
-        return value === true ||
-            value === 1 ||
-            value === "1" ||
-            value === "true";
-    },
+                toBoolean: function (value) {
+                    return value === true ||
+                        value === 1 ||
+                        value === "1" ||
+                        value === "true";
+                },
 
-    statusText: function (value) {
-        return (
-            value === true ||
-            value === 1 ||
-            value === "1" ||
-            value === "true"
-        ) ? "Active" : "Disabled";
-    },
+                statusText: function (value) {
+                    return (
+                        value === true ||
+                        value === 1 ||
+                        value === "1" ||
+                        value === "true"
+                    ) ? "Active" : "Disabled";
+                },
 
-    statusState: function (value) {
-        return (
-            value === true ||
-            value === 1 ||
-            value === "1" ||
-            value === "true"
-        ) ? "Success" : "Error";
-    },
+                statusState: function (value) {
+                    return (
+                        value === true ||
+                        value === 1 ||
+                        value === "1" ||
+                        value === "true"
+                    ) ? "Success" : "Error";
+                },
 
-    defaultText: function (value) {
-        return (
-            value === true ||
-            value === 1 ||
-            value === "1" ||
-            value === "true"
-        ) ? "Default" : "-";
-    }
-},
+                defaultText: function (value) {
+                    return (
+                        value === true ||
+                        value === 1 ||
+                        value === "1" ||
+                        value === "true"
+                    ) ? "Default" : "-";
+                }
+            },
 
             /* SESSION */
 
@@ -115,6 +118,20 @@ sap.ui.define([
                     return;
                 }
 
+                
+                let bLoggedIn = this.setUpdateLoginUIFlag();
+                if (!bLoggedIn) {
+                    this.getOwnerComponent().getRouter().navTo("home");
+                }
+                var oRouter = this.getOwnerComponent().getRouter();
+                oRouter.getRoute("SiteSettings").attachPatternMatched(this._onRouteMatched, this);
+            },
+            _onRouteMatched: function () {
+                let bLoggedIn = this.setUpdateLoginUIFlag();
+                if (!bLoggedIn) {
+                    this.getOwnerComponent().getRouter().navTo("home");
+                }
+
                 this.getView().setModel(
                     new JSONModel({}),
                     "settings"
@@ -131,18 +148,6 @@ sap.ui.define([
                 );
 
                 this._loadAll();
-            let bLoggedIn = this.setUpdateLoginUIFlag();
-                if (!bLoggedIn) {
-                    this.getOwnerComponent().getRouter().navTo("home");
-                }
-                var oRouter = this.getOwnerComponent().getRouter();		
-                oRouter.getRoute("SiteSettings").attachPatternMatched(this._onRouteMatched, this);
-            },
-            _onRouteMatched:function(){
-                let bLoggedIn = this.setUpdateLoginUIFlag();
-                if (!bLoggedIn) {
-                    this.getOwnerComponent().getRouter().navTo("home");
-                }
             },
 
             getSession: function () {
@@ -286,13 +291,16 @@ sap.ui.define([
             },
 
             _loadAll: async function () {
+                BusyIndicator.show(1)
                 try {
                     await Promise.all([
                         this._loadSettings(),
                         this._loadPincodes(),
                         this._loadStores()
                     ]);
+                    BusyIndicator.hide()
                 } catch (error) {
+                    BusyIndicator.hide()
                     MessageBox.error(error.message);
                 }
             },
@@ -359,9 +367,10 @@ sap.ui.define([
 
             /* SETTINGS */
 
-            onSettingsChanged: function () {},
+            onSettingsChanged: function () { },
 
             onSaveSettings: async function () {
+                BusyIndicator.show(1)
                 const data = Object.assign(
                     {},
                     this.getView()
@@ -401,8 +410,11 @@ sap.ui.define([
                         );
 
                     MessageToast.show("Settings saved successfully");
+
+                    BusyIndicator.hide()
                 } catch (error) {
                     MessageBox.error(error.message);
+                    BusyIndicator.hide()
                 }
             },
 
@@ -419,7 +431,7 @@ sap.ui.define([
                 this._openPincodeDialog(context.getObject());
             },
 
-            _openPincodeDialog: function (item) {
+            _openPincodeDialogBK: function (item) {
                 item = item || {};
 
                 const editing = !!item.id;
@@ -575,7 +587,242 @@ sap.ui.define([
                 dialog.open();
             },
 
+_openPincodeDialog: function (item) {
+    item = item || {};
+
+    const editing = !!item.id;
+
+    const fields = {
+        pincode: new Input({
+            value: item.pincode || "",
+            maxLength: 6,
+            width: "100%",
+            placeholder: "Enter 6-digit PIN code"
+        }),
+
+        area_name: new Input({
+            value: item.area_name || "",
+            width: "100%",
+            placeholder: "Enter area name"
+        }),
+
+        city: new Input({
+            value: item.city || "",
+            width: "100%",
+            placeholder: "Enter city"
+        }),
+
+        state: new Input({
+            value: item.state || "Tamil Nadu",
+            width: "100%"
+        }),
+
+        country: new Input({
+            value: item.country || "India",
+            width: "100%"
+        }),
+
+        estimated_delivery_days: new Input({
+            type: "Number",
+            value: String(item.estimated_delivery_days || 1),
+            width: "100%",
+            placeholder: "Delivery days"
+        }),
+
+        delivery_note: new Input({
+            value: item.delivery_note || "",
+            width: "100%",
+            placeholder: "Optional delivery instructions"
+        }),
+
+        delivery_available: new Switch({
+            state: item.delivery_available !== false &&
+                item.delivery_available !== 0 &&
+                item.delivery_available !== "0"
+        })
+    };
+
+    Object.keys(fields).forEach(function (key) {
+        fields[key].addStyleClass("vayvaPincodeField");
+    });
+
+    const createField = function (label, control) {
+        return new VBox({
+            width: "100%",
+            items: [
+                new Label({
+                    text: label
+                }).addStyleClass("vayvaPincodeFieldLabel"),
+                control
+            ]
+        }).addStyleClass("vayvaPincodeFieldGroup");
+    };
+
+    const content = new VBox({
+        width: "100%",
+        items: [
+
+            new HBox({
+                alignItems: "Center",
+                items: [
+                    new sap.ui.core.Icon({
+                        src: "sap-icon://map",
+                        size: "1.8rem"
+                    }).addStyleClass("vayvaPincodeHeroIcon"),
+
+                    new VBox({
+                        items: [
+                            new Title({
+                                text: editing
+                                    ? "Update Delivery PIN Code"
+                                    : "Register Delivery PIN Code",
+                                level: "H3"
+                            }).addStyleClass("vayvaPincodeHeroTitle"),
+
+                            new Text({
+                                text: "Manage delivery coverage for your customers"
+                            }).addStyleClass("vayvaPincodeHeroSubtitle")
+                        ]
+                    })
+                ]
+            }).addStyleClass("vayvaPincodeHero"),
+
+            new VBox({
+                width: "100%",
+                items: [
+                    createField("PIN Code *", fields.pincode),
+                    createField("Area Name", fields.area_name),
+                    createField("City *", fields.city),
+                    createField("State", fields.state),
+                    createField("Country", fields.country),
+                    createField(
+                        "Estimated Delivery Days",
+                        fields.estimated_delivery_days
+                    ),
+                    createField("Delivery Note", fields.delivery_note),
+
+                    new HBox({
+                        width: "100%",
+                        alignItems: "Center",
+                        justifyContent: "SpaceBetween",
+                        items: [
+                            new VBox({
+                                items: [
+                                    new Label({
+                                        text: "Delivery Available"
+                                    }).addStyleClass("vayvaPincodeFieldLabel"),
+
+                                    new Text({
+                                        text: "Enable or disable delivery for this PIN code"
+                                    }).addStyleClass("vayvaPincodeHelp")
+                                ]
+                            }),
+
+                            fields.delivery_available
+                        ]
+                    }).addStyleClass("vayvaPincodeAvailability")
+                ]
+            }).addStyleClass("vayvaPincodeForm")
+        ]
+    }).addStyleClass("vayvaPincodeContent");
+
+    const dialog = new Dialog({
+        title: editing ? "Edit PIN Code" : "Add PIN Code",
+        contentWidth: "480px",
+        resizable: false,
+        draggable: true,
+        stretchOnPhone: true,
+
+        content: [content],
+
+        beginButton: new Button({
+            text: editing ? "Save Changes" : "Add PIN Code",
+            icon: "sap-icon://accept",
+            type: "Emphasized",
+
+            press: async function () {
+                const data = {
+                    pincode: fields.pincode.getValue().trim(),
+                    area_name: fields.area_name.getValue().trim(),
+                    city: fields.city.getValue().trim(),
+                    state: fields.state.getValue().trim(),
+                    country: fields.country.getValue().trim(),
+                    estimated_delivery_days: Number(
+                        fields.estimated_delivery_days.getValue()
+                    ),
+                    delivery_note: fields.delivery_note.getValue().trim(),
+                    delivery_available:
+                        fields.delivery_available.getState()
+                };
+
+                if (!/^\d{6}$/.test(data.pincode)) {
+                    MessageBox.error(
+                        "PIN code must be exactly 6 digits"
+                    );
+                    return;
+                }
+
+                if (!data.city) {
+                    MessageBox.error("City is required");
+                    return;
+                }
+
+                if (
+                    !Number.isInteger(data.estimated_delivery_days) ||
+                    data.estimated_delivery_days < 1
+                ) {
+                    MessageBox.error(
+                        "Estimated delivery days must be at least 1"
+                    );
+                    return;
+                }
+
+                try {
+                    const url = editing
+                        ? this.API + "/pincodes/" + item.id
+                        : this.API + "/pincodes";
+
+                    await this._request(url, {
+                        method: editing ? "PUT" : "POST",
+                        body: data
+                    });
+
+                    dialog.close();
+
+                    await this._loadPincodes();
+
+                    MessageToast.show(
+                        editing
+                            ? "PIN code updated"
+                            : "PIN code added"
+                    );
+
+                } catch (error) {
+                    MessageBox.error(error.message);
+                }
+            }.bind(this)
+        }).addStyleClass("vayvaPincodeSaveButton"),
+
+        endButton: new Button({
+            text: "Cancel",
+            press: function () {
+                dialog.close();
+            }
+        }).addStyleClass("vayvaPincodeCancelButton"),
+
+        afterClose: function () {
+            dialog.destroy();
+        }
+    }).addStyleClass("vayvaPincodeDialog");
+
+    this.getView().addDependent(dialog);
+    dialog.open();
+},
+
+
             onTogglePincodeStatus: async function (event) {
+
+                BusyIndicator.show()
                 const item = event.getSource()
                     .getBindingContext("pincodes")
                     .getObject();
@@ -594,8 +841,10 @@ sap.ui.define([
                     await this._loadPincodes();
 
                     MessageToast.show("PIN code status updated");
+                    BusyIndicator.hide()
                 } catch (error) {
                     MessageBox.error(error.message);
+                    BusyIndicator.hide()
                 }
             },
 
@@ -604,6 +853,7 @@ sap.ui.define([
                     .getBindingContext("pincodes")
                     .getObject();
 
+
                 MessageBox.confirm(
                     "Delete PIN code " + item.pincode + "?",
                     {
@@ -611,7 +861,7 @@ sap.ui.define([
                             if (action !== MessageBox.Action.OK) {
                                 return;
                             }
-
+                            BusyIndicator.show()
                             try {
                                 await this._request(
                                     this.API + "/pincodes/" + item.id,
@@ -621,8 +871,10 @@ sap.ui.define([
                                 await this._loadPincodes();
 
                                 MessageToast.show("PIN code deleted");
+                                BusyIndicator.hide()
                             } catch (error) {
                                 MessageBox.error(error.message);
+                                BusyIndicator.hide()
                             }
                         }.bind(this)
                     }
@@ -674,7 +926,518 @@ sap.ui.define([
                 this._openStoreDialog(item);
             },
 
-            _openStoreDialog: function (item) {
+_openStoreDialog: function (item) {
+    item = item || {};
+
+    const editing = !!item.id;
+
+    const fields = {
+        store_name: new Input({
+            value: item.store_name || "",
+            width: "100%",
+            placeholder: "Enter store name"
+        }),
+
+        store_code: new Input({
+            value: item.store_code || "",
+            width: "100%",
+            placeholder: "Enter unique store code"
+        }),
+
+        contact_phone: new Input({
+            value: item.contact_phone || "",
+            width: "100%",
+            placeholder: "Contact phone"
+        }),
+
+        contact_email: new Input({
+            value: item.contact_email || "",
+            width: "100%",
+            placeholder: "Contact email"
+        }),
+
+        address_line1: new Input({
+            value: item.address_line1 || "",
+            width: "100%",
+            placeholder: "Street address"
+        }),
+
+        address_line2: new Input({
+            value: item.address_line2 || "",
+            width: "100%",
+            placeholder: "Additional address details"
+        }),
+
+        landmark: new Input({
+            value: item.landmark || "",
+            width: "100%",
+            placeholder: "Nearby landmark"
+        }),
+
+        city: new Input({
+            value: item.city || "",
+            width: "100%"
+        }),
+
+        state: new Input({
+            value: item.state || "",
+            width: "100%"
+        }),
+
+        pincode: new Input({
+            value: item.pincode || "",
+            maxLength: 6,
+            width: "100%",
+            placeholder: "6-digit PIN code"
+        }),
+
+        country: new Input({
+            value: item.country || "India",
+            width: "100%"
+        }),
+
+        latitude: new Input({
+            value: item.latitude != null ? String(item.latitude) : "",
+            placeholder: "Latitude",
+            width: "100%"
+        }),
+
+        longitude: new Input({
+            value: item.longitude != null ? String(item.longitude) : "",
+            placeholder: "Longitude",
+            width: "100%"
+        }),
+
+        opening_time: new TimePicker({
+            value: item.opening_time || "09:00:00",
+            valueFormat: "HH:mm:ss",
+            displayFormat: "HH:mm:ss",
+            width: "100%"
+        }),
+
+        closing_time: new TimePicker({
+            value: item.closing_time || "22:00:00",
+            valueFormat: "HH:mm:ss",
+            displayFormat: "HH:mm:ss",
+            width: "100%"
+        }),
+
+        notes: new Input({
+            value: item.notes || "",
+            width: "100%",
+            placeholder: "Additional store notes"
+        }),
+
+        is_default: new Switch({
+            state: item.is_default === true ||
+                item.is_default === 1 ||
+                item.is_default === "1"
+        }),
+
+        is_active: new Switch({
+            state: item.is_active !== false &&
+                item.is_active !== 0 &&
+                item.is_active !== "0"
+        })
+    };
+
+    Object.keys(fields).forEach(function (key) {
+        fields[key].addStyleClass("vayvaStoreField");
+    });
+
+    const createField = function (label, control) {
+        return new VBox({
+            width: "100%",
+            items: [
+                new Label({
+                    text: label
+                }).addStyleClass("vayvaStoreFieldLabel"),
+
+                control
+            ]
+        }).addStyleClass("vayvaStoreFieldGroup");
+    };
+
+    const createSection = function (icon, title, description, items) {
+        return new VBox({
+            width: "100%",
+            items: [
+                new HBox({
+                    alignItems: "Center",
+                    items: [
+                        new sap.ui.core.Icon({
+                            src: icon,
+                            size: "1.15rem"
+                        }).addStyleClass("vayvaStoreSectionIcon"),
+
+                        new VBox({
+                            items: [
+                                new Title({
+                                    text: title,
+                                    level: "H4"
+                                }).addStyleClass("vayvaStoreSectionTitle"),
+
+                                new Text({
+                                    text: description
+                                }).addStyleClass("vayvaStoreSectionSubtitle")
+                            ]
+                        })
+                    ]
+                }).addStyleClass("vayvaStoreSectionHeader"),
+
+                ...items
+            ]
+        }).addStyleClass("vayvaStoreSection");
+    };
+
+    const mapButton = new Button({
+        text: "Select Store on Map",
+        icon: "sap-icon://map",
+        type: "Emphasized",
+        width: "100%",
+
+        press: function () {
+            this._openStoreMap(
+                fields.latitude,
+                fields.longitude
+            );
+        }.bind(this)
+    }).addStyleClass("vayvaStoreMapButton");
+
+    const coordinateBox = new VBox({
+        width: "100%",
+        items: [
+            new HBox({
+                width: "100%",
+                wrap: "Wrap",
+                items: [
+                    new VBox({
+                        width: "49%",
+                        items: [
+                            createField("Latitude", fields.latitude)
+                        ]
+                    }),
+
+                    new VBox({
+                        width: "49%",
+                        items: [
+                            createField("Longitude", fields.longitude)
+                        ]
+                    })
+                ]
+            }).addStyleClass("vayvaStoreCoordinateRow"),
+
+            mapButton,
+
+            new Text({
+                text: "Select the store location on the map or enter coordinates manually."
+            }).addStyleClass("vayvaStoreHelp")
+        ]
+    }).addStyleClass("vayvaStoreCoordinateBox");
+
+    const settingsBox = new VBox({
+        width: "100%",
+        items: [
+            new HBox({
+                width: "100%",
+                alignItems: "Center",
+                justifyContent: "SpaceBetween",
+                items: [
+                    new VBox({
+                        items: [
+                            new Label({
+                                text: "Default Store"
+                            }).addStyleClass("vayvaStoreSettingTitle"),
+
+                            new Text({
+                                text: "Set this as the default store"
+                            }).addStyleClass("vayvaStoreHelp")
+                        ]
+                    }),
+
+                    fields.is_default
+                ]
+            }).addStyleClass("vayvaStoreSettingRow"),
+
+            new HBox({
+                width: "100%",
+                alignItems: "Center",
+                justifyContent: "SpaceBetween",
+                items: [
+                    new VBox({
+                        items: [
+                            new Label({
+                                text: "Store Active"
+                            }).addStyleClass("vayvaStoreSettingTitle"),
+
+                            new Text({
+                                text: "Allow this store to operate"
+                            }).addStyleClass("vayvaStoreHelp")
+                        ]
+                    }),
+
+                    fields.is_active
+                ]
+            }).addStyleClass("vayvaStoreSettingRow")
+        ]
+    }).addStyleClass("vayvaStoreSettingsBox");
+
+    const content = new VBox({
+        width: "100%",
+        items: [
+
+            new HBox({
+                alignItems: "Center",
+                items: [
+                    new sap.ui.core.Icon({
+                        src: "sap-icon://shop",
+                        size: "1.8rem"
+                    }).addStyleClass("vayvaStoreHeroIcon"),
+
+                    new VBox({
+                        items: [
+                            new Title({
+                                text: editing
+                                    ? "Update Store Information"
+                                    : "Register New Store",
+                                level: "H3"
+                            }).addStyleClass("vayvaStoreHeroTitle"),
+
+                            new Text({
+                                text: "Manage your store profile, location and operating settings"
+                            }).addStyleClass("vayvaStoreHeroSubtitle")
+                        ]
+                    })
+                ]
+            }).addStyleClass("vayvaStoreHero"),
+
+            createSection(
+                "sap-icon://shop",
+                "Store Identity",
+                "Basic store identification details",
+                [
+                    createField("Store Name *", fields.store_name),
+                    createField("Store Code *", fields.store_code)
+                ]
+            ),
+
+            createSection(
+                "sap-icon://address-book",
+                "Contact Information",
+                "Store contact details",
+                [
+                    createField("Contact Phone", fields.contact_phone),
+                    createField("Contact Email", fields.contact_email)
+                ]
+            ),
+
+            createSection(
+                "sap-icon://map",
+                "Store Address",
+                "Registered physical store address",
+                [
+                    createField("Address Line 1 *", fields.address_line1),
+                    createField("Address Line 2", fields.address_line2),
+                    createField("Landmark", fields.landmark),
+                    createField("City *", fields.city),
+                    createField("State *", fields.state),
+                    createField("PIN Code *", fields.pincode),
+                    createField("Country", fields.country)
+                ]
+            ),
+
+            createSection(
+                "sap-icon://map-2",
+                "Store Location",
+                "Geographical coordinates for navigation",
+                [
+                    coordinateBox
+                ]
+            ),
+
+            createSection(
+                "sap-icon://time",
+                "Operating Hours",
+                "Set the store's daily opening and closing times",
+                [
+                    createField("Opening Time", fields.opening_time),
+                    createField("Closing Time", fields.closing_time)
+                ]
+            ),
+
+            createSection(
+                "sap-icon://notes",
+                "Additional Information",
+                "Internal store notes",
+                [
+                    createField("Notes", fields.notes)
+                ]
+            ),
+
+            createSection(
+                "sap-icon://action-settings",
+                "Store Settings",
+                "Configure store availability and priority",
+                [
+                    settingsBox
+                ]
+            )
+        ]
+    }).addStyleClass("vayvaStoreContent");
+
+    const dialog = new Dialog({
+        title: editing ? "Edit Store" : "Add Store",
+        contentWidth: "620px",
+        contentHeight: "80%",
+        resizable: true,
+        draggable: true,
+        stretchOnPhone: true,
+
+        content: [content],
+
+        beginButton: new Button({
+            text: editing ? "Save Changes" : "Create Store",
+            icon: "sap-icon://accept",
+            type: "Emphasized",
+
+            press: async function () {
+                const latitudeValue =
+                    fields.latitude.getValue().trim();
+
+                const longitudeValue =
+                    fields.longitude.getValue().trim();
+
+                const data = {
+                    store_name: fields.store_name.getValue().trim(),
+                    store_code: fields.store_code.getValue().trim(),
+                    contact_phone: fields.contact_phone.getValue().trim(),
+                    contact_email: fields.contact_email.getValue().trim(),
+                    address_line1: fields.address_line1.getValue().trim(),
+                    address_line2: fields.address_line2.getValue().trim(),
+                    landmark: fields.landmark.getValue().trim(),
+                    city: fields.city.getValue().trim(),
+                    state: fields.state.getValue().trim(),
+                    pincode: fields.pincode.getValue().trim(),
+                    country: fields.country.getValue().trim(),
+
+                    latitude: latitudeValue === ""
+                        ? null
+                        : Number(latitudeValue),
+
+                    longitude: longitudeValue === ""
+                        ? null
+                        : Number(longitudeValue),
+
+                    opening_time:
+                        fields.opening_time.getValue() || null,
+
+                    closing_time:
+                        fields.closing_time.getValue() || null,
+
+                    notes: fields.notes.getValue().trim(),
+
+                    is_default: fields.is_default.getState(),
+                    is_active: fields.is_active.getState()
+                };
+
+                if (
+                    !data.store_name ||
+                    !data.store_code ||
+                    !data.address_line1 ||
+                    !data.city ||
+                    !data.state ||
+                    !data.pincode
+                ) {
+                    MessageBox.error(
+                        "Please fill all required store fields"
+                    );
+                    return;
+                }
+
+                if (!/^\d{6}$/.test(data.pincode)) {
+                    MessageBox.error(
+                        "Store PIN code must be 6 digits"
+                    );
+                    return;
+                }
+
+                if (
+                    (data.latitude === null) !==
+                    (data.longitude === null)
+                ) {
+                    MessageBox.error(
+                        "Enter both latitude and longitude"
+                    );
+                    return;
+                }
+
+                if (data.latitude !== null) {
+                    if (
+                        !Number.isFinite(data.latitude) ||
+                        data.latitude < -90 ||
+                        data.latitude > 90
+                    ) {
+                        MessageBox.error(
+                            "Invalid latitude. Must be between -90 and 90."
+                        );
+                        return;
+                    }
+
+                    if (
+                        !Number.isFinite(data.longitude) ||
+                        data.longitude < -180 ||
+                        data.longitude > 180
+                    ) {
+                        MessageBox.error(
+                            "Invalid longitude. Must be between -180 and 180."
+                        );
+                        return;
+                    }
+                }
+
+                try {
+                    const url = editing
+                        ? this.API + "/stores/" + item.id
+                        : this.API + "/stores";
+
+                    await this._request(url, {
+                        method: editing ? "PUT" : "POST",
+                        body: data
+                    });
+
+                    dialog.close();
+
+                    await this._loadStores();
+
+                    MessageToast.show(
+                        editing
+                            ? "Store updated successfully"
+                            : "Store added successfully"
+                    );
+
+                } catch (error) {
+                    MessageBox.error(error.message);
+                }
+            }.bind(this)
+        }).addStyleClass("vayvaStoreSaveButton"),
+
+        endButton: new Button({
+            text: "Cancel",
+            press: function () {
+                dialog.close();
+            }
+        }).addStyleClass("vayvaStoreCancelButton"),
+
+        afterClose: function () {
+            dialog.destroy();
+        }
+    }).addStyleClass("vayvaStoreDialog");
+
+    this.getView().addDependent(dialog);
+    dialog.open();
+},
+
+            _openStoreDialogBK: function (item) {
                 item = item || {};
 
                 const editing = !!item.id;
@@ -1241,6 +2004,7 @@ sap.ui.define([
                 const item = event.getSource()
                     .getBindingContext("stores")
                     .getObject();
+                BusyIndicator.show()
 
                 try {
                     await this._request(
@@ -1256,12 +2020,15 @@ sap.ui.define([
                     await this._loadStores();
 
                     MessageToast.show("Store status updated");
+                    BusyIndicator.hide()
                 } catch (error) {
                     MessageBox.error(error.message);
+                    BusyIndicator.hide()
                 }
             },
 
             onSetDefaultStore: async function (event) {
+
                 const item = event.getSource()
                     .getBindingContext("stores")
                     .getObject();
@@ -1283,7 +2050,7 @@ sap.ui.define([
                             ) {
                                 return;
                             }
-
+                            BusyIndicator.show()
                             try {
                                 await this._request(
                                     this.API + "/stores/" +
@@ -1299,8 +2066,10 @@ sap.ui.define([
                                 MessageToast.show(
                                     "Default store updated"
                                 );
+                                BusyIndicator.hide()
                             } catch (error) {
                                 MessageBox.error(error.message);
+                                BusyIndicator.hide()
                             }
                         }.bind(this)
                     }
@@ -1329,6 +2098,7 @@ sap.ui.define([
                                 return;
                             }
 
+                            BusyIndicator.show()
                             try {
                                 await this._request(
                                     this.API + "/stores/" + item.id,
@@ -1338,8 +2108,10 @@ sap.ui.define([
                                 await this._loadStores();
 
                                 MessageToast.show("Store deleted");
+                                BusyIndicator.hide()
                             } catch (error) {
                                 MessageBox.error(error.message);
+                                BusyIndicator.hide()
                             }
                         }.bind(this)
                     }
@@ -1384,10 +2156,10 @@ sap.ui.define([
                     .getBinding("items")
                     .filter(filters);
             },
-            
 
 
-            
+
+
         }
     );
 });

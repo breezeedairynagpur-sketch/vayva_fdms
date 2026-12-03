@@ -24,9 +24,18 @@
 .vayva-manager-intel .vmi-profile-card {
     padding: 2rem;
     border-radius: 22px;
-    background:
-        radial-gradient(circle at 90% 10%, rgba(234,177,59,.20), transparent 30%),
-        linear-gradient(125deg, #071A35 0%, #102B50 55%, #173B74 100%);
+     background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(243, 196, 92, 0.25),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #337ce3,
+            #5991e9 60%,
+            #ffffff
+        );
     box-shadow:
         0 16px 36px rgba(7,26,53,.19),
         inset 0 1px 0 rgba(255,255,255,.12);
@@ -186,7 +195,7 @@
 
 .vayva-manager-intel .vmi-kpi-card,
 .vayva-manager-intel .vmi-cod-card {
-    min-height: 142px;
+    
     padding: 1.2rem;
     margin: .35rem;
     box-sizing: border-box;
@@ -233,7 +242,7 @@
 
 .vayva-manager-intel .vmi-kpi-number .sapMObjectNumberText {
     color: #102B50;
-    font-size: 2rem;
+       font-size: 1.2rem;
     font-weight: 800;
     text-shadow: 0 2px 3px rgba(16,43,80,.08);
 }

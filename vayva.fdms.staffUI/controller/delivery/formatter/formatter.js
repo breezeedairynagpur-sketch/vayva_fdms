@@ -18,6 +18,23 @@ sap.ui.define([], function () {
                 hour12: true
             });
         },
+        formatDateTime: function (value) {
+    if (!value) return "";
+
+    const date = new Date(value);
+
+    if (isNaN(date.getTime())) return "";
+
+    return date.toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+    });
+},
          formatOrderStatus: function (sStatus) {
             if (!sStatus) return "Unknown";
 

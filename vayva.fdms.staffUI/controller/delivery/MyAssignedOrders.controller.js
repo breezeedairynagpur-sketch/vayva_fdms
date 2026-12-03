@@ -467,6 +467,12 @@ sap.ui.define([
             },
 
             onRefresh: function () {
+                 this.getView().setModel(
+                    new JSONModel({
+                        status: "ALL"
+                    }),
+                    "filters"
+                );
 
                 this.loadAssignedOrders();
             },
@@ -628,16 +634,182 @@ sap.ui.define([
                     "Mark order as delivered"
                 );
             },
-            _openCODDeliveryDialog: function (oOrder) {
+
+_openCODDeliveryDialog: function (oOrder) {
+
+    const oInput = new sap.m.Input({
+        type: "Number",
+        value: String(oOrder.cod_amount || 0),
+        width: "100%",
+        placeholder: "Enter amount received"
+    }).addStyleClass("vayvaCODInput");
+
+    const oMethod = new sap.m.Select({
+        width: "100%",
+        selectedKey: "cash",
+        items: [
+            new sap.ui.core.Item({
+                key: "cash",
+                text: "Cash"
+            }),
+            new sap.ui.core.Item({
+                key: "upi",
+                text: "UPI"
+            })
+        ]
+    }).addStyleClass("vayvaCODInput");
+
+    const oRemarks = new sap.m.TextArea({
+        width: "100%",
+        rows: 3,
+        placeholder: "Add collection remarks (optional)"
+    }).addStyleClass("vayvaCODInput");
+
+    const oDialog = new sap.m.Dialog({
+        title: "COD Collection",
+        contentWidth: "430px",
+        resizable: false,
+        draggable: true,
+        stretchOnPhone: true,
+
+        content: [
+            new sap.m.VBox({
+                width: "100%",
+                items: [
+
+                    new sap.m.HBox({
+                        alignItems: "Center",
+                        items: [
+                            new sap.ui.core.Icon({
+                                src: "sap-icon://wallet",
+                                size: "1.8rem"
+                            }).addStyleClass("vayvaCODHeroIcon"),
+
+                            new sap.m.VBox({
+                                items: [
+                                    new sap.m.Title({
+                                        text: "Collect Customer Payment",
+                                        level: "H3"
+                                    }).addStyleClass("vayvaCODHeroTitle"),
+
+                                    new sap.m.Text({
+                                        text: "Verify the amount before completing delivery"
+                                    }).addStyleClass("vayvaCODHeroSubtitle")
+                                ]
+                            })
+                        ]
+                    }).addStyleClass("vayvaCODHero"),
+
+                    new sap.m.VBox({
+                        items: [
+                            new sap.m.Label({
+                                text: "ORDER NUMBER"
+                            }).addStyleClass("vayvaCODLabel"),
+
+                            new sap.m.Text({
+                                text: oOrder.order_number || "-"
+                            }).addStyleClass("vayvaCODOrderNumber"),
+
+                            new sap.m.Label({
+                                text: "ORDER COD AMOUNT"
+                            }).addStyleClass("vayvaCODLabel"),
+
+                            new sap.m.ObjectNumber({
+                                number: Number(oOrder.cod_amount || 0).toFixed(2),
+                                unit: "₹",
+                                emphasized: true
+                            }).addStyleClass("vayvaCODAmount")
+                        ]
+                    }).addStyleClass("vayvaCODSummary"),
+
+                    new sap.m.VBox({
+                        items: [
+                            new sap.m.Label({
+                                text: "Amount Received"
+                            }).addStyleClass("vayvaCODFieldLabel"),
+
+                            oInput,
+
+                            new sap.m.Label({
+                                text: "Collection Method"
+                            }).addStyleClass("vayvaCODFieldLabel"),
+
+                            oMethod,
+
+                            new sap.m.Label({
+                                text: "Remarks"
+                            }).addStyleClass("vayvaCODFieldLabel"),
+
+                            oRemarks
+                        ]
+                    }).addStyleClass("vayvaCODForm")
+                ]
+            }).addStyleClass("vayvaCODContent")
+        ],
+
+        beginButton: new sap.m.Button({
+            text: "Received and Delivered",
+            icon: "sap-icon://accept",
+            type: "Accept",
+
+            press: async function () {
+                BusyIndicator.show(1)
+
+                const amount = Number(oInput.getValue());
+                const orderAmount = Number(oOrder.cod_amount || 0);
+
+                if (!Number.isFinite(amount) || amount < 0) {
+                    sap.m.MessageBox.error(
+                        "Please enter a valid collected amount"
+                    );
+                    return;
+                }
+
+                if (amount > orderAmount) {
+                    sap.m.MessageBox.error(
+                        "Collected amount cannot exceed the COD amount"
+                    );
+                    return;
+                }
+
+                oDialog.close();
+
+                await this._completeCODDelivery(
+                    oOrder,
+                    amount,
+                    oMethod.getSelectedKey(),
+                    oRemarks.getValue()
+                );
+                BusyIndicator.hide()
+
+            }.bind(this)
+        }).addStyleClass("vayvaCODConfirmButton"),
+
+        endButton: new sap.m.Button({
+            text: "Cancel",
+            press: function () {
+                oDialog.close();
+            }
+        }).addStyleClass("vayvaCODCancelButton"),
+
+        afterClose: function () {
+            oDialog.destroy();
+        }
+    }).addStyleClass("vayvaCODDialog");
+
+    oDialog.open();
+},
+
+            _openCODDeliveryDialogBK: function (oOrder) {
 
                 const oInput = new sap.m.Input({
                     type: "Number",
-                    value: String(oOrder.total_amount || 0),
-                    width: "100%"
+                    value: String(oOrder.cod_amount || 0),
+                    width: "80%"
                 });
 
                 const oMethod = new sap.m.Select({
-                    width: "100%",
+                    width: "80%",
                     selectedKey: "cash",
                     items: [
                         new sap.ui.core.Item({
@@ -652,14 +824,14 @@ sap.ui.define([
                 });
 
                 const oRemarks = new sap.m.TextArea({
-                    width: "100%",
+                    width: "80%",
                     rows: 2,
                     placeholder: "Remarks (optional)"
                 });
 
                 const oDialog = new sap.m.Dialog({
                     title: "COD Collection",
-                    contentWidth: "400px",
+                    contentWidth: "350px",
                     content: [
                         new sap.m.VBox({
                             width: "100%",
@@ -675,7 +847,7 @@ sap.ui.define([
                                     text: "Order Amount"
                                 }),
                                 new sap.m.ObjectNumber({
-                                    number: Number(oOrder.total_amount || 0).toFixed(2),
+                                    number: Number(oOrder.cod_amount || 0).toFixed(2),
                                     unit: "₹"
                                 }),
 

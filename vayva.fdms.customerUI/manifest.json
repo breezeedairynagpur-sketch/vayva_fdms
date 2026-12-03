@@ -74,7 +74,7 @@
 },
 
 {
-    "pattern": "customer-order-details/{orderId}",
+    "pattern": "CustomerOrderDetails/{orderId}",
     "name": "CustomerOrderDetails",
     "target": "CustomerOrderDetails"
 },

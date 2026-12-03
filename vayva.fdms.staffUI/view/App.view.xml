@@ -18,6 +18,14 @@
                 <HBox
                     alignItems="Center"
                     class="vayvaStaffAppBrand">
+                    <!-- MOBILE MENU BUTTON -->
+<Button
+    id="mobileMenuButton"
+    icon="sap-icon://menu2"
+    type="Transparent"
+    tooltip="Open Menu"
+    press=".onToggleSideNavigation"
+    class="vayvaMobileMenuButton"/>
 
                     <Image
                         src="https://breezeedairyfarm.onrender.com/logo.png"

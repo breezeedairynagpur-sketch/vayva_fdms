@@ -5,7 +5,7 @@
     xmlns="sap.m"
     xmlns:core="sap.ui.core">
 
-    <Page
+    <Page showHeader="false"
         showNavButton="true"
         navButtonPress=".onNavBack"
         enableScrolling="true"
@@ -23,12 +23,9 @@
                         wrap="Wrap">
 
                         <VBox class="vayva-manager-hero-content">
-                            <Text
-                                text="ADMINISTRATION / WORKFORCE"
-                                class="vayva-manager-eyebrow"/>
-
+                            
                             <Title
-                                text="Manager Command Center"
+                                text="Manager Details"
                                 level="H1"
                                 class="vayva-manager-hero-title"/>
 
@@ -46,29 +43,16 @@
                             class="vayva-manager-refresh"/>
                     </HBox>
 
-                    <HBox
-                        wrap="Wrap"
-                        alignItems="Center"
-                        class="vayva-manager-hero-meta">
-
-                        <HBox alignItems="Center">
-                            <core:Icon
-                                src="sap-icon://group"
-                                class="vayva-manager-meta-icon"/>
-                            <Text text="Manager Directory"/>
-                        </HBox>
-
-                        <HBox alignItems="Center">
-                            <core:Icon
-                                src="sap-icon://shield"
-                                class="vayva-manager-meta-icon"/>
-                            <Text text="Administrative Overview"/>
-                        </HBox>
-                    </HBox>
+                   
                 </VBox>
 
-                <!-- SECTION HEADER -->
-                <HBox
+                
+             
+
+                <!-- MANAGER TABLE -->
+                <VBox class="vayva-manager-table-panel">
+
+                    <HBox
                     alignItems="Center"
                     justifyContent="SpaceBetween"
                     wrap="Wrap"
@@ -85,61 +69,12 @@
                             class="vayva-manager-section-subtitle"/>
                     </VBox>
 
-                    <ObjectStatus
-                        text="Live Directory"
-                        state="Success"
-                        icon="sap-icon://status-positive"
-                        class="vayva-manager-live-status"/>
-                </HBox>
-
-                <!-- SEARCH PANEL -->
-                <VBox class="vayva-manager-search-panel">
-
-                    <HBox
-                        alignItems="Center"
-                        class="vayva-manager-search-heading">
-
-                        <core:Icon
-                            src="sap-icon://search"
-                            class="vayva-manager-search-icon"/>
-
-                        <Title
-                            text="Find a Manager"
-                            level="H4"
-                            class="vayva-manager-search-title"/>
-                    </HBox>
-
                     <SearchField
                         placeholder="Search by manager name, ID or mobile number..."
                         liveChange=".onSearch"
-                        width="100%"
-                        class="vayva-manager-search-field"/>
-                </VBox>
-
-                <!-- MANAGER TABLE -->
-                <VBox class="vayva-manager-table-panel">
-
-                    <HBox
-                        alignItems="Center"
-                        justifyContent="SpaceBetween"
-                        wrap="Wrap"
-                        class="vayva-manager-table-heading">
-
-                        <VBox>
-                            <Title
-                                text="Manager Performance"
-                                level="H3"
-                                class="vayva-manager-table-title"/>
-
-                            <Text
-                                text="Operational activity and cash handover overview"
-                                class="vayva-manager-table-subtitle"/>
-                        </VBox>
-
-                        <core:Icon
-                            src="sap-icon://business-objects-experience"
-                            class="vayva-manager-table-heading-icon"/>
-                    </HBox>
+                        width="90%"
+                        class="vayva-manager-search-field sapUiMediumMarginBegin"/>
+                </HBox>
 
                     <ScrollContainer
                         horizontal="true"
@@ -157,31 +92,31 @@
 
                             <columns>
 
-                                <Column width="14rem">
+                                <Column width="10rem">
                                     <Text text="Manager"/>
                                 </Column>
 
-                                <Column width="9rem">
+                                <Column width="7rem">
                                     <Text text="Mobile"/>
                                 </Column>
 
-                                <Column width="8rem" hAlign="Center">
+                                <Column width="5rem" hAlign="Center">
                                     <Text text="Assigned"/>
                                 </Column>
 
-                                <Column width="8rem" hAlign="Center">
+                                <Column width="7rem" hAlign="Center">
                                     <Text text="Confirmed"/>
                                 </Column>
 
-                                <Column width="9rem" hAlign="Center">
+                                <Column width="5rem" hAlign="Center">
                                     <Text text="Out for Delivery"/>
                                 </Column>
 
-                                <Column width="8rem" hAlign="Center">
+                                <Column width="5rem" hAlign="Center">
                                     <Text text="Delivered"/>
                                 </Column>
 
-                                <Column width="10rem" hAlign="End">
+                                <Column width="7rem" hAlign="End">
                                     <Text text="Pending Handover"/>
                                 </Column>
 

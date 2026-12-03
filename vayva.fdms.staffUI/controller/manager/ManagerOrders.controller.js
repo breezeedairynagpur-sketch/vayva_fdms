@@ -392,9 +392,17 @@ sap.ui.define([
                 var oModel = this.getView().getModel("selectedOrder");
 
                 var sAgentId = oModel.getProperty("/selectedAgentId");
-
                 var sStatus = oModel.getProperty("/order_status");
-
+                if(!sAgentId){
+                    if(sStatus==="Assigned"){
+                        sAgentId = this.byId("idSelectManagerRe_Assignselect").getSelectedKey();
+                    }
+                    else{
+                        sAgentId = this.byId("idSelectManagerAssignselect").getSelectedKey();
+                        
+                    }
+                }
+               
                 var sReason = (
                     oModel.getProperty("/reassignmentReason") || ""
                 ).trim();

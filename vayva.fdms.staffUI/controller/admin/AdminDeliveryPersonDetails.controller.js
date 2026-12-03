@@ -4,14 +4,15 @@ sap.ui.define([
     "sap/ui/model/json/JSONModel",
     "sap/m/MessageBox",
     "sap/m/MessageToast",
-    "sap/ui/core/routing/History"
+    "sap/ui/core/routing/History",
+    'sap/ui/core/BusyIndicator'
 ], function (
     BaseController,
     Controller,
     JSONModel,
     MessageBox,
     MessageToast,
-    History
+    History,BusyIndicator
 ) {
     "use strict";
 
@@ -53,7 +54,9 @@ sap.ui.define([
                 return "/api/manage-order-cash" + path;
             },
 
+
             _request: async function (url, options) {
+                BusyIndicator.show(1)
 
                 options = options || {};
 
@@ -64,15 +67,15 @@ sap.ui.define([
                         ...(options.headers || {})
                     }
                 });
-
                 const result = await response.json();
 
+BusyIndicator.hide()
                 if (!response.ok || result.success === false) {
                     throw new Error(
                         result.message || "Request failed"
                     );
                 }
-
+                
                 return result;
             },
 
@@ -81,6 +84,18 @@ sap.ui.define([
                 this._personId = event.getParameter(
                     "arguments"
                 ).id;
+
+                this.getView().setModel(
+                    new JSONModel({
+                        profile: {},
+                        performance: {},
+                        codSummary: {},
+                        assignedOrders: [],
+                        deliveryHistory: []
+                    }),
+                    "deliveryDetail"
+                );
+                
 
                 this.loadDetails();
             },
@@ -219,27 +234,7 @@ sap.ui.define([
 
                 const order = context.getObject();
 
-                const address = order.address_snapshot
-                    ? (
-                        typeof order.address_snapshot === "string"
-                            ? order.address_snapshot
-                            : JSON.stringify(
-                                order.address_snapshot,
-                                null,
-                                2
-                            )
-                    )
-                    : [
-                        order.address_line1,
-                        order.address_line2,
-                        order.landmark,
-                        order.city,
-                        order.state,
-                        order.country,
-                        order.pincode
-                    ]
-                        .filter(Boolean)
-                        .join(", ");
+               
 
                 const details = [
 
@@ -253,9 +248,7 @@ sap.ui.define([
                         order.contact_mobile || "N/A"
                     ),
 
-                    "Address: " + (
-                        address || "N/A"
-                    ),
+                    
 
                     "Order Amount: ₹" + (
                         order.grand_total || 0

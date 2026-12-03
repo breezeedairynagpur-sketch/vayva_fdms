@@ -147,13 +147,12 @@
 }
 
 .vayva-coupon-mgmt__kpi-value {
-    display: block;
-    margin-top: 17px;
+    display: block; 
 }
 
 .vayva-coupon-mgmt__kpi-value .sapMObjectNumberText {
     color: #102B50 !important;
-    font-size: 29px !important;
+    font-size: 20px !important;
     font-weight: 800 !important;
     letter-spacing: -0.8px;
 }

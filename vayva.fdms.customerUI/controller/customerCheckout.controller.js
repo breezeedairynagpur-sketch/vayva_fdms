@@ -27,6 +27,10 @@ sap.ui.define([
 
         },
         _onRouteMatched: async function (oEvent) {
+            var oSessionUser = this.getSession()?.user;
+            this._customer = oSessionUser;
+
+
 
             
              let bLoggedIn = this.setUpdateLoginUIFlag();
@@ -198,7 +202,7 @@ sap.ui.define([
 
         },
         _refreshCheckoutSummary: function (sCouponCode) {
-
+ 
             var that = this;
 
             var aCart = this.getCustomerCart();
@@ -252,6 +256,27 @@ sap.ui.define([
                     success: function (oResponse) {
 
                         if (!oResponse.success) {
+
+                            sap.m.MessageBox.error(
+                                oResponse.message || "Something went wrong.",
+                                {
+                                    title: "Error",
+                                    actions: [
+                                        sap.m.MessageBox.Action.CLOSE,
+                                        "Go Back"
+                                    ],
+                                    emphasizedAction: "Go Back",
+
+                                    onClose: function (sAction) {
+
+                                        if (sAction === "Go Back") {
+                                            that.getOwnerComponent().getRouter().navTo("home", {}, true);
+                                        }
+
+                                    }.bind(this)
+                                }
+                            );
+
                             reject(oResponse.message);
                             return;
                         }
@@ -322,7 +347,30 @@ sap.ui.define([
 
                     },
 
-                    error: function (xhr) {
+                    error: function (xhr) { 
+
+                            sap.m.MessageBox.error(
+                                 xhr.responseJSON?.message|| "Something went wrong.",
+                                {
+                                    title: "Error",
+                                    actions: [
+                                        sap.m.MessageBox.Action.CLOSE,
+                                        "Go Back"
+                                    ],
+                                    emphasizedAction: "Go Back",
+
+                                    onClose: function (sAction) {
+
+                                        if (sAction === "Go Back") {
+                                            that.getOwnerComponent().getRouter().navTo("home", {}, true);
+                                        }
+
+                                    }.bind(this)
+                                }
+                            );
+
+                          
+
 
                         reject(
                             xhr.responseJSON?.message ||
@@ -336,204 +384,7 @@ sap.ui.define([
             });
 
         },
-
-        _refreshCheckoutSummaryBK1: function (sCouponCode) {
-
-            var that = this;
-
-            var aCart = this.getCustomerCart();
-
-            var aItems = aCart.map(function (oItem) {
-
-                return {
-                    product_id: Number(
-                        oItem.product_id || oItem.id
-                    ),
-                    qty: Number(
-                        oItem.qty || oItem.quantity
-                    )
-                };
-
-            });
-
-            var oPayload = {
-                user_id: Number(this._customer.id),
-                items: aItems,
-                coupon_code: sCouponCode || ""
-            };
-
-            return new Promise(function (resolve, reject) {
-
-                $.ajax({
-
-                    url: "/api/customers/checkout/getCheckoutItems",
-                    type: "POST",
-                    contentType: "application/json",
-                    dataType: "json",
-                    data: JSON.stringify(oPayload),
-
-                    success: function (oResponse) {
-
-                        if (!oResponse.success) {
-                            reject(oResponse.message);
-                            return;
-                        }
-
-                        var oData = oResponse.data;
-
-                        that.getView()
-                            .getModel("cart")
-                            .setData(oData.items || []);
-
-                        var oModel = that.getView()
-                            .getModel("checkout");
-
-                        oModel.setProperty(
-                            "/subtotal",
-                            Number(oData.subtotal || 0)
-                        );
-
-                        oModel.setProperty(
-                            "/deliveryCharge",
-                            Number(oData.delivery_charge || 0)
-                        );
-
-                        oModel.setProperty(
-                            "/couponDiscount",
-                            Number(oData.discount || 0)
-                        );
-
-                        oModel.setProperty(
-                            "/couponCode",
-                            oData.coupon_code || sCouponCode || ""
-                        );
-
-                        oModel.setProperty(
-                            "/total",
-                            Number(oData.total || 0)
-                        );
-
-                        resolve(oData);
-
-                    },
-
-                    error: function (xhr) {
-
-                        reject(
-                            xhr.responseJSON?.message ||
-                            "Unable to calculate checkout summary"
-                        );
-
-                    }
-
-                });
-
-            });
-
-        },
-        _refreshCheckoutSummaryBK: function (sCouponCode) {
-
-            var that = this;
-
-            var oCart = this.getCustomerCart();
-
-            var aItems = oCart.map(function (oItem) {
-
-                return {
-                    product_id: Number(oItem.id),
-                    qty: Number(oItem.qty || oItem.quantity)
-                };
-
-            });
-
-            var oPayload = {
-
-                user_id: this._customer.id,
-
-                items: aItems,
-
-                coupon_code: sCouponCode || ""
-
-            };
-
-            return new Promise(function (resolve, reject) {
-
-                $.ajax({
-
-                    url: "/api/customers/checkout/getCheckoutItems",
-
-                    type: "POST",
-
-                    contentType: "application/json",
-
-                    dataType: "json",
-
-                    data: JSON.stringify(oPayload),
-
-                    success: function (oResponse) {
-
-                        if (!oResponse.success) {
-                            reject(oResponse.message);
-                            return;
-                        }
-
-                        var oData = oResponse.data;
-
-                        // Update cart items
-                        that.getView()
-                            .getModel("cart")
-                            .setData(oData.items || []);
-
-                        // Update checkout summary
-                        var oCheckoutModel = that.getView()
-                            .getModel("checkout");
-
-                        oCheckoutModel.setProperty(
-                            "/subtotal",
-                            oData.subtotal
-                        );
-
-                        oCheckoutModel.setProperty(
-                            "/deliveryCharge",
-                            oData.delivery_charge
-                        );
-
-                        oCheckoutModel.setProperty(
-                            "/couponDiscount",
-                            oData.discount
-                        );
-
-                        oCheckoutModel.setProperty(
-                            "/couponCode",
-                            oData.coupon_code || ""
-                        );
-
-                        oCheckoutModel.setProperty(
-                            "/total",
-                            oData.total
-                        );
-
-                        resolve(oData);
-
-                    },
-
-                    error: function (xhr) {
-
-                        var sMessage = "Unable to calculate checkout summary";
-
-                        if (xhr.responseJSON && xhr.responseJSON.message) {
-                            sMessage = xhr.responseJSON.message;
-                        }
-
-                        reject(sMessage);
-
-                    }
-
-                });
-
-            });
-
-        },
+ 
         // INITIALIZE MODELS
         _setModels1: async function () {
             var oAddress = await this.getAddress();
@@ -1140,7 +991,7 @@ sap.ui.define([
 
             var oRouter = this.getOwnerComponent().getRouter();
 
-            oRouter.navTo("myOrders");
+            oRouter.navTo("customerOrders");
         },
 
 
@@ -1691,6 +1542,14 @@ sap.ui.define([
 
         },
 
+        onProceedToCustomerDashboard: function () {
+
+
+
+            this.getOwnerComponent()
+                .getRouter()
+                .navTo("home");
+        },
         onProceedToCustomerDashboard: function () {
 
 

@@ -1,110 +1,289 @@
 
 <core:FragmentDefinition
     xmlns="sap.m"
-    xmlns:core="sap.ui.core">
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout">
 
     <Dialog
         title="Customer Details"
-        contentWidth="700px"
-        contentHeight="80%"
+        contentWidth="760px"
+        contentHeight="85%"
         resizable="true"
-        draggable="true">
+        draggable="true"
+        stretchOnPhone="true"
+        class="vayvaCustomerDetailDialog">
 
         <content>
-            <ScrollContainer height="100%" vertical="true" width="100%">
+            <ScrollContainer
+                height="100%"
+                vertical="true"
+                horizontal="false"
+                width="100%">
 
-                <VBox class="sapUiMediumMargin">
+                <VBox class="vayvaCustomerContent">
 
-                    <Title text="{customerDetail>/full_name}" level="H2"/>
+                    <!-- CUSTOMER HERO -->
+                    <HBox
+                        alignItems="Center"
+                        class="vayvaCustomerHero">
 
-                    <ObjectStatus
-                        text="{customerDetail>/status}"
-                        class="sapUiSmallMarginBottom"/>
+                        <core:Icon
+                            src="sap-icon://customer"
+                            size="2rem"
+                            class="vayvaCustomerHeroIcon"/>
 
-                    <Panel headerText="Profile">
-                        <VBox class="sapUiSmallMargin">
+                        <VBox class="vayvaCustomerHeroInfo">
+                            <Title
+                                text="{customerDetail>/full_name}"
+                                level="H2"
+                                class="vayvaCustomerHeroTitle"/>
 
-                            <Label text="Customer Code"/>
-                            <Text text="{customerDetail>/user_code}"/>
+                            <Text
+                                text="Customer Account Profile"
+                                class="vayvaCustomerHeroSubtitle"/>
 
-                            <Label text="Customer ID"/>
-                            <Text text="{customerDetail>/id}"/>
-
-                            <Label text="Full Name"/>
-                            <Text text="{customerDetail>/full_name}"/>
-
-                            <Label text="Email"/>
-                            <Text text="{customerDetail>/email}"/>
-
-                            <Label text="Mobile"/>
-                            <Text text="{customerDetail>/mobile}"/>
-
-                            <Label text="Email Verified"/>
-                            <Text text="{customerDetail>/email_verified}"/>
-
-                            <Label text="Mobile Verified"/>
-                            <Text text="{customerDetail>/mobile_verified}"/>
-
-                            <Label text="Last Login"/>
-                            <Text text="{customerDetail>/last_login_at}"/>
-
-                            <Label text="Registered"/>
-                            <Text text="{customerDetail>/created_at}"/>
-
+                            <ObjectStatus
+                                text="{customerDetail>/status}"
+                                class="vayvaCustomerStatus"/>
                         </VBox>
-                    </Panel>
 
-                    <Panel
-                        headerText="Saved Addresses"
-                        class="sapUiSmallMarginTop">
+                    </HBox>
 
-                        <List items="{customerDetail>/addresses}">
+                    <!-- PROFILE CARD -->
+                    <VBox class="vayvaCustomerCard">
+
+                        <HBox
+                            alignItems="Center"
+                            class="vayvaCustomerSectionHeader">
+
+                            <core:Icon
+                                src="sap-icon://person-placeholder"
+                                class="vayvaCustomerSectionIcon"/>
+
+                            <VBox>
+                                <Title
+                                    text="Customer Profile"
+                                    level="H3"
+                                    class="vayvaCustomerSectionTitle"/>
+
+                                <Text
+                                    text="Personal information and account details"
+                                    class="vayvaCustomerSectionSubtitle"/>
+                            </VBox>
+
+                        </HBox>
+
+                        <layout:Grid
+                            defaultSpan="L6 M6 S12"
+                            hSpacing="1"
+                            vSpacing="1"
+                            width="100%">
+
+                            <layout:content>
+
+                                <VBox class="vayvaCustomerInfoItem">
+                                    <Label text="Customer Code"/>
+                                    <Text text="{customerDetail>/user_code}"/>
+                                </VBox>
+
+                                <VBox class="vayvaCustomerInfoItem">
+                                    <Label text="Customer ID"/>
+                                    <Text text="{customerDetail>/id}"/>
+                                </VBox>
+
+                                <VBox class="vayvaCustomerInfoItem">
+                                    <Label text="Full Name"/>
+                                    <Text text="{customerDetail>/full_name}"/>
+                                </VBox>
+
+                                <VBox class="vayvaCustomerInfoItem">
+                                    <Label text="Email Address"/>
+                                    <Text text="{customerDetail>/email}"/>
+                                </VBox>
+
+                                <VBox class="vayvaCustomerInfoItem">
+                                    <Label text="Mobile Number"/>
+                                    <Text text="{customerDetail>/mobile}"/>
+                                </VBox>
+
+                                <VBox class="vayvaCustomerInfoItem">
+                                    <Label text="Email Verified"/>
+                                    <Text text="{customerDetail>/email_verified}"/>
+                                </VBox>
+
+                                <VBox class="vayvaCustomerInfoItem">
+                                    <Label text="Mobile Verified"/>
+                                    <Text text="{customerDetail>/mobile_verified}"/>
+                                </VBox>
+
+                                <VBox class="vayvaCustomerInfoItem">
+                                    <Label text="Last Login"/>
+                                    <Text text="{customerDetail>/last_login_at}"/>
+                                </VBox>
+
+                                <VBox class="vayvaCustomerInfoItem">
+                                    <Label text="Registered On"/>
+                                    <Text text="{customerDetail>/created_at}"/>
+                                </VBox>
+
+                            </layout:content>
+
+                        </layout:Grid>
+
+                    </VBox>
+
+                    <!-- SAVED ADDRESSES -->
+                    <VBox class="vayvaCustomerCard">
+
+                        <HBox
+                            alignItems="Center"
+                            class="vayvaCustomerSectionHeader">
+
+                            <core:Icon
+                                src="sap-icon://map"
+                                class="vayvaCustomerSectionIcon"/>
+
+                            <VBox>
+                                <Title
+                                    text="Saved Addresses"
+                                    level="H3"
+                                    class="vayvaCustomerSectionTitle"/>
+
+                                <Text
+                                    text="Customer delivery address book"
+                                    class="vayvaCustomerSectionSubtitle"/>
+                            </VBox>
+
+                        </HBox>
+
+                        <List
+                            items="{customerDetail>/addresses}"
+                            showSeparators="None"
+                            class="vayvaCustomerAddressList"
+                            noDataText="No saved addresses available">
+
                             <CustomListItem>
-                                <VBox class="sapUiSmallMargin">
+                                <VBox class="vayvaCustomerAddressCard">
 
                                     <HBox
                                         justifyContent="SpaceBetween"
-                                        alignItems="Center">
+                                        alignItems="Center"
+                                        wrap="Wrap">
 
-                                        <Title
-                                            text="{customerDetail>address_type}"
-                                            level="H4"/>
+                                        <HBox
+                                            alignItems="Center"
+                                            class="vayvaCustomerAddressHeading">
+
+                                            <core:Icon
+                                                src="sap-icon://home"
+                                                class="vayvaCustomerAddressIcon"/>
+
+                                            <Title
+                                                text="{customerDetail>address_type}"
+                                                level="H4"
+                                                class="vayvaCustomerAddressTitle"/>
+
+                                        </HBox>
 
                                         <ObjectStatus
-                                            text="Default"
+                                            text="Default Address"
                                             state="Success"
-                                            visible="{customerDetail>is_default}"/>
+                                            visible="{customerDetail>is_default}"
+                                            class="vayvaCustomerDefaultBadge"/>
 
                                     </HBox>
 
-                                    <Text text="{customerDetail>contact_name}"/>
-                                    <Text text="{customerDetail>contact_mobile}"/>
+                                    <VBox class="vayvaCustomerAddressDetails">
 
-                                    <Text
-                                        text="{customerDetail>address_line1}"
-                                        wrapping="true"/>
+                                        <Text
+                                            text="{customerDetail>contact_name}"
+                                            class="vayvaCustomerAddressName"/>
 
-                                    <Text
-                                        text="{customerDetail>address_line2}"
-                                        wrapping="true"/>
+                                        <HBox
+                                            alignItems="Center"
+                                            class="vayvaCustomerAddressContact">
 
-                                    <Text text="{customerDetail>landmark}"/>
+                                            <core:Icon
+                                                src="sap-icon://call"
+                                                size="0.8rem"/>
 
-                                    <Text
-                                        text="{customerDetail>city} - {customerDetail>pincode}"/>
+                                            <Text
+                                                text="{customerDetail>contact_mobile}"/>
 
-                                    <Text text="{customerDetail>state}"/>
-                                    <Text text="{customerDetail>country}"/>
+                                        </HBox>
 
-                                    <Text
-                                        text="{customerDetail>delivery_instructions}"
-                                        wrapping="true"/>
+                                        <Text
+                                            text="{customerDetail>address_line1}"
+                                            wrapping="true"
+                                            class="vayvaCustomerAddressText"/>
+
+                                        <Text
+                                            text="{customerDetail>address_line2}"
+                                            wrapping="true"
+                                            class="vayvaCustomerAddressText"/>
+
+                                        <Text
+                                            text="{customerDetail>landmark}"
+                                            wrapping="true"
+                                            class="vayvaCustomerAddressText"/>
+
+                                        <HBox
+                                            alignItems="Center"
+                                            class="vayvaCustomerAddressContact">
+
+                                            <core:Icon
+                                                src="sap-icon://map-2"
+                                                size="0.8rem"/>
+
+                                            <Text
+                                                text="{customerDetail>city} - {customerDetail>pincode}"/>
+
+                                        </HBox>
+
+                                        <Text
+                                            text="{customerDetail>state}"
+                                            class="vayvaCustomerAddressText"/>
+
+                                        <Text
+                                            text="{customerDetail>country}"
+                                            class="vayvaCustomerAddressText"/>
+
+                                        <VBox
+                                            visible="{= !!${customerDetail>delivery_instructions} }"
+                                            class="vayvaCustomerInstructions">
+
+                                            <Label text="Delivery Instructions"/>
+
+                                            <Text
+                                                text="{customerDetail>delivery_instructions}"
+                                                wrapping="true"/>
+
+                                        </VBox>
+
+                                    </VBox>
 
                                 </VBox>
                             </CustomListItem>
+
                         </List>
 
-                    </Panel>
+                    </VBox>
+
+                    <!-- FOOTER BRANDING -->
+                    <HBox visible="false"
+                        justifyContent="Center"
+                        alignItems="Center"
+                        class="vayvaCustomerBrandFooter">
+
+                        <Text
+                            text="DEVELOPED &amp; MAINTAINED BY"
+                            class="vayvaCustomerBrandLabel"/>
+
+                        <Text
+                            text="VAYVA"
+                            class="vayvaCustomerBrandName"/>
+
+                    </HBox>
 
                 </VBox>
 
@@ -112,7 +291,11 @@
         </content>
 
         <endButton>
-            <Button text="Close" press="onCloseCustomerView"/>
+            <Button
+                text="Close"
+                icon="sap-icon://decline"
+                press="onCloseCustomerView"
+                class="vayvaCustomerCloseButton"/>
         </endButton>
 
     </Dialog>

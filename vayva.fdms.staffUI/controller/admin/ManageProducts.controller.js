@@ -6,15 +6,29 @@ sap.ui.define([
     "sap/ui/core/Fragment",
     "sap/m/MessageToast",
     "sap/m/MessageBox",
-    "vayvaFDMSStaffUI/model/formatter"
-], function (BaseController,Controller, JSONModel, Fragment, MessageToast, MessageBox, formatter) {
+    "vayvaFDMSStaffUI/model/formatter",
+    'sap/ui/core/BusyIndicator'
+], function (BaseController, Controller, JSONModel, Fragment, MessageToast, MessageBox, formatter, BusyIndicator) {
     "use strict";
 
     return BaseController.extend("vayvaFDMSStaffUI.controller.admin.ManageProducts", {
-        formatter:formatter,
+        formatter: formatter,
         API_URL: "/api/products",
 
         onInit: function () {
+
+            let bLoggedIn = this.setUpdateLoginUIFlag();
+            if (!bLoggedIn) {
+                this.getOwnerComponent().getRouter().navTo("home");
+            }
+            var oRouter = this.getOwnerComponent().getRouter();
+            oRouter.getRoute("ManageProducts").attachPatternMatched(this._onRouteMatched, this);
+        },
+        _onRouteMatched: function () {
+            let bLoggedIn = this.setUpdateLoginUIFlag();
+            if (!bLoggedIn) {
+                this.getOwnerComponent().getRouter().navTo("home");
+            }
             this._page = 1;
             this._limit = 50;
             this._dialog = null;
@@ -41,28 +55,16 @@ sap.ui.define([
             this.getView().setModel(productsModel, "products");
 
             var formModel = new JSONModel({});
-formModel.setDefaultBindingMode(
-    sap.ui.model.BindingMode.TwoWay
-);
+            formModel.setDefaultBindingMode(
+                sap.ui.model.BindingMode.TwoWay
+            );
 
-this.getView().setModel(formModel, "form");
+            this.getView().setModel(formModel, "form");
 
             this.getView().setModel(new JSONModel({}), "detail");
 
             this._loadProducts();
-        let bLoggedIn = this.setUpdateLoginUIFlag();
-                if (!bLoggedIn) {
-                    this.getOwnerComponent().getRouter().navTo("home");
-                }
-                var oRouter = this.getOwnerComponent().getRouter();		
-                oRouter.getRoute("ManageProducts").attachPatternMatched(this._onRouteMatched, this);
-            },
-            _onRouteMatched:function(){
-                let bLoggedIn = this.setUpdateLoginUIFlag();
-                if (!bLoggedIn) {
-                    this.getOwnerComponent().getRouter().navTo("home");
-                }
-            },
+        },
 
         // =====================================================
         // API HELPERS
@@ -83,6 +85,7 @@ this.getView().setModel(formModel, "form");
         },
 
         _apiRequest: async function (url, options) {
+            BusyIndicator.show()
             options = options || {};
 
             var headers = Object.assign(
@@ -99,18 +102,21 @@ this.getView().setModel(formModel, "form");
 
             try {
                 result = await response.json();
+                BusyIndicator.hide()
             } catch (e) {
+                BusyIndicator.hide()
                 result = {};
             }
 
             if (!response.ok) {
+                BusyIndicator.hide()
                 throw new Error(
                     result.message ||
                     result.error ||
                     "API request failed (" + response.status + ")"
                 );
             }
-
+            BusyIndicator.hide()
             return result;
         },
 
@@ -200,10 +206,11 @@ this.getView().setModel(formModel, "form");
                 if (status) {
                     params.set("status", status);
                 }
-
+                BusyIndicator.show()
                 var result = await this._apiRequest(
                     this.API_URL + "?" + params.toString()
                 );
+                BusyIndicator.hide()
 
                 var items = result.data || [];
 
@@ -315,33 +322,33 @@ this.getView().setModel(formModel, "form");
         // FRAGMENTS
         // =====================================================
 
-       _openFragment: async function (fragmentName) {
-    if (!this._fragmentCache) {
-        this._fragmentCache = {};
-    }
+        _openFragment: async function (fragmentName) {
+            if (!this._fragmentCache) {
+                this._fragmentCache = {};
+            }
 
-    if (!this._fragmentCache[fragmentName]) {
-        var dialog = await Fragment.load({
-            id: this.getView().getId(),
-            name: "vayvaFDMSStaffUI.view.admin.fragment." + fragmentName,
-            controller: this
-        });
+            if (!this._fragmentCache[fragmentName]) {
+                var dialog = await Fragment.load({
+                    id: this.getView().getId(),
+                    name: "vayvaFDMSStaffUI.view.admin.fragment." + fragmentName,
+                    controller: this
+                });
 
-        this.getView().addDependent(dialog);
+                this.getView().addDependent(dialog);
 
-        this._fragmentCache[fragmentName] = dialog;
-    }
+                this._fragmentCache[fragmentName] = dialog;
+            }
 
-    this._dialog = this._fragmentCache[fragmentName];
+            this._dialog = this._fragmentCache[fragmentName];
 
-    return this._dialog;
-},
+            return this._dialog;
+        },
 
-onCloseDialog: function () {
-    if (this._dialog) {
-        this._dialog.close();
-    }
-},
+        onCloseDialog: function () {
+            if (this._dialog) {
+                this._dialog.close();
+            }
+        },
 
         // =====================================================
         // CREATE
@@ -412,10 +419,11 @@ onCloseDialog: function () {
             this._selectedImages = [];
 
             try {
+                BusyIndicator.show()
                 var result = await this._apiRequest(
                     this.API_URL + "/" + row.id
                 );
-
+                BusyIndicator.hide()
                 var product = result.data;
 
                 if (!product) {

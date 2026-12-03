@@ -9,162 +9,235 @@
         id="productFormDialog"
         title="{products>/dialogTitle}"
         contentWidth="900px"
-        contentHeight="80%"
+        contentHeight="85%"
+        stretchOnPhone="true"
         resizable="true"
-        draggable="true">
+        draggable="true"
+        verticalScrolling="false"
+        class="vayvaProductFormDialog">
 
         <content>
-            <VBox class="adminSettingsPanel">
+            <ScrollContainer
+                vertical="true"
+                horizontal="false"
+                height="100%"
+                width="100%">
 
-                <form:SimpleForm
-                    editable="true"
-                    layout="ResponsiveGridLayout"
-                    columnsXL="2"
-                    columnsL="2"
-                    columnsM="1">
+                <VBox class="vayvaProductForm">
 
-                    <Label text="Category Name" required="true"/>
-                    <Input value="{form>/category_name}"/>
+                    <!-- PRODUCT FORM -->
+                    <form:SimpleForm
+                        editable="true"
+                        layout="ResponsiveGridLayout"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="1"
+                        labelSpanXL="3"
+                        labelSpanL="3"
+                        labelSpanM="12"
+                        labelSpanS="12"
+                        adjustLabelSpan="false"
+                        emptySpanXL="0"
+                        emptySpanL="0"
+                        emptySpanM="0"
+                        emptySpanS="0"
+                        singleContainerFullSize="false"
+                        class="vayvaProductSimpleForm">
 
-                    <Label text="Category Slug" required="true"/>
-                    <Input value="{form>/category_slug}"/>
+                        <!-- CATEGORY -->
+                        <core:Title text="Category Information"/>
 
-                    <Label text="Category Code" required="true"/>
-                    <Input value="{form>/category_code}"/>
+                        <Label text="Category Name" required="true"/>
+                        <Input value="{form>/category_name}"/>
 
-                    <Label text="Product Name" required="true"/>
-                    <Input value="{form>/product_name}"/>
+                        <Label text="Category Slug" required="true"/>
+                        <Input value="{form>/category_slug}"/>
 
-                    <Label text="Product Code" required="true"/>
-                    <Input value="{form>/product_code}"/>
+                        <Label text="Category Code" required="true"/>
+                        <Input value="{form>/category_code}"/>
 
-                    <Label text="Slug" required="true"/>
-                    <Input value="{form>/slug}"/>
+                        <!-- BASIC PRODUCT -->
+                        <core:Title text="Basic Product Information"/>
 
-                    <Label text="SKU"/>
-                    <Input value="{form>/sku}"/>
+                        <Label text="Product Name" required="true"/>
+                        <Input value="{form>/product_name}"/>
 
-                    <Label text="Brand"/>
-                    <Input value="{form>/brand}"/>
+                        <Label text="Product Code" required="true"/>
+                        <Input value="{form>/product_code}"/>
 
-                    <Label text="Manufacturer"/>
-                    <Input value="{form>/manufacturer}"/>
+                        <Label text="Slug" required="true"/>
+                        <Input value="{form>/slug}"/>
 
-                    <Label text="Model Number"/>
-                    <Input value="{form>/model_number}"/>
+                        <Label text="SKU"/>
+                        <Input value="{form>/sku}"/>
 
-                    <Label text="HSN Code"/>
-                    <Input value="{form>/hsn_code}"/>
+                        <Label text="Brand"/>
+                        <Input value="{form>/brand}"/>
 
-                    <Label text="Lab Code"/>
-                    <Input value="{form>/lab_code}"/>
+                        <Label text="Manufacturer"/>
+                        <Input value="{form>/manufacturer}"/>
 
-                    <Label text="Unit"/>
-                    <Input value="{form>/unit}"/>
+                        <Label text="Model Number"/>
+                        <Input value="{form>/model_number}"/>
 
-                    <Label text="MRP"/>
-                    <Input
-                        value="{form>/mrp}"
-                        type="Number"/>
+                        <Label text="HSN Code"/>
+                        <Input value="{form>/hsn_code}"/>
 
-                    <Label text="Selling Price" required="true"/>
-                    <Input
-                        value="{form>/selling_price}"
-                        type="Number"/>
+                        <Label text="Lab Code"/>
+                        <Input value="{form>/lab_code}"/>
 
-                    <Label text="Discount Type"/>
-                    <Select selectedKey="{form>/discount_type}">
-                        <items>
-                            <core:Item key="none" text="None"/>
-                            <core:Item key="percentage" text="Percentage"/>
-                            <core:Item key="fixed" text="Fixed"/>
-                        </items>
-                    </Select>
+                        <Label text="Unit"/>
+                        <Input value="{form>/unit}"/>
 
-                    <Label text="Discount Value"/>
-                    <Input
-                        value="{form>/discount_value}"
-                        type="Number"/>
+                        <!-- PRICING -->
+                        <core:Title text="Pricing , Tax Information"/>
 
-                    <Label text="Tax Percentage"/>
-                    <Input
-                        value="{form>/tax_percentage}"
-                        type="Number"/>
+                        <Label text="MRP"/>
+                        <Input
+                            value="{form>/mrp}"
+                            type="Number"/>
 
-                    <Label text="Tax Inclusive"/>
-                    <Switch state="{form>/tax_inclusive}"/>
+                        <Label text="Selling Price" required="true"/>
+                        <Input
+                            value="{form>/selling_price}"
+                            type="Number"/>
 
-                    <Label text="Weight"/>
-                    <Input value="{form>/weight}"/>
+                        <Label text="Discount Type"/>
+                        <Select selectedKey="{form>/discount_type}">
+                            <items>
+                                <core:Item key="none" text="None"/>
+                                <core:Item key="percentage" text="Percentage"/>
+                                <core:Item key="fixed" text="Fixed"/>
+                            </items>
+                        </Select>
 
-                    <Label text="Weight Unit"/>
-                    <Input value="{form>/weight_unit}"/>
+                        <Label text="Discount Value"/>
+                        <Input
+                            value="{form>/discount_value}"
+                            type="Number"/>
 
-                    <Label text="Featured"/>
-                    <Switch state="{form>/is_featured}"/>
+                        <Label text="Tax Percentage"/>
+                        <Input
+                            value="{form>/tax_percentage}"
+                            type="Number"/>
 
-                    <Label text="Offer"/>
-                    <Switch state="{form>/is_offer}"/>
+                        <Label text="Tax Inclusive"/>
+                        <Switch state="{form>/tax_inclusive}"/>
 
-                    <Label text="Status"/>
-                    <Select selectedKey="{form>/status}">
-                        <items>
-                            <core:Item key="active" text="Active"/>
-                            <core:Item key="inactive" text="Inactive"/>
-                            <core:Item key="draft" text="Draft"/>
-                        </items>
-                    </Select>
+                        <!-- WEIGHT -->
+                        <core:Title text="Weight Information"/>
 
-                    <Label text="Short Description"/>
-                    <TextArea
-                        value="{form>/short_description}"
-                        rows="3"
-                        growing="true"/>
+                        <Label text="Weight"/>
+                        <Input value="{form>/weight}"/>
 
-                    <Label text="Description"/>
-                    <TextArea
-                        value="{form>/description}"
-                        rows="5"
-                        growing="true"/>
+                        <Label text="Weight Unit"/>
+                        <Input value="{form>/weight_unit}"/>
 
-                    <Label text="Specifications (JSON)"/>
-                    <TextArea
-                        value="{form>/specifications}"
-                        rows="6"
-                        growing="true"
-                        placeholder='{"key":"value"}'/>
+                        <!-- PRODUCT SETTINGS -->
+                        <core:Title text="Product Settings"/>
 
-                    <Label text="Meta Title"/>
-                    <Input value="{form>/meta_title}"/>
+                        <Label text="Featured"/>
+                        <Switch state="{form>/is_featured}"/>
 
-                    <Label text="Meta Description"/>
-                    <TextArea
-                        value="{form>/meta_description}"
-                        rows="3"
-                        growing="true"/>
+                        <Label text="Offer"/>
+                        <Switch state="{form>/is_offer}"/>
 
-                </form:SimpleForm>
+                        <Label text="Status"/>
+                        <Select selectedKey="{form>/status}">
+                            <items>
+                                <core:Item key="active" text="Active"/>
+                                <core:Item key="inactive" text="Inactive"/>
+                                <core:Item key="draft" text="Draft"/>
+                            </items>
+                        </Select>
 
-                <VBox class="sapUiSmallMarginTop">
-                    <Title text="Product Images" level="H4"/>
+                        <!-- DESCRIPTIONS -->
+                        <core:Title text="Product Descriptions"/>
 
-                    <unified:FileUploader
-                        id="productImageUploader"
-                        multiple="true"
-                        maximumFileSize="5"
-                        fileType="jpg,jpeg,png,webp"
-                        change=".onImageSelection"
-                        placeholder="Select product images"/>
+                        <Label text="Short Description"/>
+                        <TextArea
+                            value="{form>/short_description}"
+                            rows="2"
+                            growing="true"
+                            growingMaxLines="4"/>
 
-                    <Text text="{products>/selectedImagesText}"/>
+                        <Label text="Description"/>
+                        <TextArea
+                            value="{form>/description}"
+                            rows="3"
+                            growing="true"
+                            growingMaxLines="6"/>
+
+                        <Label text="Specifications (JSON)"/>
+                        <TextArea
+                            value="{form>/specifications}"
+                            rows="3"
+                            growing="true"
+                            growingMaxLines="7"
+                            placeholder='{"key":"value"}'/>
+
+                        <!-- SEO -->
+                        <core:Title text="SEO Information"/>
+
+                        <Label text="Meta Title"/>
+                        <Input value="{form>/meta_title}"/>
+
+                        <Label text="Meta Description"/>
+                        <TextArea
+                            value="{form>/meta_description}"
+                            rows="2"
+                            growing="true"
+                            growingMaxLines="4"/>
+
+                    </form:SimpleForm>
+
+                    <!-- IMAGE UPLOAD -->
+                    <VBox class="vayvaProductUploadSection">
+
+                        <HBox
+                            alignItems="Center"
+                            class="vayvaProductUploadHeading">
+
+                            <core:Icon
+                                src="sap-icon://picture"
+                                size="1.2rem"/>
+
+                            <Title
+                                text="Product Images"
+                                level="H4"/>
+
+                        </HBox>
+
+                        <Text
+                            text="Upload product images in JPG, JPEG, PNG or WEBP format. Maximum 5 MB per image."
+                            wrapping="true"
+                            class="vayvaProductUploadHint"/>
+
+                        <unified:FileUploader
+                            id="productImageUploader"
+                            multiple="true"
+                            maximumFileSize="5"
+                            fileType="jpg,jpeg,png,webp"
+                            change=".onImageSelection"
+                            placeholder="Select product images"
+                            buttonText="Browse Images"
+                            class="vayvaProductUploader"/>
+
+                        <Text
+                            text="{products>/selectedImagesText}"
+                            wrapping="true"
+                            class="vayvaProductSelectedImages"/>
+
+                    </VBox>
+
                 </VBox>
-
-            </VBox>
+            </ScrollContainer>
         </content>
 
         <beginButton>
             <Button
                 text="Save"
+                icon="sap-icon://save"
                 type="Emphasized"
                 press=".onSaveProduct"/>
         </beginButton>
@@ -172,6 +245,7 @@
         <endButton>
             <Button
                 text="Cancel"
+                icon="sap-icon://decline"
                 press=".onCloseDialog"/>
         </endButton>
 

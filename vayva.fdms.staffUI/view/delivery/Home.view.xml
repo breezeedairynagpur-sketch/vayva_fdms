@@ -338,7 +338,10 @@
                                     unit="₹"/>
 
                                 <ObjectStatus
-                                    text="{dashboard>order_status}"
+                                    text="{
+        path: 'dashboard>order_status',
+        formatter: '.formatter.formatOrderStatus'
+    }"
                                     state="Information"/>
 
                                 <Button

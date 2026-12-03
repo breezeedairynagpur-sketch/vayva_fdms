@@ -5,7 +5,7 @@
     xmlns="sap.m"
     xmlns:core="sap.ui.core">
 
-    <Page
+    <Page showHeader="false"
         title="Site Settings"
         showNavButton="true"
         navButtonPress=".onNavBack"
@@ -24,20 +24,17 @@
                         wrap="Wrap">
 
                         <VBox class="vayva-site-hero-content">
-
-                            <Text
-                                text="ADMINISTRATION / CONFIGURATION"
-                                class="vayva-site-eyebrow"/>
+ 
 
                             <Title
                                 text="Site Control Center"
                                 level="H1"
                                 class="vayva-site-hero-title"/>
 
-                            <Text
+                            <!-- <Text
                                 text="Configure delivery policies, payment options, serviceable locations and store operations."
                                 wrapping="true"
-                                class="vayva-site-hero-description"/>
+                                class="vayva-site-hero-description"/> -->
 
                         </VBox>
 
@@ -405,19 +402,19 @@
                                                     <Text text="PIN Code"/>
                                                 </Column>
 
-                                                <Column width="13rem">
+                                                <Column width="10rem">
                                                     <Text text="Area"/>
                                                 </Column>
 
-                                                <Column width="11rem">
+                                                <Column width="10rem">
                                                     <Text text="City"/>
                                                 </Column>
 
-                                                <Column width="10rem">
+                                                <Column width="7rem">
                                                     <Text text="Delivery Days"/>
                                                 </Column>
 
-                                                <Column width="9rem">
+                                                <Column width="6rem">
                                                     <Text text="Status"/>
                                                 </Column>
 
@@ -561,11 +558,11 @@
 
                                             <columns>
 
-                                                <Column width="13rem">
+                                                <Column width="8rem">
                                                     <Text text="Store"/>
                                                 </Column>
 
-                                                <Column width="9rem">
+                                                <Column width="6rem">
                                                     <Text text="Code"/>
                                                 </Column>
 
@@ -573,7 +570,7 @@
                                                     <Text text="City"/>
                                                 </Column>
 
-                                                <Column width="8rem">
+                                                <Column width="6rem">
                                                     <Text text="PIN"/>
                                                 </Column>
 
@@ -581,7 +578,7 @@
                                                     <Text text="Default"/>
                                                 </Column>
 
-                                                <Column width="8rem">
+                                                <Column width="6rem">
                                                     <Text text="Status"/>
                                                 </Column>
 

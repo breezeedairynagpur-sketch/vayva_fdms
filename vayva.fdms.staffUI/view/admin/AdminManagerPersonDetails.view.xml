@@ -7,7 +7,7 @@
     xmlns:l="sap.ui.layout">
 
     <Page
-        title="Manager Intelligence"
+        title="Manager Person Detail"
         showNavButton="true"
         navButtonPress=".onNavBack"
         class="vayva-manager-intel">
@@ -33,9 +33,7 @@
                             </VBox>
 
                             <VBox class="vmi-profile-info">
-                                <Text
-                                    text="MANAGEMENT PROFILE"
-                                    class="vmi-eyebrow"/>
+                              
 
                                 <Title
                                     text="{managerDetail>/profile/full_name}"
@@ -50,13 +48,13 @@
                                     text="Mobile: {managerDetail>/profile/mobile}"
                                     class="vmi-profile-meta"/>
 
-                                <ObjectStatus
+                                
+                            </VBox>
+                        </HBox>
+                        <ObjectStatus
                                     text="{managerDetail>/profile/status}"
                                     state="{managerDetail>/profile/statusState}"
                                     class="vmi-profile-status"/>
-                            </VBox>
-                        </HBox>
-
                         <Button
                             icon="sap-icon://refresh"
                             text="Refresh Data"
@@ -64,15 +62,7 @@
                             press=".onRefresh"
                             class="vmi-refresh-button"/>
                     </HBox>
-
-                    <HBox
-                        justifyContent="SpaceBetween"
-                        wrap="Wrap"
-                        class="vmi-profile-footer">
-
-                        <Text text="VAYVA MANAGEMENT OPERATIONS"/>
-                        <Text text="Performance &amp; Financial Overview"/>
-                    </HBox>
+ 
                 </VBox>
 
                 <!-- MANAGER PERFORMANCE -->
@@ -92,7 +82,7 @@
                     </HBox>
 
                     <l:Grid
-                        defaultSpan="XL3 L3 M6 S12"
+                        defaultSpan="XL2 L2 M4 S12"
                         class="vmi-grid">
 
                         <VBox class="vmi-kpi-card vmi-navy">

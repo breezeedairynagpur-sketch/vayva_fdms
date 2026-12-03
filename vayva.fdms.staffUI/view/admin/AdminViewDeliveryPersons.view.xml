@@ -5,7 +5,7 @@
     xmlns="sap.m"
     xmlns:core="sap.ui.core">
 
-    <Page
+    <Page showHeader="false"
         title="Delivery Workforce"
         showNavButton="true"
         navButtonPress=".onNavBack"
@@ -15,28 +15,16 @@
             <VBox class="vdc-content">
 
                 <!-- HERO HEADER -->
-                <VBox class="vdc-hero">
+                  <VBox class="vdc-hero">
+
                     <HBox
                         justifyContent="SpaceBetween"
                         alignItems="Center"
                         wrap="Wrap">
 
-                        <HBox
-                            alignItems="Center"
-                            class="vdc-hero-main">
-
-                            <VBox class="vdc-hero-icon">
-                                <core:Icon
-                                    src="sap-icon://shipping-status"
-                                    size="2.2rem"/>
-                            </VBox>
-
-                            <VBox class="vdc-hero-info">
-                                <Text
-                                    text="VAYVA OPERATIONS CONTROL"
-                                    class="vdc-eyebrow"/>
-
-                                <Title
+                        <VBox class="vdc-hero-main">
+                          
+                              <Title
                                     text="Delivery Persons"
                                     level="H1"
                                     class="vdc-hero-title"/>
@@ -44,65 +32,26 @@
                                 <Text
                                     text="Monitor delivery staff performance, orders and COD collections."
                                     class="vdc-hero-description"/>
-                            </VBox>
-                        </HBox>
+                        </VBox>
 
                         <Button
-                            icon="sap-icon://refresh"
                             text="Refresh Data"
+                            icon="sap-icon://refresh"
                             type="Emphasized"
                             press=".onRefresh"
-                            class="vdc-refresh-button"/>
+                            class="vayva-manager-refresh"/>
                     </HBox>
 
-                    <HBox
-                        justifyContent="SpaceBetween"
-                        wrap="Wrap"
-                        class="vdc-hero-footer">
-
-                        <Text text="DELIVERY WORKFORCE MANAGEMENT"/>
-                        <Text text="Performance • Operations • Cash Monitoring"/>
-                    </HBox>
+                   
                 </VBox>
+
+             
 
                 <!-- DIRECTORY INTRODUCTION -->
                 <VBox class="vdc-section">
-                    <HBox
-                        alignItems="Center"
-                        class="vdc-section-heading">
+                    
 
-                        <VBox class="vdc-section-icon">
-                            <core:Icon src="sap-icon://group"/>
-                        </VBox>
-
-                        <VBox>
-                            <Title text="Delivery Staff Directory" level="H3"/>
-                            <Text text="Select a delivery person to inspect their complete profile and performance"/>
-                        </VBox>
-                    </HBox>
-
-                    <!-- SEARCH -->
-                    <VBox class="vdc-search-card">
-                        <HBox
-                            alignItems="Center"
-                            wrap="Wrap"
-                            class="vdc-search-header">
-
-                            <VBox>
-                                <Text text="SEARCH WORKFORCE" class="vdc-search-label"/>
-                                <Text text="Find staff by name, mobile number or ID" class="vdc-search-caption"/>
-                            </VBox>
-
-                            <ObjectStatus
-                                text="Live Directory"
-                                state="Success"/>
-                        </HBox>
-
-                        <SearchField
-                            placeholder="Search delivery person by name, mobile or ID..."
-                            liveChange=".onSearch"
-                            class="vdc-search-field"/>
-                    </VBox>
+                
 
                     <!-- DELIVERY PERSON TABLE -->
                     <VBox class="vdc-table-card">
@@ -117,9 +66,10 @@
                                 <Text text="Staff performance and COD collection overview"/>
                             </VBox>
 
-                            <ObjectStatus
-                                text="Select a row to view details"
-                                state="Information"/>
+                             <SearchField
+                            placeholder="Search delivery person by name, mobile or ID..."
+                            liveChange=".onSearch"
+                            class="vdc-search-field"/>
                         </HBox>
 
                         <Table
@@ -222,7 +172,7 @@
                 </VBox>
 
                 <!-- BRAND SIGNATURE -->
-                <VBox
+                <VBox visible="false"
                     class="vdc-brand-signature"
                     alignItems="Center">
 

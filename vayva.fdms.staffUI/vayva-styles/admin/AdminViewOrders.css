@@ -594,3 +594,314 @@
         font-size: 17px !important;
     }
 }
+
+
+/* =========================================================
+   VAYVA ADMIN ORDER MANAGEMENT
+   Compact Premium Header + Navy & Metallic Gold
+========================================================= */
+
+.vayvaOrdersPage {
+    background: #f3f5f9 !important;
+}
+
+.vayvaOrdersPage .vayvaOrdersContainer {
+    padding: 20px 26px;
+    box-sizing: border-box;
+    gap: 17px;
+}
+
+/* PAGE HEADER */
+
+.vayvaOrdersPage .vayvaOrdersPageHeader {
+    position: relative;
+    overflow: hidden;
+    padding: 19px 24px;
+    border-radius: 15px;
+    background:
+        radial-gradient(circle at 90% 10%, rgba(234,177,59,0.20), transparent 30%),
+        linear-gradient(120deg, #071a35, #102b50 55%, #173b74);
+    border: 1px solid rgba(234,177,59,0.25);
+    box-shadow: 0 8px 22px rgba(7,26,53,0.14);
+}
+
+.vayvaOrdersPage .vayvaOrdersPageHeader::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 24px;
+    width: 75px;
+    height: 3px;
+    background: linear-gradient(90deg, #f3c45c, #d69a20);
+    border-radius: 5px;
+}
+
+.vayvaOrdersPage .vayvaOrdersPageTitle {
+    color: #fffdf7 !important;
+    font-size: 21px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.3px;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* HEADER BADGE */
+
+.vayvaOrdersPage .vayvaOrdersPageHeader .sapMObjStatus {
+    padding: 7px 13px;
+    border: 1px solid rgba(243,196,92,0.4);
+    border-radius: 20px;
+    background: rgba(255,255,255,0.09);
+}
+
+.vayvaOrdersPage .vayvaOrdersPageHeader .sapMObjStatusText,
+.vayvaOrdersPage .vayvaOrdersPageHeader .sapMObjStatusIcon {
+    color: #f3c45c !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+}
+
+/* MAIN TABLE CARD */
+
+.vayvaOrdersPage .vayvaOrdersMainCard {
+    overflow: hidden;
+    border: 1px solid #e7ebf2;
+    border-radius: 15px;
+    background: #ffffff;
+    box-shadow: 0 7px 22px rgba(16,43,80,0.065);
+}
+
+/* TABLE TOOLBAR */
+
+.vayvaOrdersPage .vayvaOrdersToolbar {
+    padding: 17px 20px;
+    gap: 14px;
+    border-bottom: 1px solid #edf0f5;
+    background: linear-gradient(110deg, #ffffff, #fafbfe);
+}
+
+.vayvaOrdersPage .vayvaOrdersTableHeading {
+    gap: 3px;
+}
+
+.vayvaOrdersPage .vayvaOrdersSectionTitle {
+    color: #102b50 !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+}
+
+.vayvaOrdersPage .vayvaOrdersSectionSubtitle {
+    color: #8591a3 !important;
+    font-size: 10px !important;
+}
+
+/* SEARCH AND FILTERS */
+
+.vayvaOrdersPage .vayvaOrdersToolbarFilters {
+    gap: 8px;
+}
+
+.vayvaOrdersPage .vayvaOrdersSearch .sapMSFF,
+.vayvaOrdersPage .vayvaOrdersSelect .sapMSlt {
+    border: 1px solid #dfe5ee !important;
+    border-radius: 8px !important;
+    background: #ffffff !important;
+}
+
+.vayvaOrdersPage .vayvaOrdersSearch .sapMSFF:hover,
+.vayvaOrdersPage .vayvaOrdersSelect .sapMSlt:hover {
+    border-color: #d69a20 !important;
+}
+
+.vayvaOrdersPage .vayvaOrdersSearch .sapMSFI,
+.vayvaOrdersPage .vayvaOrdersSelect .sapMSltLabel {
+    color: #173b74 !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+}
+
+/* REFRESH BUTTON */
+
+.vayvaOrdersPage .vayvaOrdersRefreshButton .sapMBtnInner {
+    min-height: 34px;
+    border: 1px solid #d69a20 !important;
+    border-radius: 8px !important;
+    background: linear-gradient(135deg, #f3c45c, #d69a20) !important;
+    text-shadow: none !important;
+}
+
+.vayvaOrdersPage .vayvaOrdersRefreshButton .sapMBtnContent,
+.vayvaOrdersPage .vayvaOrdersRefreshButton .sapMBtnIcon {
+    color: #102b50 !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+}
+
+/* TABLE */
+
+.vayvaOrdersPage .vayvaOrdersTable {
+    background: #ffffff;
+}
+
+.vayvaOrdersPage .vayvaOrdersTable .sapMListTblHeaderCell {
+    background: #f5f7fb !important;
+    border-bottom: 1px solid #e6ebf2 !important;
+    padding-top: 13px;
+    padding-bottom: 13px;
+}
+
+.vayvaOrdersPage .vayvaOrdersTable .sapMListTblHeaderCell .sapMText {
+    color: #64748b !important;
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.6px;
+}
+
+.vayvaOrdersPage .vayvaOrdersTable .sapMListTblCell {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #edf0f5 !important;
+    vertical-align: middle;
+}
+
+.vayvaOrdersPage .vayvaOrdersTable .sapMListTblRow:hover {
+    background: #fbf8ef !important;
+}
+
+/* ORDER INFORMATION */
+
+.vayvaOrdersPage .vayvaOrderIdentifier .sapMObjectIdentifierTitle {
+    color: #173b74 !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+}
+
+.vayvaOrdersPage .vayvaOrderIdentifier .sapMObjectIdentifierText {
+    color: #98a2b2 !important;
+    font-size: 9px !important;
+}
+
+.vayvaOrdersPage .vayvaOrderCustomer {
+    color: #334155 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+}
+
+/* STATUS BADGES */
+
+.vayvaOrdersPage .vayvaOrderStatus,
+.vayvaOrdersPage .vayvaPaymentStatus {
+    padding: 5px 8px;
+    border-radius: 20px;
+    background: #f1f5fb;
+}
+
+.vayvaOrdersPage .vayvaOrderStatus .sapMObjStatusText,
+.vayvaOrdersPage .vayvaPaymentStatus .sapMObjStatusText {
+    font-size: 9px !important;
+    font-weight: 800 !important;
+}
+
+/* AMOUNTS */
+
+.vayvaOrdersPage .vayvaOrderAmount .sapMObjectNumberText,
+.vayvaOrdersPage .vayvaCodAmount .sapMObjectNumberText {
+    color: #173b74 !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+}
+
+.vayvaOrdersPage .vayvaOrderAmount .sapMObjectNumberUnit,
+.vayvaOrdersPage .vayvaCodAmount .sapMObjectNumberUnit {
+    color: #b7831c !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+}
+
+/* COUNT */
+
+.vayvaOrdersPage .vayvaOrderCount .sapMObjectNumberText {
+    color: #173b74 !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+}
+
+/* TABLE FOOTER */
+
+.vayvaOrdersPage .vayvaOrdersTableFooter {
+    padding: 13px 19px;
+    gap: 10px;
+    background: #fafbfd;
+    border-top: 1px solid #edf0f5;
+}
+
+.vayvaOrdersPage .vayvaOrdersFooterInfo {
+    gap: 7px;
+}
+
+.vayvaOrdersPage .vayvaOrdersFooterInfo .sapUiIcon {
+    color: #d69a20 !important;
+    font-size: 12px;
+}
+
+.vayvaOrdersPage .vayvaOrdersFooterInfo .sapMText {
+    color: #7c899b !important;
+    font-size: 10px !important;
+}
+
+.vayvaOrdersPage .vayvaOrdersCountBadge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #f1f5fb;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .vayvaOrdersPage .vayvaOrdersContainer {
+        padding: 16px;
+    }
+
+    .vayvaOrdersPage .vayvaOrdersToolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .vayvaOrdersPage .vayvaOrdersToolbarFilters {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 600px) {
+    .vayvaOrdersPage .vayvaOrdersContainer {
+        padding: 11px 9px;
+        gap: 12px;
+    }
+
+    .vayvaOrdersPage .vayvaOrdersPageHeader {
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    .vayvaOrdersPage .vayvaOrdersPageTitle {
+        font-size: 18px !important;
+    }
+
+    .vayvaOrdersPage .vayvaOrdersToolbar {
+        padding: 14px;
+    }
+
+    .vayvaOrdersPage .vayvaOrdersToolbarFilters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .vayvaOrdersPage .vayvaOrdersToolbarFilters > * {
+        width: 100% !important;
+    }
+
+    .vayvaOrdersPage .vayvaOrdersTableFooter {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

@@ -5,7 +5,7 @@
     xmlns="sap.m"
     xmlns:core="sap.ui.core">
 
-    <Page
+    <Page showHeader="false"
         title="Manage Customers"
         enableScrolling="true"
         class="vayva-customer-command">
@@ -23,9 +23,7 @@
 
                         <VBox class="vayva-customer-hero-content">
 
-                            <Text
-                                text="ADMINISTRATION / CUSTOMER RELATIONSHIPS"
-                                class="vayva-customer-eyebrow"/>
+                            
 
                             <Title
                                 text="Customer Management"
@@ -47,31 +45,17 @@
                             class="vayva-customer-refresh"/>
 
                     </HBox>
-
-                    <HBox
-                        wrap="Wrap"
-                        alignItems="Center"
-                        class="vayva-customer-hero-meta">
-
-                        <HBox alignItems="Center">
-                            <core:Icon
-                                src="sap-icon://group"
-                                class="vayva-customer-meta-icon"/>
-                            <Text text="Customer Directory"/>
-                        </HBox>
-
-                        <HBox alignItems="Center">
-                            <core:Icon
-                                src="sap-icon://shield"
-                                class="vayva-customer-meta-icon"/>
-                            <Text text="Account Administration"/>
-                        </HBox>
-
-                    </HBox>
+ 
 
                 </VBox>
 
-                <!-- DIRECTORY HEADER -->
+               
+ 
+
+                <!-- CUSTOMER TABLE -->
+                <VBox class="vayva-customer-table-panel">
+
+                     <!-- DIRECTORY HEADER -->
                 <HBox
                     alignItems="Center"
                     justifyContent="SpaceBetween"
@@ -89,42 +73,11 @@
                             class="vayva-customer-section-subtitle"/>
                     </VBox>
 
-                    <ObjectStatus
-                        text="Account Directory"
-                        state="Information"
-                        icon="sap-icon://customer"
-                        class="vayva-customer-directory-status"/>
-
-                </HBox>
-
-                <!-- SEARCH AND FILTER -->
-                <VBox class="vayva-customer-filter-panel">
-
-                    <HBox
-                        alignItems="Center"
-                        class="vayva-customer-panel-heading">
-
-                        <core:Icon
-                            src="sap-icon://filter"
-                            class="vayva-customer-panel-icon"/>
-
-                        <Title
-                            text="Search &amp; Filter Customers"
-                            level="H4"
-                            class="vayva-customer-panel-title"/>
-
-                    </HBox>
-
-                    <HBox
-                        wrap="Wrap"
-                        alignItems="End"
-                        class="vayva-customer-filter-controls">
-
-                        <VBox class="vayva-customer-search-box">
+                   <VBox class="vayva-customer-search-box sapUiMediumMarginBegin">
                             <Label text="Search Customers"/>
 
                             <SearchField
-                                width="100%"
+                                width="80%"
                                 placeholder="Name, mobile, email or customer code"
                                 liveChange=".onSearch"
                                 search=".onSearch"/>
@@ -149,35 +102,7 @@
                             </Select>
                         </VBox>
 
-                    </HBox>
-
-                </VBox>
-
-                <!-- CUSTOMER TABLE -->
-                <VBox class="vayva-customer-table-panel">
-
-                    <HBox
-                        alignItems="Center"
-                        justifyContent="SpaceBetween"
-                        wrap="Wrap"
-                        class="vayva-customer-table-heading">
-
-                        <VBox>
-                            <Title
-                                text="Registered Customers"
-                                level="H3"
-                                class="vayva-customer-table-title"/>
-
-                            <Text
-                                text="Customer profiles and account information"
-                                class="vayva-customer-table-subtitle"/>
-                        </VBox>
-
-                        <core:Icon
-                            src="sap-icon://customer-and-contacts"
-                            class="vayva-customer-table-heading-icon"/>
-
-                    </HBox>
+                </HBox>
 
                     <ScrollContainer
                         horizontal="true"
@@ -199,19 +124,19 @@
                                     <Text text="Customer Code"/>
                                 </Column>
 
-                                <Column width="13rem">
+                                <Column width="8rem">
                                     <Text text="Customer"/>
                                 </Column>
 
-                                <Column width="10rem">
+                                <Column width="8rem">
                                     <Text text="Mobile"/>
                                 </Column>
 
-                                <Column width="15rem">
+                                <Column width="11rem">
                                     <Text text="Email Address"/>
                                 </Column>
 
-                                <Column width="8rem">
+                                <Column width="6rem">
                                     <Text text="Status"/>
                                 </Column>
 
@@ -265,7 +190,10 @@
                                             class="vayva-customer-status"/>
 
                                         <Text
-                                            text="{customers>created_at}"
+                                            text="{
+        path: 'customers>created_at',
+        formatter: '.formatter.formatDateTime'
+    }"
                                             class="vayva-customer-date"/>
 
                                         <HBox

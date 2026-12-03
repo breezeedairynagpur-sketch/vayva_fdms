@@ -5,16 +5,31 @@ sap.ui.define([
     "sap/ui/model/json/JSONModel",
     "sap/ui/core/Fragment",
     "sap/m/MessageToast",
-    "sap/m/MessageBox"
-], function (BaseController, Controller, JSONModel, Fragment, MessageToast, MessageBox) {
+    "sap/m/MessageBox",
+    "./formatter/formatter", 
+    'sap/ui/core/BusyIndicator'
+], function (BaseController, Controller, JSONModel, Fragment, MessageToast, MessageBox,formatter,BusyIndicator) {
     "use strict";
 
     return BaseController.extend("vayvaFDMSStaffUI.controller.admin.ManageCustomers", {
-
+        formatter:formatter,
         API_URL: "/api/admin-customers",
 
         onInit: function () {
-            this._page = 1;
+            
+        let bLoggedIn = this.setUpdateLoginUIFlag();
+                if (!bLoggedIn) {
+                    this.getOwnerComponent().getRouter().navTo("home");
+                }
+                var oRouter = this.getOwnerComponent().getRouter();		
+                oRouter.getRoute("manageCustomers").attachPatternMatched(this._onRouteMatched, this);
+            },
+            _onRouteMatched:function(){
+                let bLoggedIn = this.setUpdateLoginUIFlag();
+                if (!bLoggedIn) {
+                    this.getOwnerComponent().getRouter().navTo("home");
+                }
+                this._page = 1;
             this._limit = 20;
             this._search = "";
             this._filterStatus = "";
@@ -35,18 +50,6 @@ sap.ui.define([
             this.getView().setModel(new JSONModel({}), "addressForm");
 
             this._loadCustomers();
-        let bLoggedIn = this.setUpdateLoginUIFlag();
-                if (!bLoggedIn) {
-                    this.getOwnerComponent().getRouter().navTo("home");
-                }
-                var oRouter = this.getOwnerComponent().getRouter();		
-                oRouter.getRoute("manageCustomers").attachPatternMatched(this._onRouteMatched, this);
-            },
-            _onRouteMatched:function(){
-                let bLoggedIn = this.setUpdateLoginUIFlag();
-                if (!bLoggedIn) {
-                    this.getOwnerComponent().getRouter().navTo("home");
-                }
             },
 
         _request: async function (url, options) {
@@ -104,6 +107,7 @@ sap.ui.define([
         },
 
         _loadCustomers: async function () {
+            BusyIndicator.show(1)
             try {
                 var query = new URLSearchParams({
                     search: this._search,
@@ -137,8 +141,10 @@ sap.ui.define([
                     paginationText: "Page " + this._page + " of " +
                         totalPages + " | Total customers: " + total
                 });
+                BusyIndicator.hide()
 
             } catch (error) {
+                 BusyIndicator.hide()
                 MessageBox.error("Unable to load customers: " + error.message);
             }
         },
@@ -181,7 +187,7 @@ sap.ui.define([
         onViewCustomer: async function (event) {
             try {
                 var customer = this._getSelectedCustomer(event);
-
+                 BusyIndicator.show()
                 var result = await this._request(
                     this.API_URL + "/" + customer.id
                 );
@@ -208,8 +214,10 @@ this.getView().setModel(
 
                 var dialog = await this._openFragment("View");
                 dialog.open();
+                 BusyIndicator.hide()
 
             } catch (error) {
+                 BusyIndicator.hide()
                 MessageBox.error("Unable to view customer: " + error.message);
             }
         },
@@ -217,25 +225,28 @@ this.getView().setModel(
        
 
         
-
-        onChangeStatus: function (oEvent) {
+onChangeStatus: function (oEvent) {
     const oButton = oEvent.getSource();
     const oContext = oButton.getBindingContext("customers");
     const oData = oContext.getObject();
 
     if (!this._statusPopover) {
         this._statusPopover = new sap.m.Popover({
-            title: "Change Status",
+            title: "Change Customer Status",
             placement: sap.m.PlacementType.Bottom,
-            contentWidth: "250px",
+            contentWidth: "300px",
+
             content: [
                 new sap.m.VBox({
                     width: "100%",
                     items: [
+                        
+
                         new sap.m.Label({
-                            text: "Status",
+                            text: "Select New Status",
                             labelFor: "statusSelect"
-                        }),
+                        }).addStyleClass("vayvaStatusLabel"),
+
                         new sap.m.Select("statusSelect", {
                             width: "100%",
                             items: [
@@ -252,43 +263,44 @@ this.getView().setModel(
                                     text: "Blocked"
                                 })
                             ]
-                        })
+                        }).addStyleClass("vayvaStatusSelect")
                     ]
-                }).addStyleClass("sapUiSmallMargin")
+                }).addStyleClass("vayvaStatusContent")
             ],
+
             footer: new sap.m.Toolbar({
                 content: [
                     new sap.m.ToolbarSpacer(),
+
                     new sap.m.Button({
                         text: "Cancel",
                         press: function () {
                             this._statusPopover.close();
                         }.bind(this)
-                    }),
+                    }).addStyleClass("vayvaStatusCancelButton"),
+
                     new sap.m.Button({
-                        text: "Save",
+                        text: "Save Status",
+                        icon: "sap-icon://accept",
                         type: "Emphasized",
                         press: this.onSaveStatus.bind(this)
-                    })
+                    }).addStyleClass("vayvaStatusSaveButton")
                 ]
-            })
-        });
+            }).addStyleClass("vayvaStatusFooter")
+        }).addStyleClass("vayvaCustomerStatusPopover");
 
         this.getView().addDependent(this._statusPopover);
     }
 
-    // Store selected record
     this._selectedStatusRecord = oData;
-
-    // Store selected record ID
     this._selectedStatusId = oData.id;
 
-    // Set existing status
     sap.ui.core.Element.getElementById("statusSelect")
         .setSelectedKey(oData.status || "active");
 
     this._statusPopover.openBy(oButton);
 },
+     
 
        onSaveStatus: async function () {
     const oSelect = sap.ui.core.Element.getElementById("statusSelect");
@@ -296,6 +308,7 @@ this.getView().setModel(
     const id = this._selectedStatusId;
 
     try {
+         BusyIndicator.show()
         const response = await fetch(
             `/api/admin-customers/${id}/status`,
             {
@@ -310,6 +323,7 @@ this.getView().setModel(
         );
 
         const result = await response.json();
+         BusyIndicator.hide()
 
         if (!response.ok || !result.success) {
             throw new Error(result.message || "Status update failed");
@@ -322,6 +336,7 @@ this.getView().setModel(
         this.onRefresh();
 
     } catch (error) {
+         BusyIndicator.hide()
         sap.m.MessageBox.error(error.message);
     }
 },
@@ -343,8 +358,9 @@ onManageAddresses: async function (event) {
 
         var dialog = await this._openFragment("Address");
         dialog.open();
-
+ BusyIndicator.hide()
     } catch (error) {
+         BusyIndicator.hide()
         sap.m.MessageBox.error(
             "Unable to load addresses: " + error.message
         );
@@ -352,10 +368,11 @@ onManageAddresses: async function (event) {
 },
 
 _reloadAddresses: async function () {
+     BusyIndicator.show()
     var result = await this._request(
         this.API_URL + "/" + this._selectedCustomer.id + "/addresses"
     );
-
+ BusyIndicator.hide()
     this.getView().getModel("addresses").setData(result.data || []);
 },
 

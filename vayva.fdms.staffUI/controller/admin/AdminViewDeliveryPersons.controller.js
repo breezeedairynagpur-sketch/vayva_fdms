@@ -4,14 +4,15 @@ sap.ui.define([
     "sap/ui/model/json/JSONModel",
     "sap/m/MessageBox",
     "sap/m/MessageToast",
-    "sap/ui/core/routing/History"
+    "sap/ui/core/routing/History",
+    'sap/ui/core/BusyIndicator'
 ], function (
     BaseController,
     Controller,
     JSONModel,
     MessageBox,
     MessageToast,
-    History
+    History,BusyIndicator
 ) {
     "use strict";
 
@@ -21,14 +22,7 @@ sap.ui.define([
 
             onInit: function () {
 
-                this.getView().setModel(
-                    new JSONModel({
-                        items: []
-                    }),
-                    "deliveryPersons"
-                );
-
-                this.loadDeliveryPersons();
+               
            let bLoggedIn = this.setUpdateLoginUIFlag();
                 if (!bLoggedIn) {
                     this.getOwnerComponent().getRouter().navTo("home");
@@ -40,7 +34,16 @@ sap.ui.define([
                 let bLoggedIn = this.setUpdateLoginUIFlag();
                 if (!bLoggedIn) {
                     this.getOwnerComponent().getRouter().navTo("home");
-                }
+                } 
+                
+                this.getView().setModel(
+                    new JSONModel({
+                        items: []
+                    }),
+                    "deliveryPersons"
+                );
+
+                this.loadDeliveryPersons();
             },
 
             _api: function (path) {
@@ -48,7 +51,7 @@ sap.ui.define([
             },
 
             _request: async function (url, options) {
-
+BusyIndicator.show(1)
                 options = options || {};
 
                 const response = await fetch(url, {
@@ -60,7 +63,7 @@ sap.ui.define([
                 });
 
                 const result = await response.json();
-
+                BusyIndicator.hide()
                 if (!response.ok || result.success === false) {
                     throw new Error(
                         result.message || "Request failed"

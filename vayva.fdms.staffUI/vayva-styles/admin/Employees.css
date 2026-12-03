@@ -7,7 +7,21 @@
    Fully scoped page styling
 ============================================================ */
 
+.vayva-employee-hub__directory-header {
+    width: 100%;
+    flex-wrap: nowrap !important;
+    gap: 1rem;
+}
 
+.vayva-employee-hub__header-actions {
+    flex-wrap: nowrap !important;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.vayva-employee-hub__directory-header > .sapMFlexItem:first-child {
+    flex-shrink: 0;
+}
 /* PAGE BACKGROUND */
 
 .vayva-employee-hub .vayva-employee-hub__page {

@@ -39,7 +39,7 @@ const generateEmployeeCode = () =>
     `EMP${crypto.randomBytes(3).toString("hex").slice(0, 5).toUpperCase()}`;
 
 const generateTemporaryPassword = () =>
-    `Vayva@${crypto.randomBytes(6).toString("hex")}`;
+    `Breezee@${crypto.randomBytes(4).toString("hex")}`;
 
 const normalizeEmployeeData = data => {
     const firstName = clean(data.first_name);

@@ -543,3 +543,168 @@
         letter-spacing: 1.5px;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   VAYVA PREMIUM COD COLLECTION DIALOG
+========================================== */
+  
+
+/* Hero */
+
+.vayvaCODHero {
+    padding: 18px;
+    gap: 14px;
+    align-items: center;
+    border-radius: 16px;
+    background: linear-gradient(
+        135deg, #00347d, #518ff0);
+    box-shadow: 0 8px 20px rgba(7, 26, 53, 0.20);
+}
+
+.vayvaCODHeroIcon {
+    color: #F3C45C !important;
+    background: rgba(255, 255, 255, 0.10);
+    padding: 13px;
+    border: 1px solid rgba(243, 196, 92, 0.45);
+    border-radius: 13px;
+}
+
+.vayvaCODHeroTitle {
+    color: #FFFFFF !important;
+    font-weight: 800 !important;
+}
+
+.vayvaCODHeroSubtitle {
+    color: #DCE6F5 !important;
+    font-size: 0.78rem !important;
+}
+
+/* Order summary */
+
+.vayvaCODSummary {
+    padding: 18px;
+    gap: 8px;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #FFFFFF, #FFF9E9);
+    border: 1px solid #EAD9AD;
+    box-shadow: 0 5px 15px rgba(16, 43, 80, 0.07);
+}
+
+.vayvaCODLabel {
+    color: #64748B !important;
+    font-size: 0.70rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 1px;
+}
+
+.vayvaCODOrderNumber {
+    color: #102B50 !important;
+    font-size: 1.05rem !important;
+    font-weight: 800 !important;
+    margin-bottom: 10px;
+}
+ 
+
+/* Form */
+
+.vayvaCODForm {
+    padding: 18px;
+    gap: 9px;
+    border-radius: 15px;
+    background: #FFFFFF;
+    border: 1px solid #E5E9F0;
+    box-shadow: 0 5px 16px rgba(16, 43, 80, 0.06);
+}
+
+.vayvaCODFieldLabel {
+    color: #173B74 !important;
+    font-size: 0.82rem !important;
+    font-weight: 800 !important;
+    margin-top: 7px;
+}
+
+.vayvaCODInput .sapMInputBaseContentWrapper,
+.vayvaCODInput.sapMSlt,
+.vayvaCODInput .sapMTextAreaInner {
+    border: 1px solid #D9E0EA !important;
+    border-radius: 10px !important;
+    background: #FAFBFD !important;
+}
+
+.vayvaCODInput .sapMInputBaseContentWrapper:focus-within,
+.vayvaCODInput.sapMSlt.sapMSltFocused {
+    border-color: #D69A20 !important;
+    box-shadow: 0 0 0 2px rgba(234, 177, 59, 0.15) !important;
+}
+
+/* Footer buttons */
+
+.vayvaCODDialog .sapMDialogFooter {
+    background: #FFFFFF !important;
+    border-top: 1px solid #E5E9F0 !important;
+}
+
+.vayvaCODConfirmButton .sapMBtnInner {
+    background: linear-gradient(135deg, #173B74, #071A35) !important;
+    border: 1px solid #D69A20 !important;
+    border-radius: 9px !important;
+    box-shadow: 0 4px 10px rgba(7, 26, 53, 0.20);
+}
+
+.vayvaCODConfirmButton .sapMBtnContent,
+.vayvaCODConfirmButton .sapMBtnIcon {
+    color: #F3C45C !important;
+    font-weight: 800 !important;
+}
+
+.vayvaCODCancelButton .sapMBtnInner {
+    border-radius: 9px !important;
+    border: 1px solid #D9E0EA !important;
+    background: #FFFFFF !important;
+}
+
+.vayvaCODCancelButton .sapMBtnContent {
+    color: #475569 !important;
+    font-weight: 700 !important;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .vayvaCODContent {
+        padding: 12px;
+        gap: 13px;
+    }
+
+    .vayvaCODHero,
+    .vayvaCODSummary,
+    .vayvaCODForm {
+        padding: 14px;
+    }
+}

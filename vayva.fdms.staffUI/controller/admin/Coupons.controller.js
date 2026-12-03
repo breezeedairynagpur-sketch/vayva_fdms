@@ -4,22 +4,37 @@ sap.ui.define([
     "sap/ui/model/json/JSONModel",
     "sap/m/MessageToast",
     "sap/m/MessageBox",
-    "sap/ui/core/format/DateFormat"
+    "sap/ui/core/format/DateFormat",
+    "./formatter/formatter", 
+    'sap/ui/core/BusyIndicator'
 ], function (BaseController,
     Controller,
     JSONModel,
     MessageToast,
     MessageBox,
-    DateFormat
+    DateFormat,formatter,BusyIndicator
 ) {
     "use strict";
 
     return BaseController.extend("vayvaFDMSStaffUI.controller.admin.Coupons", {
 
         API: "/api/admin/coupons",
-
+formatter:formatter,
         onInit: function () {
-            this.getView().setModel(new JSONModel({
+            
+        let bLoggedIn = this.setUpdateLoginUIFlag();
+                if (!bLoggedIn) {
+                    this.getOwnerComponent().getRouter().navTo("home");
+                }
+                var oRouter = this.getOwnerComponent().getRouter();		
+                oRouter.getRoute("Coupons").attachPatternMatched(this._onRouteMatched, this);
+            },
+            _onRouteMatched:function(){
+                let bLoggedIn = this.setUpdateLoginUIFlag();
+                if (!bLoggedIn) {
+                    this.getOwnerComponent().getRouter().navTo("home");
+                }
+                this.getView().setModel(new JSONModel({
                 coupons: [],
                 kpis: {},
                 search: "",
@@ -39,21 +54,10 @@ sap.ui.define([
             }), "history");
 
             this._loadCoupons();
-        let bLoggedIn = this.setUpdateLoginUIFlag();
-                if (!bLoggedIn) {
-                    this.getOwnerComponent().getRouter().navTo("home");
-                }
-                var oRouter = this.getOwnerComponent().getRouter();		
-                oRouter.getRoute("Coupons").attachPatternMatched(this._onRouteMatched, this);
-            },
-            _onRouteMatched:function(){
-                let bLoggedIn = this.setUpdateLoginUIFlag();
-                if (!bLoggedIn) {
-                    this.getOwnerComponent().getRouter().navTo("home");
-                }
             },
 
         _request: async function (url, options) {
+            BusyIndicator.show()
             const response = await fetch(url, {
                 credentials: "include",
                 headers: {
@@ -63,7 +67,7 @@ sap.ui.define([
             });
 
             const result = await response.json();
-
+            BusyIndicator.hide()
             if (!response.ok || result.success === false) {
                 throw new Error(result.message || "Request failed");
             }

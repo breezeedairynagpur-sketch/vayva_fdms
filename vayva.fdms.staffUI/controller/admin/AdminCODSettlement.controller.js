@@ -8,8 +8,11 @@ sap.ui.define([
     "sap/m/Dialog",
     "sap/m/Label",
     "sap/m/Input",
+    "sap/m/Text",
     "sap/m/VBox",
-    "sap/m/Button"
+    "sap/m/Button",
+    "./formatter/formatter",
+    'sap/ui/core/BusyIndicator'
 ], function (BaseController,
     Controller,
     JSONModel,
@@ -17,17 +20,31 @@ sap.ui.define([
     MessageToast,
     Dialog,
     Label,
-    Input,
+    Input,Text,
     VBox,
-    Button
+    Button, formatter, BusyIndicator
 ) {
     "use strict";
 
     return BaseController.extend(
         "vayvaFDMSStaffUI.controller.admin.AdminCODSettlement",
         {
-
+            formatter: formatter,
             onInit: function () {
+
+                let bLoggedIn = this.setUpdateLoginUIFlag();
+                if (!bLoggedIn) {
+                    this.getOwnerComponent().getRouter().navTo("home");
+                }
+                var oRouter = this.getOwnerComponent().getRouter();
+                oRouter.getRoute("adminCODSettlement").attachPatternMatched(this._onRouteMatched, this);
+            },
+            _onRouteMatched: function () {
+                let bLoggedIn = this.setUpdateLoginUIFlag();
+                if (!bLoggedIn) {
+                    this.getOwnerComponent().getRouter().navTo("home");
+                }
+
                 this.getView().setModel(
                     new JSONModel({ items: [] }),
                     "settlements"
@@ -43,23 +60,11 @@ sap.ui.define([
                 );
 
                 this._loadSettlements();
-             let bLoggedIn = this.setUpdateLoginUIFlag();
-                if (!bLoggedIn) {
-                    this.getOwnerComponent().getRouter().navTo("home");
-                }
-                var oRouter = this.getOwnerComponent().getRouter();		
-                oRouter.getRoute("adminCODSettlement").attachPatternMatched(this._onRouteMatched, this);
-            },
-            _onRouteMatched:function(){
-                let bLoggedIn = this.setUpdateLoginUIFlag();
-                if (!bLoggedIn) {
-                    this.getOwnerComponent().getRouter().navTo("home");
-                }
             },
 
 
             _getUser: function () {
-                
+
                 return this.getSession()?.user;
             },
 
@@ -98,11 +103,13 @@ sap.ui.define([
                 try {
                     var identity = this._getIdentity();
 
+                    BusyIndicator.show(1)
                     var response = await fetch(
                         this._api() + "/settlements" + identity
                     );
 
                     var result = await response.json();
+                    BusyIndicator.hide(1)
 
                     if (!response.ok || result.success === false) {
                         throw new Error(result.message || "Failed to load settlements");
@@ -162,7 +169,107 @@ sap.ui.define([
                 this._openReceiveDialog(settlement);
             },
 
-            _openReceiveDialog: function (settlement) {
+_openReceiveDialog: function (settlement) {
+    var that = this;
+
+    var input = new Input({
+        type: "Number",
+        value: String(settlement.submitted_amount || 0),
+        width: "100%"
+    });
+
+    var remarks = new Input({
+        placeholder: "Enter receipt remarks",
+        width: "100%"
+    });
+
+    var dialog = new Dialog({
+        title: "Confirm Cash Receipt",
+        contentWidth: "400px",
+        draggable: true,
+        resizable: false,
+        stretchOnPhone: true,
+        class: "vayvaReceiveDialog sapUiContentPadding",
+
+        content: new VBox({
+            class: "vayvaReceiveContent",
+            items: [
+                new Label({
+                    text: "Settlement Number"
+                }),
+
+                new Text({
+                    text: settlement.settlement_number
+                }).addStyleClass("vayvaReceiveValue"),
+
+                new Label({
+                    text: "Submitted Amount"
+                }),
+
+                new Text({
+                    text: "₹ " + settlement.submitted_amount
+                }).addStyleClass("vayvaReceiveAmount"),
+
+                new Label({
+                    text: "Actual Cash Received"
+                }),
+
+                input,
+
+                new Label({
+                    text: "Receipt Remarks"
+                }),
+
+                remarks
+            ]
+        }),
+
+        beginButton: new Button({
+            text: "Confirm Receipt",
+            icon: "sap-icon://accept",
+            type: "Emphasized",
+            press: function () {
+                var amount = Number(input.getValue());
+
+                if (!Number.isFinite(amount) || amount < 0) {
+                    MessageBox.error("Enter a valid received amount");
+                    return;
+                }
+
+                if (amount > Number(settlement.submitted_amount)) {
+                    MessageBox.error(
+                        "Received amount cannot exceed submitted amount"
+                    );
+                    return;
+                }
+
+                dialog.close();
+
+                that._confirmSettlement(
+                    settlement.id,
+                    amount,
+                    remarks.getValue()
+                );
+            }
+        }).addStyleClass("vayvaReceiveConfirmButton"),
+
+        endButton: new Button({
+            text: "Cancel",
+            icon: "sap-icon://decline",
+            press: function () {
+                dialog.close();
+            }
+        }).addStyleClass("vayvaReceiveCancelButton"),
+
+        afterClose: function () {
+            dialog.destroy();
+        }
+    });
+
+    dialog.open();
+},
+
+            _openReceiveDialogBK: function (settlement) {
                 var that = this;
 
                 var input = new Input({
@@ -262,7 +369,7 @@ sap.ui.define([
             ) {
                 try {
                     var identity = this._getIdentity();
-
+                    BusyIndicator.show(1)
                     var response = await fetch(
                         this._api() +
                         "/settlements/" +
@@ -282,6 +389,7 @@ sap.ui.define([
                     );
 
                     var result = await response.json();
+                    BusyIndicator.hide(1)
 
                     if (!response.ok || result.success === false) {
                         throw new Error(

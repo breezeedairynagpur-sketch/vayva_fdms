@@ -8,7 +8,9 @@ sap.ui.define([
     "sap/m/Label",
     "sap/m/Input",
     "sap/m/TextArea",
-    "sap/m/Button"
+    "sap/m/Button",
+    "./formatter/formatter",
+    'sap/ui/core/BusyIndicator'
 ], function (BaseController,
     Controller,
     JSONModel,
@@ -17,14 +19,14 @@ sap.ui.define([
     Label,
     Input,
     TextArea,
-    Button
+    Button, formatter, BusyIndicator
 ) {
     "use strict";
 
     return BaseController.extend(
         "vayvaFDMSStaffUI.controller.admin.AdminOrderDetails",
         {
-
+            formatter: formatter,
             onInit: function () {
                 this.getView().setModel(
                     new JSONModel({
@@ -41,32 +43,34 @@ sap.ui.define([
                     "order"
                 );
 
-                this.getOwnerComponent()
-                    .getRouter()
-                    .getRoute("AdminOrderDetails")
-                    .attachPatternMatched(
-                        this._onRouteMatched,
-                        this
-                    );
-            let bLoggedIn = this.setUpdateLoginUIFlag();
-                if (!bLoggedIn) {
-                    this.getOwnerComponent().getRouter().navTo("home");
-                }
-                var oRouter = this.getOwnerComponent().getRouter();		
-                oRouter.getRoute("AdminOrderDetails").attachPatternMatched(this._onRouteMatched, this);
-            },
-            _onRouteMatched:function(){
+
                 let bLoggedIn = this.setUpdateLoginUIFlag();
                 if (!bLoggedIn) {
                     this.getOwnerComponent().getRouter().navTo("home");
                 }
+                var oRouter = this.getOwnerComponent().getRouter();
+                oRouter.getRoute("AdminOrderDetails").attachPatternMatched(this._onRouteMatched, this);
             },
-
-            /* ===============================
-               ROUTE
-            =============================== */
-
             _onRouteMatched: function (event) {
+                let bLoggedIn = this.setUpdateLoginUIFlag();
+                if (!bLoggedIn) {
+                    this.getOwnerComponent().getRouter().navTo("home");
+                }
+                this.getView().setModel(
+                    new JSONModel({
+                        order: {},
+                        assignments: [],
+                        deliveryHistory: [],
+                        statusHistory: [],
+                        codCollections: [],
+                        settlementHistory: [],
+                        paymentTransactions: [],
+                        refunds: [],
+                        codCollected: 0
+                    }),
+                    "order"
+                );
+
                 const id = event.getParameter("arguments").id;
 
                 this._orderId = id;
@@ -79,6 +83,7 @@ sap.ui.define([
 
             _loadDetails: async function (id) {
                 try {
+                    BusyIndicator.show()
                     const response = await fetch(
                         "/api/manage-order-cash/admin/orders/" +
                         encodeURIComponent(id),
@@ -92,6 +97,7 @@ sap.ui.define([
                     );
 
                     const result = await response.json();
+                    BusyIndicator.hide()
 
                     if (!response.ok || result.success === false) {
                         throw new Error(
@@ -114,79 +120,80 @@ sap.ui.define([
                         0
                     );
 
-                  
-                        const order = data.order || {};
-const orderStatus = String(
-    order.order_status || ""
-).toLowerCase();
 
-const paymentStatus = String(
-    order.payment_status || ""
-).toLowerCase();
+                    const order = data.order || {};
+                    const orderStatus = String(
+                        order.order_status || ""
+                    ).toLowerCase();
 
-const refunds = data.refunds || [];
-const refundStatus = String(
-    refunds[0]?.refund_status || ""
-).toLowerCase();
+                    const paymentStatus = String(
+                        order.payment_status || ""
+                    ).toLowerCase();
 
-const acceptedPaymentStatuses = [
-    "paid",
-    "completed",
-    "success",
-    "successful"
-];
+                    const refunds = data.refunds || [];
+                    const refundStatus = String(
+                        refunds[0]?.refund_status || ""
+                    ).toLowerCase();
 
-const restrictedStatuses = [
-    "delivered",
-    "cancelled",
-    "returned",
-    "return_initiated",
-    "refund_initiated",
-    "refunded"
-];
+                    const acceptedPaymentStatuses = [
+                        "paid",
+                        "completed",
+                        "success",
+                        "successful"
+                    ];
 
-const showRefundPanel = [
-    "cancelled",
-    "return_initiated",
-    "returned",
-    "delivered",
-    "refund_initiated",
-    "refunded"
-].includes(orderStatus);
+                    const restrictedStatuses = [
+                        "delivered",
+                        "cancelled",
+                        "returned",
+                        "return_initiated",
+                        "refund_initiated",
+                        "refunded"
+                    ];
 
-const canRefund =
-    orderStatus === "cancelled" &&
-    acceptedPaymentStatuses.includes(paymentStatus);
+                    const showRefundPanel = [
+                        "cancelled",
+                        "return_initiated",
+                        "returned",
+                        "delivered",
+                        "refund_initiated",
+                        "refunded"
+                    ].includes(orderStatus);
 
-this.getView()
-    .getModel("order")
-    .setData({
-        order: order,
-        assignments: data.assignments || [],
-        deliveryHistory: data.deliveryHistory || [],
-        statusHistory: data.statusHistory || [],
-        codCollections: collections,
-        settlementHistory: data.settlementHistory || [],
-        paymentTransactions: data.paymentTransactions || [],
-        refunds: refunds,
-        codCollected: codCollected,
+                    const canRefund =
+                        orderStatus === "cancelled" &&
+                        acceptedPaymentStatuses.includes(paymentStatus);
 
-        canCancel: !restrictedStatuses.includes(orderStatus),
-        canAssign: !restrictedStatuses.includes(orderStatus),
+                    this.getView()
+                        .getModel("order")
+                        .setData({
+                            order: order,
+                            assignments: data.assignments || [],
+                            deliveryHistory: data.deliveryHistory || [],
+                            statusHistory: data.statusHistory || [],
+                            codCollections: collections,
+                            settlementHistory: data.settlementHistory || [],
+                            paymentTransactions: data.paymentTransactions || [],
+                            refunds: refunds,
+                            codCollected: codCollected,
 
-        showRefundPanel: showRefundPanel,
+                            canCancel: !restrictedStatuses.includes(orderStatus),
+                            canAssign: !restrictedStatuses.includes(orderStatus),
 
-        canRefundProcessing:
-            canRefund && refundStatus === "pending",
+                            showRefundPanel: showRefundPanel,
 
-        canRefundSuccess:
-            canRefund && refundStatus === "processing",
+                            canRefundProcessing:
+                                canRefund && refundStatus === "pending",
 
-        refundDone:
-            refundStatus === "refunded"
-    });
+                            canRefundSuccess:
+                                canRefund && refundStatus === "processing",
+
+                            refundDone:
+                                refundStatus === "refunded"
+                        });
 
                 } catch (error) {
+                    BusyIndicator.hide()
                     MessageBox.error(error.message);
                 }
             },
@@ -290,7 +297,7 @@ this.getView()
                 reason
             ) {
                 try {
-                    const userDetail =  this.getSession()?.user;
+                    const userDetail = this.getSession()?.user;
 
                     const response = await fetch(
                         "/api/manage-order-cash/admin/orders/" +
@@ -437,7 +444,7 @@ this.getView()
                 remarks
             ) {
                 try {
-                    const userDetail =  this.getSession()?.user;
+                    const userDetail = this.getSession()?.user;
 
                     const response = await fetch(
                         "/api/manage-order-cash/admin/orders/" +

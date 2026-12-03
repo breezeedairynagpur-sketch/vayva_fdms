@@ -5,9 +5,9 @@
     xmlns="sap.m"
     xmlns:core="sap.ui.core">
 
-    <Page
+    <Page 
         title="Coupon Management"
-        showHeader="true"
+        showHeader="false"
         enableScrolling="true"
         class="vayva-coupon-mgmt">
 
@@ -18,19 +18,7 @@
 
                 <!-- PREMIUM PAGE INTRO -->
                 <VBox class="vayva-coupon-mgmt__intro">
-
-                    <HBox
-                        alignItems="Center"
-                        class="vayva-coupon-mgmt__eyebrow-wrap">
-
-                        <core:Icon
-                            src="sap-icon://marketing-campaign"
-                            class="vayva-coupon-mgmt__eyebrow-icon"/>
-
-                        <Text
-                            text="MARKETING &amp; PROMOTIONS"
-                            class="vayva-coupon-mgmt__eyebrow"/>
-                    </HBox>
+ 
 
                     <Title
                         text="Coupon Management"
@@ -136,25 +124,14 @@
 
                         <VBox class="vayva-coupon-mgmt__toolbar-heading">
                             <Text
-                                text="PROMOTIONAL CONTROL CENTER"
-                                class="vayva-coupon-mgmt__section-eyebrow"/>
-
-                            <Title
                                 text="Coupon Directory"
-                                level="H2"
-                                class="vayva-coupon-mgmt__section-title"/>
-
+                                class="vayva-coupon-mgmt__section-subtitle"/>
                             <Text
                                 text="Manage all discount codes and promotional offers"
-                                class="vayva-coupon-mgmt__section-subtitle"/>
+                                class="vayva-coupon-mgmt__section-eyebrow"/> 
                         </VBox>
 
-                        <Button
-                            text="Create Coupon"
-                            icon="sap-icon://add"
-                            type="Emphasized"
-                            press=".onCreateCoupon"
-                            class="vayva-coupon-mgmt__create-btn"/>
+                       
                     </HBox>
 
                     <!-- FILTERS -->
@@ -164,14 +141,14 @@
                         class="vayva-coupon-mgmt__filters">
 
                         <SearchField
-                            width="18rem"
+                            width="12rem"
                             placeholder="Search coupon code"
                             value="{coupon>/search}"
                             search=".onSearch"
                             class="vayva-coupon-mgmt__search"/>
 
                         <Select
-                            width="12rem"
+                            width="10rem"
                             selectedKey="{coupon>/statusFilter}"
                             change=".onFilterChange"
                             class="vayva-coupon-mgmt__select">
@@ -186,7 +163,7 @@
                         </Select>
 
                         <Select
-                            width="12rem"
+                            width="10rem"
                             selectedKey="{coupon>/typeFilter}"
                             change=".onFilterChange"
                             class="vayva-coupon-mgmt__select">
@@ -203,6 +180,12 @@
                             icon="sap-icon://clear-filter"
                             press=".onClearFilters"
                             class="vayva-coupon-mgmt__clear-btn"/>
+                        <Button
+                            text="Create Coupon"
+                            icon="sap-icon://add"
+                            type="Emphasized"
+                            press=".onCreateCoupon"
+                            class="vayva-coupon-mgmt__create-btn"/>
                     </HBox>
 
                     <!-- TABLE -->
@@ -217,7 +200,7 @@
                             class="vayva-coupon-mgmt__table">
 
                             <columns>
-                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                <Column width="12rem" minScreenWidth="Tablet" demandPopin="true">
                                     <Text text="Coupon Code"/>
                                 </Column>
 
@@ -283,9 +266,9 @@
 
                                         <Text text="{coupon>min_order_amount}"/>
 
-                                        <Text text="{coupon>start_date}"/>
+                                        <Text text="{ path: 'coupon>start_date', formatter: '.formatter.formatDateTime'}"/>
+                                        <Text text="{ path: 'coupon>expiry_date', formatter: '.formatter.formatDateTime'}"/>
 
-                                        <Text text="{coupon>expiry_date}"/>
 
                                         <ObjectNumber number="{coupon>total_usage}"/>
 
@@ -337,28 +320,7 @@
 
                 </VBox>
 
-                <!-- VAYVA BRAND SIGNATURE -->
-                <HBox
-                    justifyContent="Center"
-                    alignItems="Center"
-                    class="vayva-coupon-mgmt__signature">
-
-                    <VBox alignItems="Center">
-                        <Text
-                            text="DEVELOPED &amp; MAINTAINED BY"
-                            class="vayva-coupon-mgmt__signature-label"/>
-
-                        <Title
-                            text="VAYVA"
-                            level="H2"
-                            class="vayva-coupon-mgmt__signature-brand"/>
-
-                        <Text
-                            text="CRAFTING DIGITAL EXPERIENCES"
-                            class="vayva-coupon-mgmt__signature-tagline"/>
-                    </VBox>
-
-                </HBox>
+               
 
             </VBox>
         </content>

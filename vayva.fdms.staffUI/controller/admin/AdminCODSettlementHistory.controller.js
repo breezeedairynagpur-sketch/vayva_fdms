@@ -9,7 +9,9 @@ sap.ui.define([
     "sap/m/VBox",
     "sap/m/Label",
     "sap/m/Button",
-    "sap/m/MessageToast"
+    "sap/m/MessageToast",
+    "./formatter/formatter", 
+    'sap/ui/core/BusyIndicator'
 ], function (BaseController,
     Controller,
     JSONModel,
@@ -19,21 +21,16 @@ sap.ui.define([
     VBox,
     Label,
     Button,
-    MessageToast
+    MessageToast,formatter,BusyIndicator
 ) {
     "use strict";
 
     return BaseController.extend(
         "vayvaFDMSStaffUI.controller.admin.AdminCODSettlementHistory",
         {
-
+formatter:formatter,
             onInit: function () {
-                this.getView().setModel(
-                    new JSONModel({ items: [] }),
-                    "history"
-                );
-
-                this._loadHistory();
+                
              let bLoggedIn = this.setUpdateLoginUIFlag();
                 if (!bLoggedIn) {
                     this.getOwnerComponent().getRouter().navTo("home");
@@ -46,6 +43,12 @@ sap.ui.define([
                 if (!bLoggedIn) {
                     this.getOwnerComponent().getRouter().navTo("home");
                 }
+                this.getView().setModel(
+                    new JSONModel({ items: [] }),
+                    "history"
+                );
+
+                this._loadHistory();
             },
 
             _getUser: function () {
@@ -85,13 +88,14 @@ sap.ui.define([
             },
 
             _loadHistory: async function () {
+                BusyIndicator.show()
                 try {
                     var response = await fetch(
                         this._api() + "/settlements" + this._getIdentity()
                     );
 
                     var result = await response.json();
-
+  BusyIndicator.hide()
                     if (!response.ok || result.success === false) {
                         throw new Error(
                             result.message || "Unable to load settlement history"

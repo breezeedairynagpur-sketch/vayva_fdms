@@ -6,19 +6,59 @@
     <Dialog
         id="productDeleteDialog"
         title="Delete Product"
-        type="Message">
+        type="Message"
+        contentWidth="400px"
+        stretchOnPhone="true"
+        draggable="true"
+        class="vayvaProductDeleteDialog">
 
         <content>
-            <VBox class="sapUiSmallMargin">
-                <Text text="Are you sure you want to delete this product?"/>
-                <Title text="{products>/deleteProductName}" level="H4"/>
-                <Text text="This action cannot be undone."/>
+            <VBox class="vayvaProductDeleteContent">
+
+              
+
+                <Title
+                    text="Confirm Product Deletion"
+                    level="H4"
+                    class="vayvaProductDeleteHeading"/>
+
+                <Text
+                    text="Are you sure you want to delete this product?"
+                    wrapping="true"
+                    class="vayvaProductDeleteMessage"/>
+
+                <VBox class="vayvaProductDeleteNameBox">
+                    <Text
+                        text="PRODUCT"
+                        class="vayvaProductDeleteLabel"/>
+
+                    <Title
+                        text="{products>/deleteProductName}"
+                        level="H5"
+                        class="vayvaProductDeleteName"/>
+                </VBox>
+
+                <HBox
+                    alignItems="Center"
+                    class="vayvaProductDeleteWarning">
+
+                    <core:Icon
+                        src="sap-icon://alert"
+                        size="0.9rem"/>
+
+                    <Text
+                        text="This action cannot be undone."
+                        wrapping="true"/>
+
+                </HBox>
+
             </VBox>
         </content>
 
         <beginButton>
             <Button
                 text="Delete"
+                icon="sap-icon://delete"
                 type="Reject"
                 press=".onConfirmDelete"/>
         </beginButton>
@@ -26,6 +66,7 @@
         <endButton>
             <Button
                 text="Cancel"
+                icon="sap-icon://decline"
                 press=".onCloseDialog"/>
         </endButton>
 

@@ -5,7 +5,7 @@
     xmlns="sap.m"
     xmlns:core="sap.ui.core">
 
-    <Page
+    <Page showHeader="false"
         title="Employee Management"
         showNavButton="true"
         navButtonPress=".onNavBack"
@@ -21,10 +21,7 @@
                 <!-- PAGE INTRO -->
 
                 <VBox class="vayva-employee-hub__intro">
-
-                    <Text
-                        text="WORKFORCE &amp; ORGANIZATION"
-                        class="vayva-employee-hub__eyebrow"/>
+ 
 
                     <Title
                         text="Employee Management"
@@ -37,146 +34,7 @@
 
                 </VBox>
 
-                <!-- EMPLOYEE KPI -->
-
-                <HBox
-                    wrap="Wrap"
-                    class="vayva-employee-hub__kpis">
-
-                    <VBox class="vayva-employee-hub__kpi-card">
-
-                        <HBox
-                            justifyContent="SpaceBetween"
-                            alignItems="Center">
-
-                            <Text
-                                text="Total Employees"
-                                class="vayva-employee-hub__kpi-label"/>
-
-                            <core:Icon
-                                src="sap-icon://group"
-                                class="vayva-employee-hub__kpi-icon"/>
-
-                        </HBox>
-
-                        <ObjectNumber
-                            number="{employee>/kpi/total_employees}"
-                            emphasized="true"
-                            class="vayva-employee-hub__kpi-value"/>
-
-                        <Text
-                            text="Registered workforce"
-                            class="vayva-employee-hub__kpi-caption"/>
-
-                    </VBox>
-
-                    <VBox class="vayva-employee-hub__kpi-card">
-
-                        <HBox
-                            justifyContent="SpaceBetween"
-                            alignItems="Center">
-
-                            <Text
-                                text="Active Employees"
-                                class="vayva-employee-hub__kpi-label"/>
-
-                            <core:Icon
-                                src="sap-icon://accept"
-                                class="vayva-employee-hub__kpi-icon"/>
-
-                        </HBox>
-
-                        <ObjectNumber
-                            number="{employee>/kpi/active_employees}"
-                            state="Success"
-                            class="vayva-employee-hub__kpi-value"/>
-
-                        <Text
-                            text="Currently active"
-                            class="vayva-employee-hub__kpi-caption"/>
-
-                    </VBox>
-
-                    <VBox class="vayva-employee-hub__kpi-card">
-
-                        <HBox
-                            justifyContent="SpaceBetween"
-                            alignItems="Center">
-
-                            <Text
-                                text="Inactive Employees"
-                                class="vayva-employee-hub__kpi-label"/>
-
-                            <core:Icon
-                                src="sap-icon://pause"
-                                class="vayva-employee-hub__kpi-icon"/>
-
-                        </HBox>
-
-                        <ObjectNumber
-                            number="{employee>/kpi/inactive_employees}"
-                            class="vayva-employee-hub__kpi-value"/>
-
-                        <Text
-                            text="Temporarily inactive"
-                            class="vayva-employee-hub__kpi-caption"/>
-
-                    </VBox>
-
-                    <VBox class="vayva-employee-hub__kpi-card">
-
-                        <HBox
-                            justifyContent="SpaceBetween"
-                            alignItems="Center">
-
-                            <Text
-                                text="Blocked Employees"
-                                class="vayva-employee-hub__kpi-label"/>
-
-                            <core:Icon
-                                src="sap-icon://locked"
-                                class="vayva-employee-hub__kpi-icon"/>
-
-                        </HBox>
-
-                        <ObjectNumber
-                            number="{employee>/kpi/blocked_employees}"
-                            state="Error"
-                            class="vayva-employee-hub__kpi-value"/>
-
-                        <Text
-                            text="Access restricted"
-                            class="vayva-employee-hub__kpi-caption"/>
-
-                    </VBox>
-
-                    <VBox class="vayva-employee-hub__kpi-card">
-
-                        <HBox
-                            justifyContent="SpaceBetween"
-                            alignItems="Center">
-
-                            <Text
-                                text="Terminated"
-                                class="vayva-employee-hub__kpi-label"/>
-
-                            <core:Icon
-                                src="sap-icon://employee-rejections"
-                                class="vayva-employee-hub__kpi-icon"/>
-
-                        </HBox>
-
-                        <ObjectNumber
-                            number="{employee>/kpi/terminated_employees}"
-                            class="vayva-employee-hub__kpi-value"/>
-
-                        <Text
-                            text="Employment ended"
-                            class="vayva-employee-hub__kpi-caption"/>
-
-                    </VBox>
-
-                </HBox>
+               
 
                 <!-- ROLE DISTRIBUTION -->
 
@@ -200,7 +58,7 @@
                         </VBox>
 
                         <core:Icon
-                            src="sap-icon://business-objects-experience"
+                            src="sap-icon://"
                             class="vayva-employee-hub__role-main-icon"/>
 
                     </HBox>
@@ -280,6 +138,82 @@
                         </VBox>
 
                     </HBox>
+                    <HBox
+                        wrap="Wrap"
+                        class="vayva-employee-hub__role-grid sapUiTinyMarginTop">
+
+                       
+
+                        <VBox class="vayva-employee-hub__role-card">
+                            <HBox alignItems="Center">
+                                <core:Icon
+                                    src="sap-icon://group"
+                                    class="vayva-employee-hub__role-icon"/>
+                                <Text
+                                    text="Employees"
+                                    class="vayva-employee-hub__role-label"/>
+                            </HBox>
+                            <ObjectNumber
+                                number="{employee>/kpi/total_employees}"
+                                class="vayva-employee-hub__role-value"/>
+                        </VBox>
+                        <VBox class="vayva-employee-hub__role-card">
+                            <HBox alignItems="Center">
+                                <core:Icon
+                                    src="sap-icon://accept"
+                                    class="vayva-employee-hub__role-icon"/>
+                                <Text
+                                    text="Active"
+                                    class="vayva-employee-hub__role-label"/>
+                            </HBox>
+                            <ObjectNumber
+                                number="{employee>/kpi/active_employees}"
+                                class="vayva-employee-hub__role-value"/>
+                        </VBox>
+
+                        <VBox class="vayva-employee-hub__role-card">
+                            <HBox alignItems="Center">
+                                <core:Icon
+                                    src="sap-icon://pause"
+                                    class="vayva-employee-hub__role-icon"/>
+                                <Text
+                                    text="InActive"
+                                    class="vayva-employee-hub__role-label"/>
+                            </HBox>
+                            <ObjectNumber
+                                number="{employee>/kpi/inactive_employees}"
+                                class="vayva-employee-hub__role-value"/>
+                        </VBox>
+
+                        <VBox class="vayva-employee-hub__role-card">
+                            <HBox alignItems="Center">
+                                <core:Icon
+                                    src="sap-icon://employee-rejections"
+                                    class="vayva-employee-hub__role-icon"/>
+                                <Text
+                                    text="Blocked"
+                                    class="vayva-employee-hub__role-label"/>
+                            </HBox>
+                            <ObjectNumber
+                                number="{employee>/kpi/blocked_employees}"
+                                class="vayva-employee-hub__role-value"/>
+                        </VBox>
+
+                        <VBox class="vayva-employee-hub__role-card">
+                            <HBox alignItems="Center">
+                                <core:Icon
+                                    src="sap-icon://business-objects-experience"
+                                    class="vayva-employee-hub__role-icon"/>
+                                <Text
+                                    text="Terminated"
+                                    class="vayva-employee-hub__role-label"/>
+                            </HBox>
+                            <ObjectNumber
+                                number="{employee>/kpi/terminated_employees}"
+                                class="vayva-employee-hub__role-value"/>
+                        </VBox>
+
+                    </HBox>
 
                 </VBox>
 
@@ -289,91 +223,83 @@
 
                     <!-- DIRECTORY HEADER -->
 
-                    <HBox
-                        alignItems="Center"
-                        justifyContent="SpaceBetween"
-                        wrap="Wrap"
-                        class="vayva-employee-hub__directory-header">
+                 <HBox
+    alignItems="Center"
+    justifyContent="SpaceBetween"
+    wrap="NoWrap"
+    width="100%"
+    class="vayva-employee-hub__directory-header">
 
-                        <VBox>
-                            <Title
-                                text="Employee Directory"
-                                level="H2"
-                                class="vayva-employee-hub__section-title"/>
+    <VBox>
+        <Title
+            text="Employee Directory"
+            level="H2"
+            class="vayva-employee-hub__section-title"/>
 
-                            <Text
-                                text="View and manage all registered employees"
-                                class="vayva-employee-hub__section-subtitle"/>
-                        </VBox>
+        <Text
+            text="View and manage all registered employees"
+            class="vayva-employee-hub__section-subtitle"/>
+    </VBox>
 
-                        <HBox
-                            alignItems="Center"
-                            class="vayva-employee-hub__header-actions">
+    <HBox
+        alignItems="Center"
+        wrap="NoWrap"
+        class="vayva-employee-hub__header-actions">
 
-                            <Button
-                                text="Refresh"
-                                icon="sap-icon://refresh"
-                                press=".onRefresh"
-                                class="vayva-employee-hub__refresh-btn"/>
+        <SearchField
+            width="16rem"
+            placeholder="Search name, email or mobile..."
+            liveChange=".onSearch"
+            class="vayva-employee-hub__search"/>
 
-                            <Button
-                                text="Add Employee"
-                                icon="sap-icon://add"
-                                type="Emphasized"
-                                press=".onCreateEmployee"
-                                class="vayva-employee-hub__add-btn"/>
+        <Select
+            width="9rem"
+            selectedKey="{employee>/filters/role}"
+            change=".onFilterChange"
+            class="vayva-employee-hub__select">
 
-                        </HBox>
+            <items>
+                <core:Item key="all" text="All Roles"/>
+                <core:Item key="admin" text="Admin"/>
+                <core:Item key="production" text="Production"/>
+                <core:Item key="delivery" text="Delivery"/>
+                <core:Item key="manager" text="Manager"/>
+                <core:Item key="staff" text="Staff"/>
+            </items>
+        </Select>
 
-                    </HBox>
+        <Select
+            width="9rem"
+            selectedKey="{employee>/filters/status}"
+            change=".onFilterChange"
+            class="vayva-employee-hub__select">
 
-                    <!-- FILTER TOOLBAR -->
+            <items>
+                <core:Item key="all" text="All Status"/>
+                <core:Item key="active" text="Active"/>
+                <core:Item key="inactive" text="Inactive"/>
+                <core:Item key="blocked" text="Blocked"/>
+                <core:Item key="terminated" text="Terminated"/>
+            </items>
+        </Select>
 
-                    <HBox
-                        alignItems="Center"
-                        wrap="Wrap"
-                        class="vayva-employee-hub__filters">
+        <Button 
+            icon="sap-icon://refresh"
+            press=".onRefresh"
+            class="vayva-employee-hub__refresh-btn"/>
 
-                        <SearchField
-                            width="19rem"
-                            placeholder="Search name, email or mobile..."
-                            liveChange=".onSearch"
-                            class="vayva-employee-hub__search"/>
+        <Button
+            text="Add"
+            icon="sap-icon://add"
+            type="Emphasized"
+            press=".onCreateEmployee"
+            class="vayva-employee-hub__add-btn"/>
 
-                        <Select
-                            width="11rem"
-                            selectedKey="{employee>/filters/role}"
-                            change=".onFilterChange"
-                            class="vayva-employee-hub__select">
+    </HBox>
 
-                            <items>
-                                <core:Item key="all" text="All Roles"/>
-                                <core:Item key="admin" text="Admin"/>
-                                <core:Item key="production" text="Production"/>
-                                <core:Item key="delivery" text="Delivery"/>
-                                <core:Item key="manager" text="Manager"/>
-                                <core:Item key="staff" text="Staff"/>
-                            </items>
+</HBox>
 
-                        </Select>
-
-                        <Select
-                            width="11rem"
-                            selectedKey="{employee>/filters/status}"
-                            change=".onFilterChange"
-                            class="vayva-employee-hub__select">
-
-                            <items>
-                                <core:Item key="all" text="All Status"/>
-                                <core:Item key="active" text="Active"/>
-                                <core:Item key="inactive" text="Inactive"/>
-                                <core:Item key="blocked" text="Blocked"/>
-                                <core:Item key="terminated" text="Terminated"/>
-                            </items>
-
-                        </Select>
-
-                    </HBox>
+                  
 
                     <!-- TABLE -->
 

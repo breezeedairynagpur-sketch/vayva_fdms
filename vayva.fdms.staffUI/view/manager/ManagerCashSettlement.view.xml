@@ -69,7 +69,7 @@
                         <!-- TAB 1: DELIVERY TO MANAGER -->
                         <IconTabFilter
                             key="incoming"
-                            text="Delivery → Manager"
+                            text="Delivery→"
                             icon="sap-icon://download">
 
                             <content>
@@ -231,7 +231,7 @@
                         <!-- TAB 2: MANAGER TO ADMIN -->
                         <IconTabFilter
                             key="admin"
-                            text="Manager → Admin"
+                            text="→ Admin"
                             icon="sap-icon://upload">
 
                             <content>

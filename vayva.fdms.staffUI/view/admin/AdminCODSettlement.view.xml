@@ -21,9 +21,7 @@
                         wrap="Wrap">
 
                         <VBox>
-                            <Text
-                                text="FINANCE MANAGEMENT"
-                                class="vayvaACS-eyebrow"/>
+                           
 
                             <Title
                                 text="COD Settlement"
@@ -43,14 +41,7 @@
                             press=".onRefresh"/>
                     </HBox>
 
-                    <HBox class="vayvaACS-heroMeta" alignItems="Center">
-                        <core:Icon
-                            src="sap-icon://shield"
-                            class="vayvaACS-heroIcon"/>
-                        <Text
-                            text="ADMINISTRATOR • CASH RECONCILIATION"
-                            class="vayvaACS-heroMetaText"/>
-                    </HBox>
+                     
                 </VBox>
 
                 <!-- KPI SECTION -->
@@ -187,23 +178,23 @@
                                 <Text text="SETTLEMENT NO"/>
                             </Column>
 
-                            <Column width="9rem">
+                            <Column width="4rem">
                                 <Text text="MANAGER ID"/>
                             </Column>
 
-                            <Column width="10rem" hAlign="End">
+                            <Column width="5rem" hAlign="End">
                                 <Text text="SUBMITTED"/>
                             </Column>
 
-                            <Column width="10rem" hAlign="End">
+                            <Column width="5rem" hAlign="End">
                                 <Text text="RECEIVED"/>
                             </Column>
 
-                            <Column width="10rem">
+                            <Column width="5rem">
                                 <Text text="STATUS"/>
                             </Column>
 
-                            <Column width="12rem">
+                            <Column width="7rem">
                                 <Text text="SUBMITTED AT"/>
                             </Column>
 
@@ -262,46 +253,11 @@
                         </items>
                     </Table>
 
-                    <HBox
-                        class="vayvaACS-tableFooter"
-                        alignItems="Center"
-                        justifyContent="SpaceBetween"
-                        wrap="Wrap">
-
-                        <HBox alignItems="Center">
-                            <core:Icon
-                                src="sap-icon://shield"
-                                class="vayvaACS-footerIcon"/>
-                            <Text
-                                text="Only verified cash handovers should be confirmed."
-                                class="vayvaACS-footerNote"/>
-                        </HBox>
-
-                        <Text
-                            text="VAYVA FINANCE"
-                            class="vayvaACS-footerBrand"/>
-                    </HBox>
+                    
 
                 </VBox>
 
-                <!-- BRAND SIGNATURE -->
-                <VBox visible="false"
-                    class="vayvaACS-brandFooter"
-                    alignItems="Center">
-
-                    <Text
-                        text="DEVELOPED &amp; MAINTAINED BY"
-                        class="vayvaACS-brandCaption"/>
-
-                    <Title
-                        text="VAYVA"
-                        level="H2"
-                        class="vayvaACS-brandName"/>
-
-                    <Text
-                        text="Crafting Digital Experiences"
-                        class="vayvaACS-brandTagline"/>
-                </VBox>
+                
 
             </VBox>
         </content>

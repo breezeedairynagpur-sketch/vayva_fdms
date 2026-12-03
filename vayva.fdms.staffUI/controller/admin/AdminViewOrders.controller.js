@@ -4,33 +4,43 @@ sap.ui.define([
     "sap/ui/core/mvc/Controller",
     "sap/ui/model/json/JSONModel",
     "sap/m/MessageToast",
-    "sap/m/MessageBox"
-], function (BaseController,Controller, JSONModel, MessageToast, MessageBox) {
+    "sap/m/MessageBox",
+    "./formatter/formatter", 
+    'sap/ui/core/BusyIndicator'
+], function (BaseController,Controller, JSONModel, MessageToast, MessageBox,formatter,BusyIndicator) {
     "use strict";
 
     return BaseController.extend(
         "vayvaFDMSStaffUI.controller.admin.AdminViewOrders",
         {
   // Formatter Start
-            
-_formatStatus: function (status) {
-   var mStates = {
-        order_placed: "Order Placed",
-        confirmed: "Confirmed",
-        processing: "Processing",
-        ready_for_dispatch: "Ready for Dispatch",
-        assigned: "Assigned",
-        accepted: "Accepted",
-        picked_up: "Picked Up",
-        shipped: "Shipped",
-        out_for_delivery: "Out for Delivery",
-        delivered: "Delivered",
-        cancelled: "Cancelled",
-        returned: "Returned"
-    };
-    return mStates[status] || status;
-		
-},
+  formatter:formatter,
+   
+_formatStatus: function (sStatus) {
+    var mStatus = {
+                order_placed: "Order Placed",
+                payment_pending: "Payment Pending",
+                payment_failed: "Payment Failed",
+                confirmed: "Confirmed",
+                rejected: "Rejected",
+                processing: "Processing",
+                ready_for_dispatch: "Ready for Dispatch",
+                assigned: "Assigned",
+                accepted: "Accepted",
+                picked_up: "Picked Up",
+                out_for_delivery: "Out for Delivery",
+                delivery_attempted: "Delivery Attempted",
+                rescheduled: "Rescheduled",
+                cancelled: "Cancelled",
+                refund_initiated: "Refund Initiated",
+                refunded: "Refunded"
+            };
+
+            return mStatus[sStatus] ||
+                sStatus.replace(/_/g, " ").replace(/\b\w/g, function (c) {
+                    return c.toUpperCase();
+                });
+        },
 _getStatusState: function (status) {
     var mStates = {
         order_placed: "Information",
@@ -84,7 +94,6 @@ _getStatusIcon: function (status) {
                     "viewModel"
                 );
 
-                this._loadOrders();
             let bLoggedIn = this.setUpdateLoginUIFlag();
                 if (!bLoggedIn) {
                     this.getOwnerComponent().getRouter().navTo("home");
@@ -97,6 +106,21 @@ _getStatusIcon: function (status) {
                 if (!bLoggedIn) {
                     this.getOwnerComponent().getRouter().navTo("home");
                 }
+                 this._search = "";
+                this._status = "";
+                this._paymentMethod = "";
+
+                this.getView().setModel(
+                    new JSONModel({
+                        orders: [],
+                        ordersCount: 0,
+                        status: "",
+                        paymentMethod: ""
+                    }),
+                    "viewModel"
+                );
+                this._loadOrders();
+
             },
 
             _getUser: function () {
@@ -124,7 +148,7 @@ _getStatusIcon: function (status) {
                     const url =
                         "/api/manage-order-cash/admin/orders?" +
                         params.toString();
-
+                    BusyIndicator.show(1)
                     const response = await fetch(url, {
                         method: "GET",
                         headers: {
@@ -133,6 +157,7 @@ _getStatusIcon: function (status) {
                     });
 
                     const result = await response.json();
+                    BusyIndicator.hide(1)
 
                     if (!response.ok || result.success === false) {
                         throw new Error(
@@ -150,6 +175,7 @@ _getStatusIcon: function (status) {
                     model.setProperty("/ordersCount", data.length);
 
                 } catch (error) {
+                    BusyIndicator.hide(1)
                     MessageBox.error(error.message);
                 }
             },

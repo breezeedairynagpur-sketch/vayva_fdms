@@ -5,13 +5,18 @@ sap.ui.define([
     "sap/ui/model/json/JSONModel",
     "sap/m/MessageToast",
     "sap/m/MessageBox",
-    "sap/ui/core/Fragment"
+    "sap/ui/core/Fragment",
+
+    'sap/ui/core/BusyIndicator',
+    
+    "./formatter/formatter"
 ], function (BaseController,
     Controller,
     JSONModel,
     MessageToast,
     MessageBox,
-    Fragment
+    Fragment,
+    BusyIndicator,formatter
 ) {
     "use strict";
 
@@ -19,8 +24,22 @@ sap.ui.define([
         "vayvaFDMSStaffUI.controller.admin.Employees",
         {
             API: "/api/admin/employees",
-
+            formatter:formatter,
             onInit: function () {
+
+                let bLoggedIn = this.setUpdateLoginUIFlag();
+                if (!bLoggedIn) {
+                    this.getOwnerComponent().getRouter().navTo("home");
+                }
+                var oRouter = this.getOwnerComponent().getRouter();
+                oRouter.getRoute("Employees").attachPatternMatched(this._onRouteMatched, this);
+            },
+            _onRouteMatched: function () {
+                let bLoggedIn = this.setUpdateLoginUIFlag();
+                if (!bLoggedIn) {
+                    this.getOwnerComponent().getRouter().navTo("home");
+                }
+
                 this.getView().setModel(
                     new JSONModel({
                         kpi: {},
@@ -38,18 +57,6 @@ sap.ui.define([
                 );
 
                 this.onRefresh();
-            let bLoggedIn = this.setUpdateLoginUIFlag();
-                if (!bLoggedIn) {
-                    this.getOwnerComponent().getRouter().navTo("home");
-                }
-                var oRouter = this.getOwnerComponent().getRouter();		
-                oRouter.getRoute("Employees").attachPatternMatched(this._onRouteMatched, this);
-            },
-            _onRouteMatched:function(){
-                let bLoggedIn = this.setUpdateLoginUIFlag();
-                if (!bLoggedIn) {
-                    this.getOwnerComponent().getRouter().navTo("home");
-                }
             },
 
             // =========================================
@@ -57,6 +64,7 @@ sap.ui.define([
             // =========================================
 
             _request: async function (url, options = {}) {
+                BusyIndicator.show(1)
                 const response = await fetch(url, {
                     credentials: "include",
                     headers: {
@@ -67,7 +75,7 @@ sap.ui.define([
                 });
 
                 const result = await response.json();
-
+                BusyIndicator.hide(1)
                 if (!response.ok || result.success === false) {
                     throw new Error(
                         result.message || "Request failed"
@@ -116,9 +124,9 @@ sap.ui.define([
 
                         employee.status_state =
                             status === "active" ? "Success" :
-                            status === "blocked" ? "Error" :
-                            status === "terminated" ? "Warning" :
-                            "None";
+                                status === "blocked" ? "Error" :
+                                    status === "terminated" ? "Warning" :
+                                        "None";
                     });
 
                     model.setProperty(
@@ -201,6 +209,7 @@ sap.ui.define([
             // =========================================
 
             onEditEmployee: async function (event) {
+
                 const employee = event.getSource()
                     .getBindingContext("employee")
                     .getObject();
@@ -231,6 +240,7 @@ sap.ui.define([
                     });
 
                 await this._openEditDialog();
+
             },
 
             _openEditDialog: async function () {

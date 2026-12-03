@@ -20,7 +20,7 @@
 .vayva-site-hero {
     position: relative;
     overflow: hidden;
-    padding: 2rem 2.2rem;
+    padding: 1rem 1.2rem;
     margin-bottom: 1.5rem;
     border-radius: 22px;
     background:
@@ -77,8 +77,7 @@
 
 .vayva-site-hero-icon {
     color: #F3C45C !important;
-    font-size: 4rem !important;
-    padding: 1.3rem;
+      
     border: 1px solid rgba(243,196,92,0.25);
     border-radius: 22px;
     background: rgba(255,255,255,0.06);
@@ -86,8 +85,7 @@
 }
 
 .vayva-site-hero-meta {
-    gap: 1.6rem;
-    margin-top: 1.7rem;
+    gap: 1.6rem; 
 }
 
 .vayva-site-hero-meta .sapMText {
@@ -557,5 +555,459 @@
 
     .vayva-site-save-button {
         width: 100%;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   VAYVA PREMIUM PINCODE DIALOG
+   NAVY + METALLIC GOLD
+========================================== */
+ 
+
+.vayvaPincodeDialog .sapMDialogSection {
+    background: #F5F7FB !important;
+}
+
+.vayvaPincodeContent {
+    padding: 18px;
+    gap: 16px;
+}
+
+/* Hero section */
+
+.vayvaPincodeHero {
+    padding: 17px;
+    gap: 13px;
+    align-items: center;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #071A35, #173B74);
+    box-shadow: 0 8px 20px rgba(7, 26, 53, 0.18);
+}
+
+.vayvaPincodeHeroIcon {
+    color: #F3C45C !important;
+    background: rgba(255, 255, 255, 0.10);
+    padding: 13px;
+    border: 1px solid rgba(243, 196, 92, 0.45);
+    border-radius: 13px;
+}
+
+.vayvaPincodeHeroTitle {
+    color: #FFFFFF !important;
+    font-weight: 800 !important;
+}
+
+.vayvaPincodeHeroSubtitle {
+    color: #DCE6F5 !important;
+    font-size: 0.76rem !important;
+}
+
+/* Form card */
+
+.vayvaPincodeForm {
+    padding: 18px;
+    gap: 13px;
+    border-radius: 15px;
+    background: #FFFFFF;
+    border: 1px solid #E5E9F0;
+    box-shadow: 0 5px 16px rgba(16, 43, 80, 0.06);
+}
+
+.vayvaPincodeFieldGroup {
+    gap: 5px;
+}
+
+.vayvaPincodeFieldLabel {
+    color: #173B74 !important;
+    font-size: 0.82rem !important;
+    font-weight: 800 !important;
+}
+
+.vayvaPincodeField .sapMInputBaseContentWrapper {
+    min-height: 2.65rem;
+    border: 1px solid #D9E0EA !important;
+    border-radius: 9px !important;
+    background: #FAFBFD !important;
+}
+
+.vayvaPincodeField .sapMInputBaseInner {
+    color: #102B50 !important;
+    font-weight: 600 !important;
+}
+
+.vayvaPincodeField .sapMInputBaseContentWrapper:focus-within {
+    border-color: #D69A20 !important;
+    box-shadow: 0 0 0 2px rgba(234, 177, 59, 0.14) !important;
+}
+
+/* Availability section */
+
+.vayvaPincodeAvailability {
+    padding: 14px;
+    margin-top: 5px;
+    border-radius: 11px;
+    background: linear-gradient(145deg, #FFFDF7, #FFF6DF);
+    border: 1px solid #EAD9AD;
+}
+
+.vayvaPincodeHelp {
+    color: #64748B !important;
+    font-size: 0.74rem !important;
+}
+
+/* Switch */
+
+.vayvaPincodeAvailability .sapMSwtOn {
+    background: #173B74 !important;
+    border-color: #D69A20 !important;
+}
+
+.vayvaPincodeAvailability .sapMSwtHandle {
+    border-color: #D69A20 !important;
+}
+
+/* Footer */
+
+.vayvaPincodeDialog .sapMDialogFooter {
+    background: #FFFFFF !important;
+    border-top: 1px solid #E5E9F0 !important;
+}
+
+.vayvaPincodeSaveButton .sapMBtnInner {
+    background: linear-gradient(135deg, #173B74, #071A35) !important;
+    border: 1px solid #D69A20 !important;
+    border-radius: 9px !important;
+    box-shadow: 0 4px 10px rgba(7, 26, 53, 0.18);
+}
+
+.vayvaPincodeSaveButton .sapMBtnContent,
+.vayvaPincodeSaveButton .sapMBtnIcon {
+    color: #F3C45C !important;
+    font-weight: 800 !important;
+}
+
+.vayvaPincodeCancelButton .sapMBtnInner {
+    border-radius: 9px !important;
+    border: 1px solid #D9E0EA !important;
+    background: #FFFFFF !important;
+}
+
+.vayvaPincodeCancelButton .sapMBtnContent {
+    color: #475569 !important;
+    font-weight: 700 !important;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .vayvaPincodeContent {
+        padding: 11px;
+        gap: 12px;
+    }
+
+    .vayvaPincodeHero,
+    .vayvaPincodeForm {
+        padding: 13px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   VAYVA PREMIUM STORE MANAGEMENT DIALOG
+   NAVY + METALLIC GOLD
+========================================== */
+ 
+
+.vayvaStoreDialog .sapMDialogSection {
+    background: #F3F6FB !important;
+}
+
+.vayvaStoreContent {
+    padding: 17px;
+    gap: 16px;
+}
+
+/* Hero */
+
+.vayvaStoreHero {
+    padding: 19px;
+    gap: 14px;
+    align-items: center;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #071A35, #173B74);
+    box-shadow: 0 9px 22px rgba(7, 26, 53, 0.20);
+}
+
+.vayvaStoreHeroIcon {
+    color: #F3C45C !important;
+    background: rgba(255, 255, 255, 0.10);
+    padding: 14px;
+    border: 1px solid rgba(243, 196, 92, 0.45);
+    border-radius: 14px;
+}
+
+.vayvaStoreHeroTitle {
+    color: #FFFFFF !important;
+    font-weight: 800 !important;
+}
+
+.vayvaStoreHeroSubtitle {
+    color: #DCE6F5 !important;
+    font-size: 0.76rem !important;
+}
+
+/* Sections */
+
+.vayvaStoreSection {
+    padding: 17px;
+    gap: 13px;
+    border-radius: 15px;
+    background: #FFFFFF;
+    border: 1px solid #E5E9F0;
+    box-shadow: 0 5px 16px rgba(16, 43, 80, 0.06);
+}
+
+.vayvaStoreSectionHeader {
+    gap: 11px;
+    padding-bottom: 11px;
+    border-bottom: 1px solid #EAEFF5;
+}
+
+.vayvaStoreSectionIcon {
+    color: #B98216 !important;
+    background: #FFF5D9;
+    border: 1px solid #EAD9AD;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.vayvaStoreSectionTitle {
+    color: #102B50 !important;
+    font-weight: 800 !important;
+}
+
+.vayvaStoreSectionSubtitle {
+    color: #64748B !important;
+    font-size: 0.74rem !important;
+}
+
+/* Fields */
+
+.vayvaStoreFieldGroup {
+    gap: 5px;
+}
+
+.vayvaStoreFieldLabel {
+    color: #173B74 !important;
+    font-size: 0.81rem !important;
+    font-weight: 800 !important;
+}
+
+.vayvaStoreField .sapMInputBaseContentWrapper,
+.vayvaStoreField .sapMInputBaseContentWrapper,
+.vayvaStoreField .sapMInputBaseContentWrapper {
+    min-height: 2.6rem;
+    border: 1px solid #D9E0EA !important;
+    border-radius: 9px !important;
+    background: #FAFBFD !important;
+}
+
+.vayvaStoreField .sapMInputBaseInner {
+    color: #102B50 !important;
+    font-weight: 600 !important;
+}
+
+.vayvaStoreField .sapMInputBaseContentWrapper:focus-within {
+    border-color: #D69A20 !important;
+    box-shadow: 0 0 0 2px rgba(234, 177, 59, 0.14) !important;
+}
+
+/* Coordinates */
+
+.vayvaStoreCoordinateBox {
+    gap: 10px;
+}
+
+.vayvaStoreCoordinateRow {
+    gap: 2%;
+}
+
+.vayvaStoreMapButton .sapMBtnInner {
+    background: linear-gradient(135deg, #173B74, #071A35) !important;
+    border: 1px solid #D69A20 !important;
+    border-radius: 9px !important;
+}
+
+.vayvaStoreMapButton .sapMBtnContent,
+.vayvaStoreMapButton .sapMBtnIcon {
+    color: #F3C45C !important;
+    font-weight: 800 !important;
+}
+
+.vayvaStoreHelp {
+    color: #64748B !important;
+    font-size: 0.74rem !important;
+    line-height: 1.4;
+}
+
+/* Settings */
+
+.vayvaStoreSettingsBox {
+    gap: 12px;
+}
+
+.vayvaStoreSettingRow {
+    padding: 13px;
+    border-radius: 11px;
+    background: linear-gradient(145deg, #FFFDF7, #FFF6DF);
+    border: 1px solid #EAD9AD;
+}
+
+.vayvaStoreSettingTitle {
+    color: #173B74 !important;
+    font-weight: 800 !important;
+}
+
+/* Switch */
+
+.vayvaStoreSettingsBox .sapMSwtOn {
+    background: #173B74 !important;
+    border-color: #D69A20 !important;
+}
+
+.vayvaStoreSettingsBox .sapMSwtHandle {
+    border-color: #D69A20 !important;
+}
+
+/* Footer */
+
+.vayvaStoreDialog .sapMDialogFooter {
+    background: #FFFFFF !important;
+    border-top: 1px solid #E5E9F0 !important;
+}
+
+.vayvaStoreSaveButton .sapMBtnInner {
+    background: linear-gradient(135deg, #173B74, #071A35) !important;
+    border: 1px solid #D69A20 !important;
+    border-radius: 9px !important;
+    box-shadow: 0 4px 10px rgba(7, 26, 53, 0.20);
+}
+
+.vayvaStoreSaveButton .sapMBtnContent,
+.vayvaStoreSaveButton .sapMBtnIcon {
+    color: #F3C45C !important;
+    font-weight: 800 !important;
+}
+
+.vayvaStoreCancelButton .sapMBtnInner {
+    border-radius: 9px !important;
+    border: 1px solid #D9E0EA !important;
+    background: #FFFFFF !important;
+}
+
+.vayvaStoreCancelButton .sapMBtnContent {
+    color: #475569 !important;
+    font-weight: 700 !important;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .vayvaStoreContent {
+        padding: 11px;
+        gap: 12px;
+    }
+
+    .vayvaStoreHero,
+    .vayvaStoreSection {
+        padding: 13px;
+    }
+
+    .vayvaStoreCoordinateRow {
+        gap: 10px;
+    }
+
+    .vayvaStoreCoordinateRow > .sapMVBox {
+        width: 100% !important;
     }
 }

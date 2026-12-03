@@ -1,616 +1,846 @@
 
 /* =========================================================
    VAYVA ADMIN ORDER DETAILS
-   Completely page-scoped stylesheet
-   Scope: .vayvaAOD-page ONLY
+   Premium Navy + Metallic Gold
+   Strictly scoped to .vayvaAOD-page
 ========================================================= */
 
 .vayvaAOD-page {
     background: #f3f5f9 !important;
 }
 
-.vayvaAOD-page .sapMPageBgStandard,
-.vayvaAOD-page .sapMPageEnableScrolling {
-    background: #f3f5f9 !important;
-}
-
-.vayvaAOD-page .sapMPageHeader .sapMBar {
-    background: #071a35 !important;
-    border: none !important;
-    box-shadow: 0 4px 15px rgba(7, 26, 53, .20) !important;
-}
-
-.vayvaAOD-page .sapMPageHeader .sapMTitle,
-.vayvaAOD-page .sapMPageHeader .sapMBtnIcon {
-    color: #fff4cf !important;
-}
-
-.vayvaAOD-page .sapMPageHeader .sapMTitle {
-    font-weight: 800 !important;
-    letter-spacing: .3px;
-}
-
-/* MAIN CONTAINER */
-
-.vayvaAOD-container {
-    width: 100%;
-    max-width: 1800px;
-    margin: 0 auto;
-    padding: 22px 26px;
+.vayvaAOD-page .vayvaAOD-container {
+    padding: 20px 26px;
     box-sizing: border-box;
+    gap: 17px;
 }
 
-/* HERO */
+/* =========================================================
+   ORDER HERO
+========================================================= */
 
-.vayvaAOD-hero {
+.vayvaAOD-page .vayvaAOD-hero {
     position: relative;
     overflow: hidden;
-    min-height: 180px;
-    padding: 30px 34px;
-    box-sizing: border-box;
-    border-radius: 20px;
+    padding: 23px 27px;
+    border-radius: 17px;
     background:
-        radial-gradient(circle at 88% 10%, rgba(243, 196, 92, .22), transparent 28%),
-        radial-gradient(circle at 10% 100%, rgba(40, 90, 150, .32), transparent 45%),
-        linear-gradient(125deg, #071a35 0%, #102b50 55%, #173b74 100%);
-    border: 1px solid rgba(243, 196, 92, .35);
+        radial-gradient(circle at 88% 8%, rgba(234,177,59,0.22), transparent 30%),
+        linear-gradient(120deg, #071a35 0%, #102b50 52%, #173b74 100%);
+    border: 1px solid rgba(234,177,59,0.25);
     box-shadow:
-        0 15px 35px rgba(7, 26, 53, .19),
-        inset 0 1px 0 rgba(255, 255, 255, .13);
+        0 10px 27px rgba(7,26,53,0.16),
+        inset 0 1px 0 rgba(255,255,255,0.10);
 }
 
-.vayvaAOD-hero::after {
+.vayvaAOD-page .vayvaAOD-hero::after {
     content: "";
     position: absolute;
-    width: 210px;
-    height: 210px;
-    right: -65px;
-    bottom: -115px;
-    border: 1px solid rgba(243, 196, 92, .28);
-    border-radius: 50%;
-    box-shadow:
-        0 0 0 18px rgba(243, 196, 92, .035),
-        0 0 0 38px rgba(243, 196, 92, .025);
-    pointer-events: none;
+    bottom: 0;
+    left: 27px;
+    width: 85px;
+    height: 3px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #f3c45c, #d69a20);
 }
 
-.vayvaAOD-heroInfo,
-.vayvaAOD-heroStatus {
-    position: relative;
-    z-index: 1;
+.vayvaAOD-page .vayvaAOD-heroInfo {
+    gap: 5px;
+    min-width: 220px;
 }
 
-.vayvaAOD-eyebrow {
+.vayvaAOD-page .vayvaAOD-eyebrow {
     color: #f3c45c !important;
-    font-size: 10px !important;
-    font-weight: 900 !important;
-    letter-spacing: 3px;
-}
-
-.vayvaAOD-heroTitle {
-    color: #ffffff !important;
-    font-size: 30px !important;
-    font-weight: 900 !important;
-    letter-spacing: .5px;
-    margin-top: 9px;
-}
-
-.vayvaAOD-heroMeta {
-    color: #d9e3f2 !important;
-    font-size: 12px !important;
-    margin-top: 7px;
-}
-
-.vayvaAOD-heroDescription {
-    color: #bdcce0 !important;
-    font-size: 12px !important;
-    margin-top: 8px;
-}
-
-.vayvaAOD-heroStatus {
-    min-width: 180px;
-    padding: 16px 19px;
-    border: 1px solid rgba(243, 196, 92, .28);
-    border-radius: 14px;
-    background: rgba(255, 255, 255, .075);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09);
-}
-
-.vayvaAOD-statusCaption {
-    color: #d9e3f2 !important;
     font-size: 9px !important;
     font-weight: 800 !important;
-    letter-spacing: 1.5px;
-    margin-bottom: 5px;
+    letter-spacing: 2px;
 }
 
-.vayvaAOD-heroStatus .sapMObjStatusText {
-    color: #ffe5a1 !important;
-    font-weight: 800 !important;
-}
-
-/* ACTION BAR */
-
-.vayvaAOD-actionBar {
-    padding: 22px 3px 17px;
-    gap: 12px;
-}
-
-.vayvaAOD-sectionTitle {
-    color: #102b50 !important;
-    font-size: 19px !important;
+.vayvaAOD-page .vayvaAOD-heroTitle {
+    color: #fffdf7 !important;
+    font-size: 24px !important;
     font-weight: 900 !important;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 7px rgba(0,0,0,0.25);
 }
 
-.vayvaAOD-sectionSubtitle {
-    color: #77849a !important;
+.vayvaAOD-page .vayvaAOD-heroMeta {
+    color: #f3c45c !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+}
+
+.vayvaAOD-page .vayvaAOD-heroDescription {
+    color: #c8d4e6 !important;
     font-size: 11px !important;
     margin-top: 4px;
 }
 
-.vayvaAOD-actionButtons {
-    gap: 9px;
+/* HERO STATUS */
+
+.vayvaAOD-page .vayvaAOD-heroStatus {
+    min-width: 155px;
+    padding: 13px 16px;
+    gap: 7px;
+    border: 1px solid rgba(243,196,92,0.24);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.08);
 }
 
-/* BUTTONS */
+.vayvaAOD-page .vayvaAOD-statusCaption {
+    color: #b9c8dc !important;
+    font-size: 8px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.3px;
+}
+
+.vayvaAOD-page .vayvaAOD-statusPill {
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.10);
+}
+
+.vayvaAOD-page .vayvaAOD-statusPill .sapMObjStatusText,
+.vayvaAOD-page .vayvaAOD-statusPill .sapMObjStatusIcon {
+    color: #f3c45c !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+}
+
+/* =========================================================
+   ACTION BAR
+========================================================= */
+
+.vayvaAOD-page .vayvaAOD-actionBar {
+    padding: 14px 18px;
+    gap: 12px;
+    border: 1px solid #e6ebf2;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 14px rgba(16,43,80,0.045);
+}
+
+.vayvaAOD-page .vayvaAOD-sectionTitle {
+    color: #102b50 !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+}
+
+.vayvaAOD-page .vayvaAOD-sectionSubtitle {
+    color: #8490a2 !important;
+    font-size: 10px !important;
+    margin-top: 3px;
+}
+
+.vayvaAOD-page .vayvaAOD-actionButtons {
+    gap: 8px;
+}
 
 .vayvaAOD-page .vayvaAOD-button .sapMBtnInner {
-    min-height: 38px !important;
-    height: 38px !important;
-    padding: 0 16px !important;
-    border-radius: 9px !important;
-    font-size: 11px !important;
-    font-weight: 800 !important;
-    transition: all .2s ease;
+    min-height: 35px;
+    padding: 0 12px;
+    border-radius: 8px !important;
+    text-shadow: none !important;
 }
 
+.vayvaAOD-page .vayvaAOD-button .sapMBtnContent,
 .vayvaAOD-page .vayvaAOD-button .sapMBtnIcon {
-    font-size: 12px !important;
-}
-
-.vayvaAOD-page .vayvaAOD-buttonGold .sapMBtnInner {
-    color: #102b50 !important;
-    border: 1px solid #d69a20 !important;
-    background: linear-gradient(135deg, #fff0b4, #eab13b 60%, #d69a20) !important;
-    box-shadow:
-        0 4px 10px rgba(214, 154, 32, .20),
-        inset 0 1px 0 rgba(255, 255, 255, .65);
+    font-size: 10px !important;
+    font-weight: 800 !important;
 }
 
 .vayvaAOD-page .vayvaAOD-buttonSecondary .sapMBtnInner {
-    color: #173b74 !important;
+    border: 1px solid #dce3ed !important;
     background: #ffffff !important;
-    border: 1px solid #dbe2ed !important;
-    box-shadow: 0 3px 9px rgba(16, 43, 80, .06);
+}
+
+.vayvaAOD-page .vayvaAOD-buttonSecondary .sapMBtnContent,
+.vayvaAOD-page .vayvaAOD-buttonSecondary .sapMBtnIcon {
+    color: #173b74 !important;
+}
+
+.vayvaAOD-page .vayvaAOD-buttonGold .sapMBtnInner {
+    border: 1px solid #d69a20 !important;
+    background: linear-gradient(135deg, #f3c45c, #d69a20) !important;
+}
+
+.vayvaAOD-page .vayvaAOD-buttonGold .sapMBtnContent,
+.vayvaAOD-page .vayvaAOD-buttonGold .sapMBtnIcon {
+    color: #102b50 !important;
 }
 
 .vayvaAOD-page .vayvaAOD-buttonSuccess .sapMBtnInner {
+    border: 1px solid #23815c !important;
+    border-radius: 8px !important;
+    background: linear-gradient(135deg, #2fa875, #23815c) !important;
+}
+
+.vayvaAOD-page .vayvaAOD-buttonSuccess .sapMBtnContent,
+.vayvaAOD-page .vayvaAOD-buttonSuccess .sapMBtnIcon {
     color: #ffffff !important;
-    background: linear-gradient(135deg, #176b50, #0b4937) !important;
-    border: 1px solid #176b50 !important;
-}
-
-.vayvaAOD-page .vayvaAOD-button:hover .sapMBtnInner {
-    transform: translateY(-2px);
-    box-shadow: 0 7px 15px rgba(16, 43, 80, .16);
-}
-
-/* TAB BAR */
-
-.vayvaAOD-page .vayvaAOD-tabs {
-    overflow: hidden;
-    border-radius: 16px;
-    background: #ffffff !important;
-    box-shadow: 0 8px 24px rgba(16, 43, 80, .075);
-    border: 1px solid #e5e9f0;
-}
-
-.vayvaAOD-page .vayvaAOD-tabs .sapMITBHeadContainer {
-    background: #ffffff !important;
-    border-bottom: 1px solid #e8edf4 !important;
-}
-
-.vayvaAOD-page .vayvaAOD-tabs .sapMITBHead {
-    background: #ffffff !important;
-    padding: 0 12px;
-}
-
-.vayvaAOD-page .vayvaAOD-tabs .sapMITBFilter {
-    margin: 0 7px !important;
-    border-bottom: 3px solid transparent !important;
-}
-
-.vayvaAOD-page .vayvaAOD-tabs .sapMITBText {
-    color: #718096 !important;
-    font-size: 11px !important;
+    font-size: 10px !important;
     font-weight: 800 !important;
 }
 
-.vayvaAOD-page .vayvaAOD-tabs .sapMITBFilterIcon {
-    color: #8492a6 !important;
+/* =========================================================
+   ICON TAB BAR
+========================================================= */
+
+.vayvaAOD-page .vayvaAOD-tabs {
+    overflow: hidden;
+    border: 1px solid #e5eaf1;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 6px 20px rgba(16,43,80,0.055);
 }
 
-.vayvaAOD-page .vayvaAOD-tabs .sapMITBSelected {
-    border-bottom-color: #eab13b !important;
+.vayvaAOD-page .vayvaAOD-tabs .sapMITBHead {
+    background: #ffffff;
+    border-bottom: 1px solid #e8edf3;
+}
+
+.vayvaAOD-page .vayvaAOD-tabs .sapMITBFilter {
+    margin: 0 5px;
+}
+
+.vayvaAOD-page .vayvaAOD-tabs .sapMITBText {
+    color: #68788f !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+}
+
+.vayvaAOD-page .vayvaAOD-tabs .sapMITBFilterIcon {
+    color: #a47b27 !important;
+    font-size: 15px !important;
 }
 
 .vayvaAOD-page .vayvaAOD-tabs .sapMITBSelected .sapMITBText,
 .vayvaAOD-page .vayvaAOD-tabs .sapMITBSelected .sapMITBFilterIcon {
     color: #173b74 !important;
-    font-weight: 900 !important;
+}
+
+.vayvaAOD-page .vayvaAOD-tabs .sapMITBSelected .sapMITBContentArrow::after {
+    background: #d69a20 !important;
+}
+
+.vayvaAOD-page .vayvaAOD-tabs .sapMITBContainerContent {
+    border-top: 0 !important;
+    background: #f8f9fc;
 }
 
 .vayvaAOD-page .vayvaAOD-tabs .sapMITBContent {
     padding: 0 !important;
-    border: none !important;
-    background: #f3f5f9 !important;
+    background: #f8f9fc;
 }
 
-.vayvaAOD-page .vayvaAOD-tabs .sapMITBContainerContent {
-    border: none !important;
+.vayvaAOD-page .vayvaAOD-tabContent {
+    padding: 16px;
+    gap: 15px;
 }
 
-/* TAB CONTENT */
-
-.vayvaAOD-tabContent {
-    padding: 20px;
-    gap: 18px;
-    box-sizing: border-box;
-    background: #f3f5f9;
-}
-
-/* PANELS */
+/* =========================================================
+   PANELS
+========================================================= */
 
 .vayvaAOD-page .vayvaAOD-panel {
     overflow: hidden;
-    border: 1px solid #e3e9f1 !important;
-    border-radius: 14px !important;
+    border: 1px solid #e6ebf2 !important;
+    border-radius: 13px !important;
     background: #ffffff !important;
-    box-shadow:
-        0 5px 16px rgba(16, 43, 80, .055),
-        0 1px 3px rgba(16, 43, 80, .035);
+    box-shadow: 0 5px 16px rgba(16,43,80,0.045);
 }
 
 .vayvaAOD-page .vayvaAOD-panel .sapMPanelHdr {
     height: auto !important;
-    min-height: 48px;
-    padding: 15px 19px !important;
-    box-sizing: border-box;
-    color: #102b50 !important;
-    background: #ffffff !important;
+    min-height: 43px;
+    padding: 13px 17px !important;
+    color: #173b74 !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    background: linear-gradient(110deg, #ffffff, #fafbfe) !important;
     border-bottom: 1px solid #edf0f5 !important;
-    font-size: 13px !important;
-    font-weight: 900 !important;
 }
 
 .vayvaAOD-page .vayvaAOD-panel .sapMPanelContent {
-    padding: 19px !important;
+    padding: 16px !important;
     background: #ffffff !important;
-    border: none !important;
 }
 
-/* INFORMATION GRID */
+/* =========================================================
+   INFORMATION GRID
+========================================================= */
 
-.vayvaAOD-infoGrid {
-    padding: 0 !important;
+.vayvaAOD-page .vayvaAOD-infoGrid {
+    width: 100%;
 }
 
-.vayvaAOD-infoItem {
-    min-height: 75px;
-    padding: 13px 15px;
+.vayvaAOD-page .vayvaAOD-infoItem,
+.vayvaAOD-page .vayvaAOD-amountItem {
+    min-height: 66px;
+    padding: 11px 13px;
     box-sizing: border-box;
-    border: 1px solid #edf0f5;
+    border: 1px solid #e9edf3;
     border-radius: 10px;
     background: linear-gradient(145deg, #ffffff, #f8f9fc);
-    box-shadow: 0 2px 6px rgba(16, 43, 80, .025);
 }
 
-.vayvaAOD-label {
-    color: #8a96a9 !important;
-    font-size: 10px !important;
+.vayvaAOD-page .vayvaAOD-label {
+    color: #8995a7 !important;
+    font-size: 9px !important;
     font-weight: 800 !important;
-    letter-spacing: .5px;
-    text-transform: uppercase;
-    margin-bottom: 8px;
+    letter-spacing: 0.8px;
+    margin-bottom: 6px;
 }
 
-.vayvaAOD-value {
-    color: #102b50 !important;
-    font-size: 12px !important;
+.vayvaAOD-page .vayvaAOD-value {
+    color: #263f61 !important;
+    font-size: 11px !important;
     font-weight: 700 !important;
     overflow-wrap: anywhere;
 }
 
-.vayvaAOD-infoStatus .sapMObjStatusText {
-    color: #173b74 !important;
-    font-size: 11px !important;
+.vayvaAOD-page .vayvaAOD-infoStatus {
+    padding: 4px 8px;
+    border-radius: 18px;
+    background: #f1f5fb;
+}
+
+.vayvaAOD-page .vayvaAOD-infoStatus .sapMObjStatusText {
+    font-size: 10px !important;
     font-weight: 800 !important;
 }
 
-/* AMOUNTS */
+/* =========================================================
+   ADDRESS SECTION
+========================================================= */
 
-.vayvaAOD-amountItem {
-    min-height: 80px;
-    padding: 14px 16px;
-    border-radius: 11px;
-    border: 1px solid #e8edf3;
-    background: #f9fafc;
+.vayvaAOD-page .vayvaAOD-addressContent {
+    gap: 13px;
 }
 
-.vayvaAOD-amount .sapMObjectNumberText,
-.vayvaAOD-amount .sapMObjectNumberUnit {
-    color: #173b74 !important;
-    font-size: 16px !important;
-    font-weight: 900 !important;
-}
-
-.vayvaAOD-grandTotal {
-    border-color: #e7c56d;
-    background: linear-gradient(135deg, #fff8df, #fff0c1);
-    box-shadow: inset 0 1px 0 #ffffff;
-}
-
-.vayvaAOD-grandTotal .sapMObjectNumberText,
-.vayvaAOD-grandTotal .sapMObjectNumberUnit {
-    color: #9a6910 !important;
-    font-size: 20px !important;
-    font-weight: 900 !important;
-}
-
-/* ADDRESS */
-
-.vayvaAOD-addressContent {
+.vayvaAOD-page .vayvaAOD-addressTop {
+    padding: 12px 14px;
+    border: 1px solid #ead9ad;
+    border-radius: 10px;
+    background: linear-gradient(110deg, #fffaf0, #fff4d9);
     gap: 10px;
 }
 
-.vayvaAOD-addressMain {
-    color: #102b50 !important;
-    font-size: 14px !important;
-    font-weight: 900 !important;
+.vayvaAOD-page .vayvaAOD-addressType {
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #ffffff;
 }
 
-.vayvaAOD-addressLocation {
-    color: #475569 !important;
+.vayvaAOD-page .vayvaAOD-addressType .sapMObjStatusText,
+.vayvaAOD-page .vayvaAOD-addressType .sapMObjStatusIcon {
+    color: #a87512 !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    text-transform: capitalize;
+}
+
+.vayvaAOD-page .vayvaAOD-addressContact {
+    color: #173b74 !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+}
+
+.vayvaAOD-page .vayvaAOD-addressBlock {
+    padding: 13px 15px;
+    gap: 7px;
+    border: 1px solid #e9edf3;
+    border-radius: 10px;
+    background: #fbfcfe;
+}
+
+.vayvaAOD-page .vayvaAOD-addressHeading {
+    color: #a47b27 !important;
+    font-size: 9px !important;
+    font-weight: 900 !important;
+    letter-spacing: 1.1px;
+    margin-bottom: 3px;
+}
+
+.vayvaAOD-page .vayvaAOD-addressMain {
+    color: #173b74 !important;
     font-size: 12px !important;
-    font-weight: 700 !important;
+    font-weight: 800 !important;
+    overflow-wrap: anywhere;
+}
+
+.vayvaAOD-page .vayvaAOD-addressContactRow {
+    gap: 9px;
+    margin: 3px 0;
+}
+
+.vayvaAOD-page .vayvaAOD-addressIcon {
+    color: #d69a20 !important;
+    font-size: 14px;
+}
+
+.vayvaAOD-page .vayvaAOD-coordinateRow {
+    gap: 12px;
 }
 
 .vayvaAOD-page .vayvaAOD-mapLink {
-    color: #a87512 !important;
+    color: #173b74 !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    margin-top: 5px;
+}
+
+.vayvaAOD-page .vayvaAOD-mapLink .sapMLnkText {
+    color: #173b74 !important;
+    text-decoration: underline;
+    text-decoration-color: #d69a20;
+    text-underline-offset: 3px;
+    background-color:#d69a20;
+    padding:10px;
+    border-radius:10px ;
+}
+
+.vayvaAOD-page .vayvaAOD-instructionBox {
+    padding: 13px 15px;
+    border: 1px solid #ead9ad;
+    border-left: 3px solid #d69a20;
+    border-radius: 9px;
+    background: #fffaf0;
+    gap: 6px;
+}
+
+/* =========================================================
+   AMOUNT BREAKDOWN
+========================================================= */
+
+.vayvaAOD-page .vayvaAOD-amountItem {
+    background: linear-gradient(145deg, #ffffff, #f8f9fc);
+}
+
+.vayvaAOD-page .vayvaAOD-amount .sapMObjectNumberText {
+    color: #173b74 !important;
+    font-size: 15px !important;
+    font-weight: 900 !important;
+}
+
+.vayvaAOD-page .vayvaAOD-amount .sapMObjectNumberUnit {
+    color: #b7831c !important;
     font-size: 11px !important;
     font-weight: 800 !important;
 }
 
-.vayvaAOD-instructionBox {
-    padding: 13px;
-    border-radius: 9px;
-    background: #f7f8fb;
-    border-left: 3px solid #eab13b;
+.vayvaAOD-page .vayvaAOD-grandTotal {
+    border: 1px solid #e7d29e;
+    background: linear-gradient(135deg, #fff9e9, #fff1cb);
 }
 
-/* TABLE PANEL */
+.vayvaAOD-page .vayvaAOD-grandTotal .sapMObjectNumberText {
+    color: #a87512 !important;
+    font-size: 19px !important;
+}
+
+/* =========================================================
+   TABLES
+========================================================= */
 
 .vayvaAOD-page .vayvaAOD-tablePanel .sapMPanelContent {
     padding: 0 !important;
 }
 
-/* TABLE */
-
 .vayvaAOD-page .vayvaAOD-table {
-    width: 100%;
-    background: #ffffff !important;
-    border: none !important;
+    background: #ffffff;
 }
-
-.vayvaAOD-page .vayvaAOD-table .sapMListTbl {
-    border-collapse: separate !important;
-    border-spacing: 0 !important;
-    background: #ffffff !important;
-}
-
-/* TABLE HEADER */
 
 .vayvaAOD-page .vayvaAOD-table .sapMListTblHeaderCell {
-    padding: 13px 12px !important;
-    background: #102b50 !important;
-    border: none !important;
-    border-bottom: 2px solid #eab13b !important;
+    padding: 12px 9px;
+    background: #f5f7fb !important;
+    border-bottom: 1px solid #e6ebf2 !important;
 }
 
 .vayvaAOD-page .vayvaAOD-table .sapMListTblHeaderCell .sapMText {
-    color: #544103 !important;
-    font-size: 10px !important;
-    font-weight: 900 !important;
-    letter-spacing: .5px;
-    text-transform: uppercase;
-    white-space: nowrap;
+    color: #64748b !important;
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.5px;
 }
 
-/* TABLE BODY */
-
 .vayvaAOD-page .vayvaAOD-table .sapMListTblCell {
-    padding: 13px 12px !important;
+    padding: 12px 9px;
     border-bottom: 1px solid #edf0f5 !important;
-    background: #ffffff !important;
     vertical-align: middle;
 }
 
-.vayvaAOD-page .vayvaAOD-table .sapMListTblRow:nth-child(even) .sapMListTblCell {
-    background: #f8f9fc !important;
+.vayvaAOD-page .vayvaAOD-table .sapMListTblRow:hover {
+    background: #fbf8ef !important;
 }
 
-.vayvaAOD-page .vayvaAOD-table .sapMListTblRow:hover .sapMListTblCell {
-    background: #fff8e6 !important;
-}
-
-.vayvaAOD-page .vayvaAOD-table .sapMListTblCell:first-child {
-    border-left: 3px solid transparent !important;
-}
-
-.vayvaAOD-page .vayvaAOD-table .sapMListTblRow:hover .sapMListTblCell:first-child {
-    border-left-color: #eab13b !important;
-}
-
-/* TABLE TEXT */
-
-.vayvaAOD-cellText {
-    color: #233c5c !important;
-    font-size: 11px !important;
+.vayvaAOD-page .vayvaAOD-cellText {
+    color: #334155 !important;
+    font-size: 10px !important;
     font-weight: 700 !important;
     overflow-wrap: anywhere;
 }
 
-.vayvaAOD-cellMuted {
-    color: #8490a3 !important;
-    font-size: 10px !important;
-    font-weight: 600 !important;
+.vayvaAOD-page .vayvaAOD-cellMuted {
+    color: #8995a7 !important;
+    font-size: 9px !important;
     overflow-wrap: anywhere;
 }
 
-.vayvaAOD-cellAmount .sapMObjectNumberText,
-.vayvaAOD-cellAmount .sapMObjectNumberUnit {
-    color: #173b74 !important;
-    font-size: 11px !important;
-    font-weight: 900 !important;
+.vayvaAOD-page .vayvaAOD-cellStatus {
+    padding: 4px 8px;
+    border-radius: 20px;
+    background: #f1f5fb;
 }
 
-.vayvaAOD-cellStatus .sapMObjStatusText {
-    font-size: 10px !important;
+.vayvaAOD-page .vayvaAOD-cellStatus .sapMObjStatusText {
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    text-transform: capitalize;
+}
+
+.vayvaAOD-page .vayvaAOD-cellAmount .sapMObjectNumberText {
+    color: #173b74 !important;
+    font-size: 11px !important;
     font-weight: 800 !important;
 }
 
-/* EMPTY TABLE STATE */
-
-.vayvaAOD-page .vayvaAOD-table .sapMListTblEmpty {
-    padding: 25px !important;
-    color: #8b97a8 !important;
-    font-size: 12px !important;
-    background: #ffffff !important;
+.vayvaAOD-page .vayvaAOD-cellAmount .sapMObjectNumberUnit {
+    color: #b7831c !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
 }
 
-/* REFUND */
+/* =========================================================
+   REFUND MANAGEMENT
+========================================================= */
 
-.vayvaAOD-refundContent {
-    gap: 16px;
+.vayvaAOD-page .vayvaAOD-refundContent {
+    gap: 14px;
 }
 
-.vayvaAOD-message {
-    border-radius: 9px !important;
+.vayvaAOD-page .vayvaAOD-message {
+    border-radius: 9px;
 }
 
-.vayvaAOD-refundActions {
-    gap: 10px;
-    padding-top: 6px;
+.vayvaAOD-page .vayvaAOD-refundActions {
+    gap: 9px;
+    padding-top: 5px;
 }
 
-/* STATUS */
+/* =========================================================
+   BRAND FOOTER
+========================================================= */
 
-.vayvaAOD-page .vayvaAOD-statusPill .sapMObjStatusText {
-    color: #544103 !important;
-    font-size: 11px !important;
+.vayvaAOD-page .vayvaAOD-footer {
+    padding: 14px 10px 18px;
+    gap: 5px;
+}
+
+.vayvaAOD-page .vayvaAOD-footerBrand {
+    color: #173b74 !important;
+    font-size: 9px !important;
     font-weight: 900 !important;
+    letter-spacing: 1.5px;
 }
 
-/* FOOTER */
-
-.vayvaAOD-footer {
-    min-height: 95px;
-    margin: 25px 0 12px;
-    padding: 20px;
-    box-sizing: border-box;
-    border-radius: 15px;
-    background:
-        radial-gradient(circle at 50% 0%, rgba(234, 177, 59, .20), transparent 55%),
-        linear-gradient(125deg, #071a35, #102b50, #071a35);
-    box-shadow:
-        0 10px 25px rgba(7, 26, 53, .19),
-        inset 0 1px 0 rgba(255, 255, 255, .13);
+.vayvaAOD-page .vayvaAOD-footerTagline {
+    color: #a17b31 !important;
+    font-size: 9px !important;
+    font-weight: 600 !important;
+    letter-spacing: 1px;
 }
 
-.vayvaAOD-footerBrand {
-    color: #f3c45c !important;
-    font-size: 12px !important;
-    font-weight: 900 !important;
-    letter-spacing: 3px;
-    text-align: center;
-    text-shadow: 0 2px 7px rgba(0, 0, 0, .3);
-}
+/* =========================================================
+   RESPONSIVE
+========================================================= */
 
-.vayvaAOD-footerTagline {
-    color: #c5d1e2 !important;
-    font-size: 10px !important;
-    letter-spacing: 2px;
-    margin-top: 7px;
-}
+@media (max-width: 1024px) {
+    .vayvaAOD-page .vayvaAOD-container {
+        padding: 17px 15px;
+    }
 
-/* RESPONSIVE */
+    .vayvaAOD-page .vayvaAOD-hero {
+        padding: 20px;
+    }
 
-@media (max-width: 767px) {
-    .vayvaAOD-container {
+    .vayvaAOD-page .vayvaAOD-heroStatus {
+        margin-top: 10px;
+    }
+
+    .vayvaAOD-page .vayvaAOD-tabContent {
         padding: 12px;
     }
+}
 
-    .vayvaAOD-hero {
-        padding: 22px 18px;
-        gap: 18px;
-        border-radius: 14px;
-    }
-
-    .vayvaAOD-heroTitle {
-        font-size: 23px !important;
-    }
-
-    .vayvaAOD-heroStatus {
-        width: 100%;
-        box-sizing: border-box;
-    }
-
-    .vayvaAOD-actionBar {
-        align-items: flex-start;
-        gap: 12px;
-    }
-
-    .vayvaAOD-actionButtons {
-        width: 100%;
-    }
-
-    .vayvaAOD-tabContent {
+@media (max-width: 600px) {
+    .vayvaAOD-page .vayvaAOD-container {
         padding: 10px;
         gap: 12px;
     }
 
+    .vayvaAOD-page .vayvaAOD-hero {
+        padding: 17px 15px;
+        border-radius: 13px;
+        align-items: stretch;
+    }
+
+    .vayvaAOD-page .vayvaAOD-heroTitle {
+        font-size: 19px !important;
+        overflow-wrap: anywhere;
+    }
+
+    .vayvaAOD-page .vayvaAOD-heroStatus {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .vayvaAOD-page .vayvaAOD-actionBar {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 13px;
+    }
+
+    .vayvaAOD-page .vayvaAOD-actionButtons {
+        width: 100%;
+    }
+
+    .vayvaAOD-page .vayvaAOD-actionButtons .sapMBtn {
+        flex: 1;
+    }
+
+    .vayvaAOD-page .vayvaAOD-tabContent {
+        padding: 9px;
+        gap: 11px;
+    }
+
     .vayvaAOD-page .vayvaAOD-panel .sapMPanelContent {
-        padding: 12px !important;
-    }
-
-    .vayvaAOD-page .vayvaAOD-tabs .sapMITBText {
-        font-size: 10px !important;
-    }
-
-    .vayvaAOD-page .vayvaAOD-table {
-        min-width: 700px;
+        padding: 11px !important;
     }
 
     .vayvaAOD-page .vayvaAOD-tablePanel .sapMPanelContent {
-        overflow-x: auto;
+        padding: 0 !important;
     }
 
-    .vayvaAOD-footerBrand {
-        font-size: 10px !important;
-        letter-spacing: 1.5px;
+    .vayvaAOD-page .vayvaAOD-addressBlock {
+        padding: 11px;
+    }
+
+    .vayvaAOD-page .vayvaAOD-coordinateRow {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
     }
 }
 
-@media (min-width: 768px) and (max-width: 1100px) {
-    .vayvaAOD-container {
-        padding: 17px;
+
+
+
+/* =========================================
+   VAYVA ORDERS - MOBILE RESPONSIVE FIX
+========================================= */
+
+/* Parent containers */
+.vayvaOrdersPage,
+.vayvaOrdersPage .sapMPageEnableScrolling {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.vayvaOrdersContainer,
+.vayvaOrdersMainCard,
+.vayvaOrdersTableCard {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+}
+
+/* Desktop toolbar */
+.vayvaOrdersToolbar {
+    width: 100%;
+    gap: 12px;
+    box-sizing: border-box;
+}
+
+.vayvaOrdersToolbarFilters {
+    gap: 8px;
+    min-width: 0;
+}
+
+/* Table wrapper */
+.vayvaOrdersTableCard {
+    overflow: hidden;
+}
+
+.vayvaOrdersTable {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+
+.vayvaOrdersTable .sapMListTbl {
+    width: 100% !important;
+    table-layout: fixed !important;
+}
+
+/* Pop-in information */
+.vayvaOrdersTable .sapMListTblSubCnt {
+    padding: 8px 12px !important;
+    background: #F8FAFD !important;
+}
+
+.vayvaOrdersTable .sapMListTblSubCntRow {
+    padding: 4px 0 !important;
+}
+
+.vayvaOrdersTable .sapMListTblSubCntHdr {
+    color: #64748B !important;
+    font-size: 0.7rem !important;
+    font-weight: 700 !important;
+}
+
+.vayvaOrdersTable .sapMListTblSubCntVal {
+    color: #173B74 !important;
+    font-size: 0.72rem !important;
+    font-weight: 600 !important;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+    .vayvaOrdersContainer {
+        padding: 12px !important;
     }
 
-    .vayvaAOD-hero {
-        padding: 25px;
+    .vayvaOrdersToolbar {
+        align-items: flex-start;
     }
 
-    .vayvaAOD-tabContent {
-        padding: 15px;
+    .vayvaOrdersToolbarFilters {
+        flex-wrap: wrap;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .vayvaOrdersContainer {
+        padding: 8px !important;
+        gap: 10px !important;
+    }
+
+    .vayvaOrdersPageHeader {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 5px 2px;
+    }
+
+    .vayvaOrdersPageTitle {
+        font-size: 1.2rem !important;
+    }
+
+    .vayvaOrdersMainCard {
+        padding: 10px !important;
+        border-radius: 12px !important;
+    }
+
+    .vayvaOrdersToolbar {
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 12px;
+    }
+
+    .vayvaOrdersTableHeading {
+        width: 100%;
+    }
+
+    .vayvaOrdersToolbarFilters {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 8px;
+    }
+
+    .vayvaOrdersSearch,
+    .vayvaOrdersSelect,
+    .vayvaOrdersRefreshButton {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    .vayvaOrdersTableCard {
+        padding: 0 !important;
+        margin-top: 10px;
+    }
+
+    .vayvaOrdersTable,
+    .vayvaOrdersTable .sapMListTblCnt {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+    }
+
+    .vayvaOrdersTable .sapMListTbl {
+        width: 100% !important;
+        table-layout: fixed !important;
+    }
+
+    .vayvaOrdersTable .sapMListTblHeaderCell {
+        padding: 9px 4px !important;
+    }
+
+    .vayvaOrdersTable .sapMListTblHeaderCell .sapMText {
+        font-size: 0.64rem !important;
+        white-space: normal !important;
+        line-height: 1.2;
+    }
+
+    .vayvaOrdersTable .sapMListTblCell {
+        padding: 9px 4px !important;
+        overflow-wrap: anywhere;
+    }
+
+    .vayvaOrdersTable .sapMText {
+        font-size: 0.68rem !important;
+        overflow-wrap: anywhere;
+    }
+
+    .vayvaOrdersTable .sapMObjectIdentifierTitle {
+        font-size: 0.68rem !important;
+        overflow-wrap: anywhere;
+    }
+
+    .vayvaOrdersTable .sapMObjectIdentifierText {
+        font-size: 0.61rem !important;
+    }
+
+    .vayvaOrdersTable .sapMObjStatusText {
+        font-size: 0.63rem !important;
+        white-space: normal !important;
+    }
+
+    .vayvaOrdersTable .sapMObjectNumberText {
+        font-size: 0.69rem !important;
+    }
+
+    .vayvaOrdersTable .sapMObjectNumberUnit {
+        font-size: 0.59rem !important;
+    }
+
+    .vayvaOrdersTableFooter {
+        padding: 10px !important;
+        gap: 8px;
+    }
+
+    .vayvaOrdersCountBadge .sapMObjStatusText {
+        font-size: 0.68rem !important;
     }
 }

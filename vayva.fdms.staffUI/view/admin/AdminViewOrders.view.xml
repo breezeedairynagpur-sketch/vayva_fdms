@@ -13,357 +13,242 @@
 
         <content>
 
+            
             <VBox class="vayvaOrdersContainer" width="100%">
+ 
 
-                <!-- PREMIUM HEADER -->
-                <VBox class="vayvaOrdersHero">
+            <!-- COMPACT PAGE HEADER -->
+            <HBox
+                alignItems="Center"
+                justifyContent="SpaceBetween"
+                class="vayvaOrdersPageHeader">
 
-                    <HBox
-                        justifyContent="SpaceBetween"
-                        alignItems="Center"
-                        wrap="Wrap">
+                <Title
+                    text="Order Management"
+                    level="H2"
+                    class="vayvaOrdersPageTitle"/>
 
-                        <VBox class="vayvaOrdersHeroContent">
+                <ObjectStatus
+                    text="Live Order Records"
+                    state="Information"
+                    icon="sap-icon://activity-2"/>
 
-                            <Text
-                                text="VAYVA  /  ADMINISTRATION"
-                                class="vayvaOrdersEyebrow"/>
+            </HBox>
 
-                            <Title
-                                text="Order Management"
-                                level="H1"
-                                class="vayvaOrdersHeroTitle"/>
+            <!-- TABLE HEADING + FILTERS -->
+           
+<VBox class="vayvaOrdersMainCard" width="100%">
 
-                            <Text
-                                text="Manage, monitor and track every customer order from one centralised workspace."
-                                class="vayvaOrdersHeroSubtitle"/>
+    <HBox
+        alignItems="Center"
+        justifyContent="SpaceBetween"
+        wrap="Wrap"
+        class="vayvaOrdersToolbar">
 
-                            <HBox
-                                alignItems="Center"
-                                class="vayvaOrdersHeroTag">
+        <VBox class="vayvaOrdersTableHeading">
+            <Title
+                text="All Customer Orders"
+                level="H3"
+                class="vayvaOrdersSectionTitle"/>
 
-                                <core:Icon src="sap-icon://sales-order"/>
-                                <Text text="ORDER CONTROL CENTRE"/>
+            <Text
+                text="Select a record to view complete order details"
+                class="vayvaOrdersSectionSubtitle"/>
+        </VBox>
 
-                            </HBox>
+        <HBox
+            alignItems="Center"
+            wrap="Wrap"
+            class="vayvaOrdersToolbarFilters">
 
-                        </VBox>
+            <SearchField
+                width="16rem"
+                placeholder="Search orders..."
+                liveChange=".onSearch"
+                class="vayvaOrdersSearch"/>
 
-                        <VBox class="vayvaOrdersHeroRight">
-                            <core:Icon
-                                src="sap-icon://shipping-status"
-                                class="vayvaOrdersHeroIcon"/>
-                            <Text
-                                text="ORDER OPERATIONS"
-                                class="vayvaOrdersHeroIconText"/>
-                        </VBox>
+            <Select
+                width="10rem"
+                selectedKey="{viewModel>/status}"
+                change=".onFilterChange"
+                class="vayvaOrdersSelect">
 
-                    </HBox>
+                <core:Item key="" text="All Statuses"/>
+                <core:Item key="pending" text="Pending"/>
+                <core:Item key="confirmed" text="Confirmed"/>
+                <core:Item key="accepted" text="Accepted"/>
+                <core:Item key="preparing" text="Preparing"/>
+                <core:Item key="ready" text="Ready"/>
+                <core:Item key="out_for_delivery" text="Out for Delivery"/>
+                <core:Item key="delivered" text="Delivered"/>
+                <core:Item key="cancelled" text="Cancelled"/>
+            </Select>
 
-                    <HBox class="vayvaOrdersGoldDecoration">
-                        <VBox class="vayvaOrdersGoldLine"/>
-                        <VBox class="vayvaOrdersGoldLineSmall"/>
-                    </HBox>
+            <Select
+                width="10rem"
+                selectedKey="{viewModel>/paymentMethod}"
+                change=".onFilterChange"
+                class="vayvaOrdersSelect">
 
-                </VBox>
+                <core:Item key="" text="All Payments"/>
+                <core:Item key="online" text="Online"/>
+                <core:Item key="cod" text="Cash on Delivery"/>
+            </Select>
 
-                <!-- SEARCH AND FILTER SECTION -->
-                <VBox class="vayvaOrdersFilterSection">
+            <Button
+                icon="sap-icon://refresh"
+                text="Refresh"
+                press=".onRefresh"
+                type="Emphasized"
+                class="vayvaOrdersRefreshButton"/>
+        </HBox>
+    </HBox>
 
-                    <HBox
-                        alignItems="Center"
-                        class="vayvaOrdersSectionHeading">
+    <VBox width="100%" class="vayvaOrdersTableCard">
 
-                        <VBox class="vayvaOrdersSectionIcon">
-                            <core:Icon src="sap-icon://filter"/>
-                        </VBox>
+        <!-- KEEP YOUR EXISTING TABLE HERE -->
 
-                        <VBox>
-                            <Title
-                                text="Search &amp; Filters"
-                                level="H3"
-                                class="vayvaOrdersSectionTitle"/>
+        <!-- KEEP YOUR EXISTING TABLE FOOTER HERE -->
 
-                            <Text
-                                text="Find and filter orders using customer and payment information"
-                                class="vayvaOrdersSectionSubtitle"/>
-                        </VBox>
+    </VBox>
 
-                    </HBox>
+</VBox>
 
-                    <VBox class="vayvaOrdersFilterCard">
-
-                        <!-- SEARCH -->
-                        <VBox class="vayvaOrdersSearchBox">
-
-                            <Label
-                                text="Search Orders"
-                                class="vayvaOrdersFieldLabel"/>
-
-                            <SearchField
-                                width="100%"
-                                placeholder="Search order number, customer name or mobile..."
-                                liveChange=".onSearch"
-                                class="vayvaOrdersSearch"/>
-
-                        </VBox>
-
-                        <!-- FILTER CONTROLS -->
-                        <HBox
-                            wrap="Wrap"
-                            alignItems="End"
-                            class="vayvaOrdersFilterRow">
-
-                            <VBox class="vayvaOrdersFilterField">
-
-                                <Label
-                                    text="Order Status"
-                                    class="vayvaOrdersFieldLabel"/>
-
-                                <Select
-                                    width="100%"
-                                    selectedKey="{viewModel>/status}"
-                                    change=".onFilterChange"
-                                    class="vayvaOrdersSelect">
-
-                                    <core:Item key="" text="All Statuses"/>
-                                    <core:Item key="pending" text="Pending"/>
-                                    <core:Item key="confirmed" text="Confirmed"/>
-                                    <core:Item key="accepted" text="Accepted"/>
-                                    <core:Item key="preparing" text="Preparing"/>
-                                    <core:Item key="ready" text="Ready"/>
-                                    <core:Item key="out_for_delivery" text="Out for Delivery"/>
-                                    <core:Item key="delivered" text="Delivered"/>
-                                    <core:Item key="cancelled" text="Cancelled"/>
-                                    <core:Item key="returned" text="Returned"/>
-
-                                </Select>
-
-                            </VBox>
-
-                            <VBox class="vayvaOrdersFilterField">
-
-                                <Label
-                                    text="Payment Method"
-                                    class="vayvaOrdersFieldLabel"/>
-
-                                <Select
-                                    width="100%"
-                                    selectedKey="{viewModel>/paymentMethod}"
-                                    change=".onFilterChange"
-                                    class="vayvaOrdersSelect">
-
-                                    <core:Item key="" text="All Payment Methods"/>
-                                    <core:Item key="online" text="Online"/>
-                                    <core:Item key="cod" text="Cash on Delivery"/>
-
-                                </Select>
-
-                            </VBox>
-
-                            <Button
-                                text="Refresh Orders"
-                                icon="sap-icon://refresh"
-                                press=".onRefresh"
-                                type="Emphasized"
-                                class="vayvaOrdersRefreshButton"/>
-
-                        </HBox>
-
-                    </VBox>
-
-                </VBox>
-
+ 
+            
                 <!-- ORDER LIST SECTION -->
-                <VBox class="vayvaOrdersListSection">
+                <VBox class="vayvaOrdersTableCard">
 
-                    <HBox
-                        justifyContent="SpaceBetween"
-                        alignItems="Center"
-                        wrap="Wrap"
-                        class="vayvaOrdersListHeading">
+                      
+<Table
+    id="ordersTable"
+    items="{viewModel>/orders}"
+    growing="true"
+    growingThreshold="15"
+    growingScrollToLoad="true"
+    mode="None"
+    sticky="ColumnHeaders"
+    fixedLayout="false"
+    width="100%"
+    noDataText="No orders found. Try changing your search or filters."
+    class="vayvaOrdersTable">
 
-                        <HBox alignItems="Center">
+   
+<columns>
+    <Column width="12%" demandPopin="false">
+        <Text text="Order Information"/>
+    </Column>
 
-                            <VBox class="vayvaOrdersSectionIcon">
-                                <core:Icon src="sap-icon://list"/>
-                            </VBox>
+    <Column width="12%" demandPopin="false">
+        <Text text="Customer"/>
+    </Column>
 
-                            <VBox>
-                                <Title
-                                    text="All Customer Orders"
-                                    level="H3"
-                                    class="vayvaOrdersSectionTitle"/>
 
-                                <Text
-                                    text="Select an order to inspect its complete details"
-                                    class="vayvaOrdersSectionSubtitle"/>
-                            </VBox>
+    <Column width="12%" demandPopin="false">
+        <Text text="Order Status"/>
+    </Column>
 
-                        </HBox>
+    <Column width="9%" demandPopin="true" minScreenWidth="Tablet">
+        <Text text="Payment"/>
+    </Column>
 
-                        <ObjectStatus
-                            text="Live Order Records"
-                            state="Information"
-                            icon="sap-icon://activity-2"
-                            class="vayvaOrdersLiveBadge"/>
+    <Column width="10%" hAlign="End" demandPopin="false">
+        <Text text="Amount"/>
+    </Column>
+    <Column width="10%" demandPopin="true" minScreenWidth="Tablet">
+        <Text text="Mobile"/>
+    </Column>
 
-                    </HBox>
+    <Column width="11%" hAlign="End" demandPopin="true" minScreenWidth="Tablet">
+        <Text text="COD Collected"/>
+    </Column>
 
-                    <!-- TABLE CARD -->
-                    <VBox class="vayvaOrdersTableCard">
+    <Column width="12%" hAlign="Center" demandPopin="true" minScreenWidth="Desktop">
+        <Text text="Assignments"/>
+    </Column>
 
-                        <Table
-                            id="ordersTable"
-                            items="{viewModel>/orders}"
-                            growing="true"
-                            growingThreshold="20"
-                            growingScrollToLoad="true"
-                            mode="None"
-                            sticky="ColumnHeaders"
-                            noDataText="No orders found. Try changing your search or filters."
-                            class="vayvaOrdersTable">
+    <Column width="12%" hAlign="Center" demandPopin="true" minScreenWidth="Desktop">
+        <Text text="Events"/>
+    </Column>
+</columns>
 
-                            <columns>
 
-                                <Column width="11rem">
-                                    <Text text="Order Information"/>
-                                </Column>
+    <items>
+        <ColumnListItem
+            type="Navigation"
+            press=".onOrderPress"
+            vAlign="Middle"
+            class="vayvaOrdersTableRow">
 
-                                <Column width="13rem">
-                                    <Text text="Customer"/>
-                                </Column>
+            <cells>
+                <ObjectIdentifier
+                    title="{viewModel>order_number}"
+                    text="ID: {viewModel>id}"
+                    class="vayvaOrderIdentifier"/>
 
-                                <Column width="10rem">
-                                    <Text text="Mobile"/>
-                                </Column>
+                <Text
+                    text="{viewModel>contact_name}"
+                    wrapping="true"
+                    class="vayvaOrderCustomer"/>
 
-                                <Column width="10rem">
-                                    <Text text="Order Status"/>
-                                </Column>
+                <Text
+                    text="{viewModel>contact_mobile}"
+                    wrapping="true"/>
 
-                                <Column width="9rem">
-                                    <Text text="Payment"/>
-                                </Column>
+                <ObjectStatus
+                    text="{path: 'viewModel>order_status', formatter: '._formatStatus'}"
+                    state="{path: 'viewModel>order_status', formatter: '._getStatusState'}"
+                    icon="{path: 'viewModel>order_status', formatter: '._getStatusIcon'}"
+                    class="vayvaOrderStatus"/>
 
-                                <Column width="9rem" hAlign="End">
-                                    <Text text="Amount"/>
-                                </Column>
+                <ObjectStatus
+                    text="{viewModel>payment_method}"
+                    state="None"
+                    class="vayvaPaymentStatus"/>
 
-                                <Column width="10rem" hAlign="End">
-                                    <Text text="COD Collected"/>
-                                </Column>
+                <ObjectNumber
+                    number="{viewModel>total_amount}"
+                    unit="₹"
+                    class="vayvaOrderAmount"/>
 
-                                <Column width="9rem" hAlign="Center">
-                                    <Text text="Assignments"/>
-                                </Column>
+                <ObjectNumber
+                    number="{viewModel>codCollected}"
+                    unit="₹"
+                    class="vayvaCodAmount"/>
 
-                                <Column width="8rem" hAlign="Center">
-                                    <Text text="Events"/>
-                                </Column>
+                <ObjectNumber
+                    number="{viewModel>deliveryAssignmentCount}"
+                    class="vayvaOrderCount"/>
 
-                            </columns>
+                <ObjectNumber
+                    number="{viewModel>deliveryEventCount}"
+                    class="vayvaOrderCount"/>
+            </cells>
+        </ColumnListItem>
+    </items>
+</Table>
 
-                            <items>
+<HBox
+    justifyContent="SpaceBetween"
+    alignItems="Center"
+    wrap="Wrap"
+    class="vayvaOrdersTableFooter">
 
-                                <ColumnListItem
-                                    type="Navigation"
-                                    press=".onOrderPress"
-                                    vAlign="Middle"
-                                    class="vayvaOrdersTableRow">
+    <HBox alignItems="Center" class="vayvaOrdersFooterInfo">
+        <core:Icon src="sap-icon://database"/>
+        <Text text="Order records"/>
+    </HBox>
 
-                                    <cells>
+    <ObjectStatus
+        text="Orders displayed: {viewModel>/ordersCount}"
+        state="Information"
+        class="vayvaOrdersCountBadge"/>
 
-                                        <ObjectIdentifier
-                                            title="{viewModel>order_number}"
-                                            text="ID: {viewModel>id}"
-                                            class="vayvaOrderIdentifier"/>
-
-                                        <Text
-                                            text="{viewModel>contact_name}"
-                                            class="vayvaOrderCustomer"/>
-
-                                        <Text
-                                            text="{viewModel>contact_mobile}"/>
-
-                                        <ObjectStatus
-                                            text="{path: 'viewModel>order_status', formatter: '._formatStatus'}"
-                                            state="{path: 'viewModel>order_status', formatter: '._getStatusState'}"
-                                            icon="{path: 'viewModel>order_status', formatter: '._getStatusIcon'}"
-                                            class="vayvaOrderStatus"/>
-
-                                        <ObjectStatus
-                                            text="{viewModel>payment_method}"
-                                            state="None"
-                                            class="vayvaPaymentStatus"/>
-
-                                        <ObjectNumber
-                                            number="{viewModel>total_amount}"
-                                            unit="₹"
-                                            class="vayvaOrderAmount"/>
-
-                                        <ObjectNumber
-                                            number="{viewModel>codCollected}"
-                                            unit="₹"
-                                            class="vayvaCodAmount"/>
-
-                                        <ObjectNumber
-                                            number="{viewModel>deliveryAssignmentCount}"
-                                            class="vayvaOrderCount"/>
-
-                                        <ObjectNumber
-                                            number="{viewModel>deliveryEventCount}"
-                                            class="vayvaOrderCount"/>
-
-                                    </cells>
-
-                                </ColumnListItem>
-
-                            </items>
-
-                        </Table>
-
-                        <!-- TABLE FOOTER -->
-                        <HBox
-                            justifyContent="SpaceBetween"
-                            alignItems="Center"
-                            wrap="Wrap"
-                            class="vayvaOrdersTableFooter">
-
-                            <HBox alignItems="Center" class="vayvaOrdersFooterInfo">
-                                <core:Icon src="sap-icon://database"/>
-                                <Text text="Order records"/>
-                            </HBox>
-
-                            <ObjectStatus
-                                text="Orders displayed: {viewModel>/ordersCount}"
-                                state="Information"
-                                class="vayvaOrdersCountBadge"/>
-
-                        </HBox>
+</HBox>
 
                     </VBox>
 
-                </VBox>
-
-                <!-- PREMIUM BRAND FOOTER -->
-                <VBox class="vayvaOrdersBrandFooter" visible="false">
-
-                    <Text
-                        text="DEVELOPED &amp; MAINTAINED BY"
-                        class="vayvaOrdersBrandCaption"/>
-
-                    <Title
-                        text="VAYVA"
-                        level="H2"
-                        class="vayvaOrdersBrandName"/>
-
-                    <Text
-                        text="CRAFTING DIGITAL EXPERIENCES"
-                        class="vayvaOrdersBrandTagline"/>
-
-                </VBox>
-
+                 
             </VBox>
 
         </content>
