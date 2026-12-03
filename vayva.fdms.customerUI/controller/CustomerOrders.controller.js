@@ -60,6 +60,19 @@ sap.ui.define([
 
             this._loadOrders();
         },
+       formatDateTime: function (value) {
+    if (!value) return "";
+
+    const date = new Date(value);
+
+    if (isNaN(date.getTime())) return "";
+
+    return date.toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+    });
+},
 
         _loadOrders: function () {
             var that = this;
@@ -103,6 +116,8 @@ sap.ui.define([
                     order.statusText = that._formatStatus(sStatus);
                     order.statusState = that._getStatusState(sStatus);
                     order.statusIcon = that._getStatusIcon(sStatus);
+                    order.delivery_date = that.formatDateTime(order.delivery_date);
+                    order.expected_delivery_date = that.formatDateTime(order.expected_delivery_date);
 
                     order.paymentState =
                         order.payment_status === "paid" ?

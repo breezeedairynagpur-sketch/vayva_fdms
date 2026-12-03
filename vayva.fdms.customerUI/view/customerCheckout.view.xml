@@ -60,6 +60,27 @@
                         <VBox class="checkoutAddressSection vayvaCheckout-address-section">
 
                             <VBox class="checkoutCard vayvaCheckout-card vayvaCheckout-address-card">
+   <!-- ESTIMATED DELIVERY DATE -->
+<HBox
+    alignItems="Center"
+    class="vayvaDeliveryEstimate sapUiSmallMarginTop sapUiSmallMarginBottom">
+
+    <core:Icon
+        src="sap-icon://shipping-status"
+        class="vayvaDeliveryEstimate-icon"/>
+
+    <VBox class="vayvaDeliveryEstimate-content">
+        <Text
+            text="EXPECTED DELIVERY"
+            class="vayvaDeliveryEstimate-label"/>
+
+        <Title
+            text="{checkout>/estimated_delivery_date}"
+            level="H3"
+            class="vayvaDeliveryEstimate-date"/>
+    </VBox>
+
+</HBox>
 
                                 <HBox alignItems="Center" class="checkoutCardHeader vayvaCheckout-card-header">
 
@@ -73,6 +94,7 @@
                                     </VBox>
 
                                 </HBox>
+                             
 
                                 <!-- DELIVERY LOCATION -->
                                 <Title

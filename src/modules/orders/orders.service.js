@@ -178,6 +178,79 @@ const placeOrder = async (payload) => {
         }
 
         // =========================================
+// 4A. VALIDATE DELIVERY PINCODE
+// =========================================
+
+const deliveryPincode = String(
+    deliveryAddress.pincode || ""
+).trim();
+
+if (!/^[0-9]{6}$/.test(deliveryPincode)) {
+    throwError("Valid 6-digit delivery pincode is required");
+}
+
+const [pincodeRows] = await connection.execute(
+    `SELECT
+        pincode,
+        area_name,
+        city,
+        state,
+        country,
+        delivery_available,
+        estimated_delivery_days,
+        delivery_note
+     FROM serviceable_pincodes
+     WHERE pincode = ?
+     LIMIT 1
+     FOR UPDATE`,
+    [deliveryPincode]
+);
+
+if (!pincodeRows.length) {
+    throwError(
+        "Sorry! We currently do not deliver to this pincode."
+    );
+}
+
+const pincodeDetails = pincodeRows[0];
+
+if (Number(pincodeDetails.delivery_available) !== 1) {
+    throwError(
+        pincodeDetails.delivery_note ||
+        "Delivery is currently unavailable at this location."
+    );
+}
+
+// =========================================
+// CALCULATE EXPECTED DELIVERY DATE
+// =========================================
+
+const estimatedDeliveryDays = Number(
+    pincodeDetails.estimated_delivery_days
+);
+
+if (
+    !Number.isSafeInteger(estimatedDeliveryDays) ||
+    estimatedDeliveryDays < 0
+) {
+    throwError("Invalid delivery estimation configuration", 500);
+}
+
+const expectedDeliveryDate = new Date();
+
+expectedDeliveryDate.setHours(0, 0, 0, 0);
+
+expectedDeliveryDate.setDate(
+    expectedDeliveryDate.getDate() + estimatedDeliveryDays
+);
+
+const expectedDeliveryDateSQL =String(expectedDeliveryDate.getDate()).padStart(2, "0") 
+    + "-" +
+    String(expectedDeliveryDate.getMonth() + 1).padStart(2, "0") + "-" +
+    expectedDeliveryDate.getFullYear() +
+    " 00:00:00";
+
+        // =========================================
         // 5. FETCH AND LOCK PRODUCTS
         // =========================================
 
@@ -461,6 +534,7 @@ const placeOrder = async (payload) => {
                 order_number,
                 customer_id,
                 address_snapshot,
+                expected_delivery_date,
                 address_type,
                 first_name,
                 last_name,
@@ -499,7 +573,7 @@ const placeOrder = async (payload) => {
                 coupon_id,
                 coupon_code
             ) VALUES (
-                ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+                ?, ?, ?,?, ?, ?, ?, ?, ?, ?, ?,
                 ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
                 ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
                 ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
@@ -508,6 +582,7 @@ const placeOrder = async (payload) => {
                 orderNumber,
                 customerId,
                 JSON.stringify(deliveryAddress),
+                expectedDeliveryDateSQL,
                 deliveryAddress.address_type || "home",
                 deliveryAddress.first_name,
                 deliveryAddress.last_name,
@@ -665,6 +740,18 @@ const placeOrder = async (payload) => {
 
                 order_id: orderId,
                 order_number: orderNumber,
+                expected_delivery_date: expectedDeliveryDateSQL,
+
+estimated_delivery_days: estimatedDeliveryDays,
+
+delivery_serviceable: true,
+delivery_location: {
+    pincode: pincodeDetails.pincode,
+    area_name: pincodeDetails.area_name,
+    city: pincodeDetails.city,
+    state: pincodeDetails.state,
+    country: pincodeDetails.country
+},
 
                 payment_type,
 

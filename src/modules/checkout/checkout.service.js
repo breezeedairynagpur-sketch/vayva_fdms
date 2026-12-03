@@ -6,7 +6,8 @@ const getCheckoutItems = async (payload) => {
         user_id,
         items,
         coupon_code,
-        payment_method = "online"
+        payment_method = "online",
+        pincode
     } = payload;
 
     // =================================
@@ -26,6 +27,19 @@ const getCheckoutItems = async (payload) => {
             message: "Cart items are required"
         };
     }
+            // =================================
+        // PINCODE VALIDATION
+        // =================================
+
+        const deliveryPincode = String(pincode || "").trim();
+
+        if (!/^[0-9]{6}$/.test(deliveryPincode)) {
+            throw {
+                statusCode: 400,
+                message: "Please enter a valid 6-digit delivery pincode"
+            };
+        }
+
 
     const paymentMethod = String(payment_method)
         .trim()
@@ -391,6 +405,67 @@ const getCheckoutItems = async (payload) => {
     );
 
     // =================================
+// CHECK PINCODE SERVICEABILITY
+// =================================
+
+const [pincodeRows] = await pool.execute(
+    `SELECT
+        id,
+        pincode,
+        area_name,
+        city,
+        state,
+        country,
+        delivery_available,
+        estimated_delivery_days,
+        delivery_note
+     FROM serviceable_pincodes
+     WHERE pincode = ?
+     LIMIT 1`,
+    [deliveryPincode]
+);
+
+if (!pincodeRows.length) {
+    throw {
+        statusCode: 400,
+        message: "Sorry! We currently do not deliver to this pincode."
+    };
+}
+
+const pincodeDetails = pincodeRows[0];
+
+if (!Number(pincodeDetails.delivery_available)) {
+    throw {
+        statusCode: 400,
+        message:
+            pincodeDetails.delivery_note ||
+            "Delivery is currently unavailable at this location."
+    };
+}
+
+// =================================
+// ESTIMATED DELIVERY DATE
+// =================================
+
+const estimatedDeliveryDays = Number(
+    pincodeDetails.estimated_delivery_days
+);
+
+const estimatedDeliveryDate = new Date();
+
+estimatedDeliveryDate.setHours(0, 0, 0, 0);
+
+estimatedDeliveryDate.setDate(
+    estimatedDeliveryDate.getDate() + estimatedDeliveryDays
+);
+
+const formattedDeliveryDate = [
+    String(estimatedDeliveryDate.getDate()).padStart(2, "0"),    
+    String(estimatedDeliveryDate.getMonth() + 1).padStart(2, "0"),
+    estimatedDeliveryDate.getFullYear()
+].join("-");
+
+    // =================================
     // RETURN CHECKOUT SUMMARY
     // =================================
 
@@ -425,7 +500,11 @@ const getCheckoutItems = async (payload) => {
 
         discount: discount,
 
-        total: total
+        total: total,
+
+estimated_delivery_days: estimatedDeliveryDays,
+
+estimated_delivery_date: formattedDeliveryDate
 
     };
 };

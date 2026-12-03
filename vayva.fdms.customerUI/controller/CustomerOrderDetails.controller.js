@@ -61,7 +61,19 @@ sap.ui.define([
 
                 this._loadOrderDetails();
             },
+   formatDateTime: function (value) {
+    if (!value) return "";
 
+    const date = new Date(value);
+
+    if (isNaN(date.getTime())) return "";
+
+    return date.toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+    });
+},
             _loadOrderDetails: async function () {
 
                 var oModel = this.getView().getModel("detail");
@@ -108,6 +120,8 @@ sap.ui.define([
                     var order = data.order || {};
                     var address = data.address || {};
 
+                    order.delivery_date = this.formatDateTime(order.delivery_date);
+                    order.expected_delivery_date = this.formatDateTime(order.expected_delivery_date);
                     order.statusText =
                         this._formatStatus(order.order_status);
 

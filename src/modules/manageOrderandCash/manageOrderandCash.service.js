@@ -102,180 +102,212 @@ async function deliveryAction({ orderId, deliveryPersonId, status, reason, remar
     return result;
   });
 }
-
-async function recordCODBK({
+ 
+async function recordCOD({
     orderId,
     deliveryPersonId,
     amount,
     method,
     remarks
 }) {
-    return withTransaction(async conn => {
+    return withTransaction(async (conn) => {
 
-        // 1. Lock and retrieve order
+        // 1. Lock and fetch the order
         const order = await getOrder(orderId, conn);
 
-        if (order.payment_method !== "cod") {
+        // 2. COD orders only
+        if (String(order.payment_method).toLowerCase() !== "cod") {
+            throw httpError("This order is not a COD order");
+        }
+
+        // 3. Delivery must already be completed
+        if (order.order_status !== "delivered") {
             throw httpError(
-                "COD collection is only valid for COD orders"
+                "Order must be delivered before recording COD collection"
             );
         }
 
-        if (!["delivered", "delivery_attempted"].includes(order.order_status)) {
+        // 4. Verify this delivery person was assigned to this order.
+        // The first API call completes the assignment when delivery succeeds.
+        const assignments = rows(await query(
+            `SELECT id
+             FROM delivery_assignments
+             WHERE order_id = ?
+               AND delivery_person_id = ?
+               AND assignment_status IN ('accepted', 'picked_up', 'completed')
+             ORDER BY id DESC
+             LIMIT 1`,
+            [orderId, deliveryPersonId],
+            conn
+        ));
+
+        if (!assignments.length) {
             throw httpError(
-                "COD can be recorded during delivery attempt or after delivery"
+                "You are not authorized to collect COD for this order",
+                403
             );
         }
 
-        // 2. Validate amounts
-        const expected = requiredAmount(
-            order.cod_amount,
-            "order total"
-        );
+        // 5. Validate the full COD amount
+        const expectedAmount = Number(order.cod_amount);
+        const collectedAmount = requiredAmount(amount, "amount");
 
-        const collected = requiredAmount(amount);
+        if (
+            !Number.isFinite(expectedAmount) ||
+            expectedAmount <= 0
+        ) {
+            throw httpError("Invalid COD amount configured for this order");
+        }
 
-        if (collected > expected) {
+        // Compare in paise to avoid floating-point precision problems
+        const expectedPaise = Math.round(expectedAmount * 100);
+        const collectedPaise = Math.round(Number(collectedAmount) * 100);
+
+        if (collectedPaise !== expectedPaise) {
             throw httpError(
-                "Collected amount cannot exceed order amount"
+                `Full COD collection is required. Expected ₹${expectedAmount.toFixed(2)}`
             );
         }
 
-        // 3. Prevent duplicate collection
-        const prior = rows(
-            await query(
-                `SELECT *
-                 FROM cod_collections
-                 WHERE order_id = ?
-                 FOR UPDATE`,
-                [order.id],
-                conn
-            )
-        );
+        // 6. Prevent duplicate collection
+        const existingCollections = rows(await query(
+            `SELECT id
+             FROM cod_collections
+             WHERE order_id = ?
+             LIMIT 1`,
+            [orderId],
+            conn
+        ));
 
-        if (prior.length) {
+        if (existingCollections.length) {
+            throw httpError("COD collection has already been recorded");
+        }
+
+        // 7. Existing payment transaction must be available
+        const transactions = rows(await query(
+            `SELECT id
+             FROM payment_transactions
+             WHERE order_id = ?
+               AND attempt_number = 1
+             LIMIT 1
+             FOR UPDATE`,
+            [orderId],
+            conn
+        ));
+
+        if (!transactions.length) {
             throw httpError(
-                "COD collection already exists for this order"
+                "COD payment transaction not found. Collection was not recorded"
             );
         }
 
-        // 4. Calculate pending amount
-        const pending = Number(
-            (expected - collected).toFixed(2)
-        );
-
-        const status =
-            pending === 0
-                ? "collected"
-                : collected > 0
-                    ? "partial"
-                    : "pending";
-
-        const number = `COD-${order.id}-${Date.now()}`;
-
-        // 5. Insert COD collection
-        const insert = await query(
-            `INSERT INTO cod_collections (
-                collection_number,
+        // 8. Insert full COD collection
+        const collectionResult = await query(
+            `INSERT INTO cod_collections
+            (
                 order_id,
                 delivery_person_id,
                 expected_amount,
                 collected_amount,
                 pending_amount,
-                collection_status,
                 collection_method,
+                collection_status,
                 collected_at,
-                remarks,
-                created_at,
-                updated_at
+                remarks
             )
-            VALUES (
-                ?, ?, ?, ?, ?, ?, ?, ?,
-                IF(? > 0, NOW(), NULL),
-                ?, NOW(), NOW()
-            )`,
+            VALUES (?, ?, ?, ?, 0, ?, 'collected', NOW(), ?)`,
             [
-                number,
-                order.id,
+                orderId,
                 deliveryPersonId,
-                expected,
-                collected,
-                pending,
-                status,
-                method || "cash",
-                collected,
-                remarks || null
+                expectedAmount,
+                expectedAmount,
+                method,
+                optionalText(remarks)
             ],
             conn
         );
-        
 
-        // 6. UPDATE BOTH PAYMENT FIELDS
+        // 9. Update existing payment transaction
         await query(
-            `UPDATE orders
-             SET
-                payment_status = ?,
-                payment_collection_status = ?,
-                updated_at = NOW()
+            `UPDATE payment_transactions
+             SET gateway_name = 'COD',
+                 payment_method = 'cod',
+                 collection_type = ?,
+                 transaction_status = 'success',
+                 settlement_status = 'pending',
+                 collected_by = ?,
+                 completed_at = NOW()
              WHERE id = ?`,
             [
-                pending === 0 ? "paid" : "pending",
-                collected > 0 ? "collected" : "pending_collection",
-                order.id
+                method === "cash"
+                    ? "cod_cash"
+                    : method === "upi"
+                        ? "cod_upi"
+                        : "cod_other",
+                deliveryPersonId,
+                transactions[0].id
             ],
             conn
         );
 
-        // 7. Record cash ledger
+        // 10. Update order payment details
         await query(
-            `INSERT INTO cash_ledger_entries (
-                transaction_number,
+            `UPDATE orders
+             SET payment_status = 'paid',
+                 payment_collection_status = 'collected',
+                 paid_amount = ?,
+                 payment_received_amount = ?,
+                 payment_due_amount = 0,
+                 payment_completed_at = NOW()
+             WHERE id = ?`,
+            [
+                expectedAmount,
+                expectedAmount,
+                orderId
+            ],
+            conn
+        );
+
+        // 11. Record COD collection in cash ledger
+        await query(
+            `INSERT INTO cash_ledger_entries
+            (
                 order_id,
-                cod_collection_id,
-                transaction_type,
+                entry_type,
+                from_user_id,
                 to_user_id,
                 amount,
                 direction,
-                reference_number,
-                description,
                 transaction_status,
-                created_by,
-                transaction_date,
+                remarks,
                 created_at
             )
-            VALUES (
-                ?, ?, ?, 'cod_collection', ?, ?,
-                'credit', ?, ?,
-                'confirmed', ?, NOW(), NOW()
-            )`,
+            VALUES (?, 'cod_collection', NULL, ?, ?, 'credit', 'confirmed', ?, NOW())`,
             [
-                `LED-${Date.now()}-${order.id}`,
-                order.id,
-                insert.insertId,
+                orderId,
                 deliveryPersonId,
-                collected,
-                number,
-                "COD collected by delivery person",
-                deliveryPersonId
+                expectedAmount,
+                optionalText(remarks)
             ],
             conn
         );
 
-        // 8. Return collection result
         return {
-            collectionId: insert.insertId,
-            collectionNumber: number,
-            orderId: order.id,
-            expectedAmount: expected,
-            collectedAmount: collected,
-            pendingAmount: pending,
-            collectionStatus: status,
-            paymentStatus: pending === 0 ? "paid" : "pending"
+            success: true,
+            message: "Full COD collection recorded successfully",
+            collectionId: collectionResult.insertId,
+            orderId,
+            expectedAmount,
+            collectedAmount: expectedAmount,
+            pendingAmount: 0,
+            collectionStatus: "collected",
+            paymentStatus: "paid"
         };
     });
 }
 
-async function recordCOD({
+
+async function recordCODBK_beforedeliverydateuodate({
     orderId,
     deliveryPersonId,
     amount,

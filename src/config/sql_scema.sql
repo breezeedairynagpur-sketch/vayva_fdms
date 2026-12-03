@@ -1527,3 +1527,55 @@ CREATE TABLE site_stores (
  ALTER TABLE orders
 ADD COLUMN cod_charge DECIMAL(10,2) NOT NULL DEFAULT 0
 AFTER delivery_charge;
+
+
+CREATE TABLE batch_number_reports (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+
+    batch_number VARCHAR(100) NOT NULL,
+    manufacturing_number VARCHAR(100) DEFAULT NULL,
+
+    report_title VARCHAR(255) DEFAULT NULL,
+
+    includes_manufacturing_details TINYINT(1) NOT NULL DEFAULT 0,
+
+    pdf_path VARCHAR(500) NOT NULL,
+    pdf_original_name VARCHAR(255) NOT NULL,
+    pdf_size BIGINT UNSIGNED DEFAULT NULL,
+ 
+
+
+    status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
+
+    created_by BIGINT UNSIGNED DEFAULT NULL,
+    updated_by BIGINT UNSIGNED DEFAULT NULL,
+
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    PRIMARY KEY (id),
+
+    UNIQUE KEY uk_batch_number (batch_number),
+    UNIQUE KEY uk_manufacturing_number (manufacturing_number),
+
+    KEY idx_batch_status (batch_number, status),
+    KEY idx_manufacturing_status (manufacturing_number, status),
+
+    CONSTRAINT fk_batch_report_created_by
+        FOREIGN KEY (created_by) REFERENCES users(id)
+        ON DELETE SET NULL,
+
+    CONSTRAINT fk_batch_report_updated_by
+        FOREIGN KEY (updated_by) REFERENCES users(id)
+        ON DELETE SET NULL
+);
+ALTER TABLE batch_number_reports
+    CHANGE COLUMN pdf_path batch_report_pdf_path VARCHAR(500) NOT NULL,
+    CHANGE COLUMN pdf_original_name batch_report_pdf_original_name VARCHAR(255) NOT NULL,
+    CHANGE COLUMN pdf_size batch_report_pdf_size BIGINT UNSIGNED DEFAULT NULL,
+    ADD COLUMN manufacturing_details_pdf_path VARCHAR(500) DEFAULT NULL AFTER batch_report_pdf_size,
+    ADD COLUMN manufacturing_details_pdf_original_name VARCHAR(255) DEFAULT NULL AFTER manufacturing_details_pdf_path,
+    ADD COLUMN manufacturing_details_pdf_size BIGINT UNSIGNED DEFAULT NULL AFTER manufacturing_details_pdf_original_name;
+
+    

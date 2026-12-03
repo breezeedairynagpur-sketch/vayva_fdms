@@ -38,20 +38,29 @@
                         <Text
                             text="Order intelligence, payment and delivery tracking"
                             class="vayvaAOD-heroDescription"/>
+
+                        <Text
+                            text="Expected Delivery Date - Delivery Date"
+                            class="vayvaAOD-heroMeta"/>
+                        <Title
+                            text="{ path: 'order>/order/expected_delivery_date', formatter: '.formatter.formatDateText'} - { path: 'order>/order/delivery_date', formatter: '.formatter.formatDateText'}"
+                            class="vayvaAOD-heroDescription"/>
+
                     </VBox>
 
                     <VBox class="vayvaAOD-heroStatus">
                         <Text text="ORDER STATUS" class="vayvaAOD-statusCaption"/>
                         <ObjectStatus
-                            text="{order>/order/order_status}"
+                            text="{ path: 'order>/order/order_status', formatter: '.formatter.formatOrderStatus'}"
                             state="Information"
                             class="vayvaAOD-statusPill"/>
 
                         <Text text="PAYMENT STATUS" class="vayvaAOD-statusCaption"/>
                         <ObjectStatus
-                            text="{order>/order/payment_status}"
+                            text="{ path: 'order>/order/payment_status', formatter: '.formatter.formatPaymentStatus'}"
                             state="Success"
                             class="vayvaAOD-statusPill"/>
+                       
                     </VBox>
 
                 </HBox>

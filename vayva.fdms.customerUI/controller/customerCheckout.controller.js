@@ -38,6 +38,9 @@ sap.ui.define([
                     this.getOwnerComponent().getRouter().navTo("home");
                 }
 
+                const oGlobalModel = this.getOwnerComponent().getModel("globalHomeData").getProperty("/pincodes");
+ 
+
 
             var aCart = this.getCustomerCart();
             if (!aCart || aCart.length === 0) {
@@ -226,6 +229,7 @@ sap.ui.define([
                 };
 
             });
+            let PinCode = oCheckoutModel.getProperty("/address/pincode")
 
             var oPayload = {
 
@@ -235,7 +239,8 @@ sap.ui.define([
 
                 coupon_code: sCouponCode || "",
 
-                payment_method: sPaymentMethod
+                payment_method: sPaymentMethod,
+                pincode:PinCode
 
             };
 
@@ -287,6 +292,21 @@ sap.ui.define([
                             .getModel("cart");
 
                         oCartModel.setData(oData.items || []);
+                        
+                         const sDeliveryDate = oData.estimated_delivery_date ||
+    (() => {
+        const oTomorrow = new Date();
+        oTomorrow.setDate(oTomorrow.getDate() + 1);
+
+        return oTomorrow.toISOString().split("T")[0];
+    })();
+
+oCheckoutModel.setProperty(
+    "/estimated_delivery_date",
+    sDeliveryDate
+);
+
+
 
                         oCheckoutModel.setProperty(
                             "/subtotal",
@@ -328,6 +348,7 @@ sap.ui.define([
                             Number(oData.minimum_order_amount || 0)
                         );
 
+                       
                         oCheckoutModel.setProperty(
                             "/maximumOrderAmount",
                             oData.maximum_order_amount == null
@@ -442,36 +463,8 @@ sap.ui.define([
             }.bind(this));
 
 
-            return {
-                id: 4,
-                customer_id: 1,
-                address_type: "home",
-                first_name: "Rithu",
-                last_name: "Prvn",
-                contact_name: "",
-                contact_mobile: "962983434",
-                alternative_mobile: null,
-                address_line1: "PRVN appartmenrt",
-                address_line2: null,
-                landmark: null,
-                city: "erode",
-                state: "TN",
-                country: "India",
-                pincode: "638109",
-                latitude: "12.9506576",
-                longitude: "77.6433749",
-                map_location_url: "https://www.google.com/maps?q=12.9506576,77.6433749",
-                location_accuracy_meters: "85.00",
-                location_captured_at: "2026-11-26T05:29:13.000Z",
-                location_source: "gps",
-                delivery_instructions: null,
-                is_default: true,
-                is_verified: false,
-                status: true,
-                created_at: "2026-11-26T05:29:21.000Z",
-                updated_at: null
-            };
-        },// DUMMY ADDRESS JSON
+             
+        },
         getCustomerCart: function () {
 
             var oCart = sap.ui.getCore().getModel("checkOutCart");
@@ -483,48 +476,8 @@ sap.ui.define([
             return Array.isArray(oCart) ? oCart : [];
 
         },
-        getCustomerCartBK: function () {
-
-            return sap.ui.getCore().getModel("checkOutCart") || [];
-
-            //  return [
-            //                 {
-            //                     product_id: 101,
-            //                     product_name: "Wireless Bluetooth Headphones",
-            //                     price: 1499,
-            //                     quantity: 1,
-            //                     total: 1499
-            //                 },
-            //             ];
-
-        },
-
-        // DUMMY CART JSON
-        getCart: function () {
-            return [
-                {
-                    product_id: 101,
-                    product_name: "Wireless Bluetooth Headphones",
-                    price: 1499,
-                    quantity: 1,
-                    total: 1499
-                },
-                {
-                    product_id: 102,
-                    product_name: "Smart Watch",
-                    price: 2499,
-                    quantity: 2,
-                    total: 4998
-                },
-                {
-                    product_id: 103,
-                    product_name: "USB Type-C Cable",
-                    price: 299,
-                    quantity: 2,
-                    total: 598
-                }
-            ];
-        },
+        
+        
 
         // CALCULATE TOTALS
         _calculateTotals: function () {

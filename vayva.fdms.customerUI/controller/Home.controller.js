@@ -287,6 +287,14 @@ sap.ui.define([
 				view.getModel("home").setProperty("/pincodes", pincodes);
 				view.getModel("home").setProperty("/settings", settings);
 				view.getModel("home").setProperty("/products", data.products);
+
+				const oGlobalModel = this.getOwnerComponent().getModel("globalHomeData");
+oGlobalModel.setProperty("/stores", stores);
+oGlobalModel.setProperty("/pincodes", pincodes);
+oGlobalModel.setProperty("/settings", settings);
+oGlobalModel.setProperty("/products", data.products);
+
+				
 				this._loadProducts();
 
 
@@ -2370,6 +2378,80 @@ onOpenCustomerProfile: function (oSource) {
 
 		// Address End
 		
+
+		onSearchBatchReport: async function () {
+    const oInput = this.byId("batchNumberSearchInput");
+
+    const sNumber = oInput.getValue().trim();
+
+    if (!sNumber) {
+        sap.m.MessageToast.show(
+            "Please enter batch number or manufacturing number"
+        );
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            "/api/batch-number-reports/lookup/" +
+            encodeURIComponent(sNumber),
+            {
+                credentials: "same-origin"
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            sap.m.MessageBox.warning(
+                result.message || "No report found"
+            );
+            return;
+        }
+
+        const report = result.data;
+
+        // Optional: display report information in your UI
+        sap.m.MessageToast.show(
+            report.includes_manufacturing_details
+                ? "Lab report and manufacturing details found"
+                : "Lab report found"
+        );
+
+        sap.m.URLHelper.redirect(
+            report.pdf_url,
+            true
+        );
+
+    } catch (error) {
+        sap.m.MessageBox.error(
+            error.message || "Unable to retrieve report"
+        );
+    }
+}
+
+/* <VBox class="sapUiMediumMargin">
+
+    <Title
+        text="View Product Lab Report"
+        level="H2"/>
+
+    <Text
+        text="Enter your batch number or manufacturing number to view the laboratory report."/>
+
+    <Input
+        id="batchNumberSearchInput"
+        placeholder="Enter batch number / manufacturing number"
+        width="100%"/>
+
+    <Button
+        text="Find Report"
+        icon="sap-icon://search"
+        type="Emphasized"
+        press=".onSearchBatchReport"
+        class="sapUiSmallMarginTop"/>
+
+</VBox> */
 
 
 	});

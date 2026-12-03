@@ -41,6 +41,15 @@ sap.ui.define([
 
 			this.setModel(oAppState, "appState");
 
+			 const globalHomeData = new sap.ui.model.json.JSONModel({
+        stores: [],
+        pincodes: [],
+        settings: [],
+        products: []
+    });
+
+    this.setModel(globalHomeData, "globalHomeData");
+
 
 			// create the views based on the url/hash
 			this.getRouter().initialize();

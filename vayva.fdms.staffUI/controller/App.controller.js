@@ -87,124 +87,145 @@ sap.ui.define([
 				//  this.onToggleSideNavigation();
 			}
 		},
+onOpenBatchNumberReports: function () {
+    this.getOwnerComponent()
+        .getRouter()
+        .navTo("manageBatchNumberReports");
+},
 
 
 
+onOpenCustomerProfile: function (oEvent) {
+    var oView = this.getView();
 
+    var sUserData = this.getSession();
 
-		onOpenCustomerProfile: function (oEvent) {
-			var oView = this.getView();
+    if (!sUserData) {
+        sap.m.MessageToast.show("User session not found");
+        return;
+    }
 
-			// Get user details from sessionStorage
-			var sUserData = this.getSession();
+    var oUser;
 
-			if (!sUserData) {
-				sap.m.MessageToast.show("User session not found");
-				return;
-			}
+    try {
+        oUser = sUserData.user || sUserData;
 
-			var oUser;
+        if (!oUser || typeof oUser !== "object" || Array.isArray(oUser)) {
+            sap.m.MessageToast.show("Invalid user session");
+            return;
+        }
 
-			try {
+    } catch (e) {
+        sap.m.MessageToast.show("Invalid user session");
+        return;
+    }
 
-				// Support both {user:{...}} and direct user objects
-				oUser = sUserData.user || []
+    var oModel = new sap.ui.model.json.JSONModel(oUser);
 
-			} catch (e) {
-				sap.m.MessageToast.show("Invalid user session");
-				return;
-			}
+    if (!this._oProfilePopover) {
 
-			var oModel = new sap.ui.model.json.JSONModel(oUser);
+        this._oProfilePopover = new sap.m.ResponsivePopover({
+            title: "My Account",
+            placement: sap.m.PlacementType.Bottom,
+            contentWidth: "340px",
+            showHeader: true,
+            horizontalScrolling: false,
+            verticalScrolling: true,
 
-			if (!this._oProfilePopover) {
-				this._oProfilePopover = new sap.m.ResponsivePopover({
-					title: "My Account",
-					placement: sap.m.PlacementType.Bottom,
-					contentWidth: "320px",
-					showHeader: true,
-					content: [
-						new sap.m.VBox({
-							alignItems: "Center",
-							items: [
-								new sap.m.Avatar({
-									displaySize: "M",
-									displayShape: "Circle",
-									icon: "sap-icon://person-placeholder"
-								}).addStyleClass("sapUiSmallMarginTop"),
+            content: [
 
-								new sap.m.Title({
-									text: "{/full_name}",
-									level: "H4"
-								}).addStyleClass("sapUiSmallMarginTop"),
+                // PROFILE HEADER
+                new sap.m.VBox({
+                    alignItems: "Center",
+                    items: [
 
-								new sap.m.Text({
-									text: "{/role}"
-								}).addStyleClass("profileRole")
-							]
-						}),
+                        new sap.m.Avatar({
+                            displaySize: "S",
+                            displayShape: "Circle",
+                            icon: "sap-icon://person-placeholder"
+                        }).addStyleClass("vayvaProfileAvatar sapUiSmallMarginTop"),
 
-						new sap.m.VBox({
-							items: [
-								new sap.m.Label({
-									text: "Email Address"
-								}).addStyleClass("profileLabel"),
+                        new sap.m.Title({
+                            text: "{/full_name}",
+                            level: "H3"
+                        }).addStyleClass("vayvaProfileName sapUiSmallMarginTop"),
 
-								new sap.m.Text({
-									text: "{/email}"
-								}).addStyleClass("profileValue"),
+                        new sap.m.Text({
+                            text: "{/role}"
+                        }).addStyleClass("vayvaProfileRole")
 
-								new sap.m.Label({
-									text: "Mobile Number"
-								}).addStyleClass("profileLabel"),
+                    ]
+                }).addStyleClass("vayvaProfileHeader"),
 
-								new sap.m.Text({
-									text: "{/mobile}"
-								}).addStyleClass("profileValue"),
+                // EMPLOYEE INFORMATION
+                new sap.m.VBox({
+                    items: [
 
-								new sap.m.Label({
-									text: "Employee ID"
-								}).addStyleClass("profileLabel"),
+                        new sap.m.Label({
+                            text: "EMAIL ADDRESS"
+                        }).addStyleClass("vayvaProfileLabel"),
 
-								new sap.m.Text({
-									text: "{/user_code}"
-								}).addStyleClass("profileValue")
-							]
-						}).addStyleClass("sapUiMediumMargin"),
+                        new sap.m.Text({
+                            text: "{/email}",
+                            wrapping: true
+                        }).addStyleClass("vayvaProfileValue"),
 
-						new sap.m.VBox({
-							items: [
-								 
+                        new sap.m.Label({
+                            text: "MOBILE NUMBER"
+                        }).addStyleClass("vayvaProfileLabel"),
 
-								new sap.m.Button({
-									text: "Change Password",
-									icon: "sap-icon://key",
-									type: "Default",
-									width: "100%",
-									press: this.onChangePassword.bind(this)
-								}),
+                        new sap.m.Text({
+                            text: "{/mobile}"
+                        }).addStyleClass("vayvaProfileValue"),
 
-								new sap.m.Button({
-									text: "Logout",
-									icon: "sap-icon://log",
-									type: "Reject",
-									width: "100%",
-									press: this.onLogout.bind(this)
-								}).addStyleClass("sapUiTinyMarginTop")
-							]
-						}).addStyleClass("sapUiMediumMargin")
-					]
-				});
+                        new sap.m.Label({
+                            text: "EMPLOYEE ID"
+                        }).addStyleClass("vayvaProfileLabel"),
 
-				this._oProfilePopover.setModel(oModel);
-				oView.addDependent(this._oProfilePopover);
-			} else {
-				this._oProfilePopover.setModel(oModel);
-			}
+                        new sap.m.Text({
+                            text: "{/user_code}"
+                        }).addStyleClass("vayvaProfileValue")
 
-			this._oProfilePopover.openBy(oEvent.getSource());
-			 
-		},
+                    ]
+                }).addStyleClass("vayvaProfileDetails"),
+
+                // PROFILE ACTIONS
+                new sap.m.VBox({
+                    items: [
+
+                        new sap.m.Button({
+                            text: "Change Password",
+                            icon: "sap-icon://key",
+                            type: "Default",
+                            width: "100%",
+                            press: this.onChangePassword.bind(this)
+                        }).addStyleClass("vayvaProfileAction"),
+
+                        new sap.m.Button({
+                            text: "Logout",
+                            icon: "sap-icon://log",
+                            type: "Reject",
+                            width: "100%",
+                            press: this.onLogout.bind(this)
+                        }).addStyleClass("vayvaProfileLogout")
+
+                    ]
+                }).addStyleClass("vayvaProfileActions")
+
+            ]
+
+        }).addStyleClass("vayvaCustomerProfilePopover");
+
+        this._oProfilePopover.setModel(oModel);
+        oView.addDependent(this._oProfilePopover);
+
+    } else {
+        this._oProfilePopover.setModel(oModel);
+    }
+
+    this._oProfilePopover.openBy(oEvent.getSource());
+},
+
 		// ==========================================
 		// CHANGE PASSWORD DIALOG
 		// ==========================================
@@ -380,6 +401,10 @@ sap.ui.define([
 			}
 		},
 		onLogout: async function () {
+			sessionStorage.removeItem("VAYVA_STAFF_USER_SESSION");
+					this._updateLoginUI(false);
+			 
+                this.getOwnerComponent().getRouter().navTo("home");
 			const response = await this._call("LOGOUT", {});
 
 			if (!response.success) {
@@ -389,12 +414,8 @@ sap.ui.define([
 
 			
 				
-			sessionStorage.removeItem("VAYVA_STAFF_USER_SESSION");
 
 			  
-					this._updateLoginUI(false);
-			 
-                this.getOwnerComponent().getRouter().navTo("home");
 		},
 		
         _updateLoginUI: function (bLoggedIn) {

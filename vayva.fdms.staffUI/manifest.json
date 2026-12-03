@@ -187,9 +187,20 @@
 					"name": "delivery",
 					"pattern": "delivery",
 					"target": "delivery"
-				}
+				},
+				{
+    "name": "manageBatchNumberReports",
+    "pattern": "batch-number-reports",
+    "target": "manageBatchNumberReports"
+}
+		
 			],
 			"targets": {
+				"manageBatchNumberReports": {
+    "viewType": "XML",
+    "viewName": "manager_admin.manageBatchNumberReports",
+    "viewLevel": 2
+},
 				"home": {
 					"viewId": "Login",
 					"viewName": "Login"

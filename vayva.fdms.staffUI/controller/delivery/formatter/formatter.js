@@ -18,6 +18,39 @@ sap.ui.define([], function () {
                 hour12: true
             });
         },
+        formatOrderPageDeliveryDate: function (status, deliveryDate, expectedDate) {
+            const  x= function(value) {
+    if (!value) return "";
+
+    const date = new Date(value);
+
+    if (isNaN(date.getTime())) return "";
+
+    return date.toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+    }); 
+}
+    if (status === "Delivered") {
+        return "Delivered on " + x(deliveryDate);
+    }
+
+    return "Expected: " + x(expectedDate);
+},
+          formatDateText: function (value) {
+    if (!value) return "";
+
+    const date = new Date(value);
+
+    if (isNaN(date.getTime())) return "";
+
+    return date.toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+    });
+},
         formatDateTime: function (value) {
     if (!value) return "";
 

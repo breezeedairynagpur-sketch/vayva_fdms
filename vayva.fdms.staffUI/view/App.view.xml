@@ -198,6 +198,11 @@
                         text="Site Settings"
                         icon="sap-icon://action-settings"
                         key="SiteSettings"/>
+                    <tnt:NavigationListItem
+                        visible="{= ${vayvaStaffAddState>/role} === 'admin' }" 
+                        text="Batch Number Reports"
+                        icon="sap-icon://pdf-attachment"
+                        press=".onOpenBatchNumberReports"/>
 
 
                     <!-- DELIVERY -->
@@ -272,6 +277,11 @@
                         text="COD Settlement History"
                         icon="sap-icon://history"
                         key="ManagerCashHistory"/>
+                    <tnt:NavigationListItem
+                        visible="{= ${vayvaStaffAddState>/role} === 'manager' }" 
+                        text="Batch Number Reports"
+                        icon="sap-icon://pdf-attachment"
+                        press=".onOpenBatchNumberReports"/>
 
                 </tnt:NavigationList>
 

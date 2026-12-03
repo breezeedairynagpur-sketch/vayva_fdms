@@ -154,6 +154,16 @@
                                     icon="{orders>statusIcon}"
                                     class="vayvaOrderStatus"/>
 
+                                      <ObjectStatus
+        text="{= ${orders>statusText} === 'Delivered'
+            ? 'Delivered on ' + ${orders>delivery_date}
+            : 'Expected: ' + ${orders>expected_delivery_date} }"
+        state="{= ${orders>statusText} === 'Delivered' ? 'Success' : 'Information' }"
+        icon="{= ${orders>statusText} === 'Delivered'
+            ? 'sap-icon://accept'
+            : 'sap-icon://calendar' }"
+        class="vayvaOrderDeliveryDate"/>
+
                             </HBox>
 
                             <!-- DIVIDER -->

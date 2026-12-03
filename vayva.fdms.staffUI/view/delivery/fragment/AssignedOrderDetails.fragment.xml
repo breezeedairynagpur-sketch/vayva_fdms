@@ -89,10 +89,15 @@
     }"
                             state="{detail>/statusState}"
                             class="vayvaAssignedHeroStatus"/>
-
+                    <VBox>
                         <Text
-                            text="BREEZEE DAIRY FOODS"
-                            class="vayvaAssignedBrand"/>
+                            text="Expected Delivery Date - Delivery Date"
+                            class="vayvaAOD-heroMeta"/>
+                        <Title
+                            text="{ path: 'detail>/expected_delivery_date', formatter: '.formatter.formatDateText'} - { path: 'detail>/delivery_date', formatter: '.formatter.formatDateText'}"
+                            class="vayvaAOD-heroDescription"/>
+                    </VBox>
+                         
                     </HBox>
 
                 </VBox>

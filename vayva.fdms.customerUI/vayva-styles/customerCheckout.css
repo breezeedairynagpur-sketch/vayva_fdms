@@ -814,3 +814,53 @@
         transition: none;
     }
 }
+
+
+/* =========================================
+   PREMIUM DELIVERY DATE HIGHLIGHT
+========================================= */
+
+.vayvaDeliveryEstimate {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px 20px;
+    gap: 16px;
+
+    background: linear-gradient(
+        120deg,
+        #e8f7ef 0%,
+        #f4fff8 55%,
+        #ffffff 100%
+    );
+
+    border: 1px solid #b8e4cb;
+    border-left: 5px solid #168653;
+    border-radius: 14px;
+
+    box-shadow:
+        0 5px 15px rgba(22, 134, 83, 0.09),
+        inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+.vayvaDeliveryEstimate-icon {
+    font-size: 2rem;
+    color: #168653 !important;
+}
+
+.vayvaDeliveryEstimate-content {
+    gap: 3px;
+}
+
+.vayvaDeliveryEstimate-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #438365;
+}
+
+.vayvaDeliveryEstimate-date {
+    color: #08683d !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.08);
+}

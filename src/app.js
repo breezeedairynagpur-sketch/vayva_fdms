@@ -92,7 +92,20 @@ app.use("/api/public/home", publicHomeRoutes);
 const publicProductsRoutes = require("./modules/public/publicProducts.routes");
 app.use("/api/public/products", publicProductsRoutes);
 
+const batchNumberReportsRoutes = require(
+    "./modules/batchnumberreport/batchnumberreport.routes"
+);
 
+app.use(
+    "/api/batch-number-reports",
+    batchNumberReportsRoutes
+);
+app.use(
+    "/uploads",
+    express.static(
+        path.join(process.cwd(), "uploads")
+    )
+);
 // React production build
 // Customer UI Path
 const frontendPath = path.join(__dirname, "../vayva.fdms.customerUI");

@@ -574,3 +574,21 @@
         transform: none !important;
     }
 }
+
+
+
+
+.vayvaOrderStatusBlock {
+    gap: 0.4rem;
+    align-items: flex-end;
+}
+
+.vayvaOrderDeliveryDate {
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-top: 0.2rem;
+}
+
+.vayvaOrderDeliveryDate .sapMObjStatusText {
+    font-size: 0.75rem;
+}

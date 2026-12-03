@@ -36,6 +36,12 @@
                                 formatter: '.formatter.formatDate'
                             }"
                             class="vayvaMODDate"/>
+                        <Text
+                            text="Expected Delivery Date - Delivery Date"
+                            class="vayvaAOD-heroMeta"/>
+                        <Title
+                            text="{ path: 'selectedOrder>/expected_delivery_date', formatter: '.formatter.formatDateText'} - { path: 'selectedOrder>/delivery_date', formatter: '.formatter.formatDateText'}"
+                            class="vayvaAOD-heroDescription"/>
                     </VBox>
 
                     <ObjectStatus

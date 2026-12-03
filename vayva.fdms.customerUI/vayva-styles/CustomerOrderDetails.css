@@ -605,3 +605,29 @@
         transition: none;
     }
 }
+
+
+.vayvaCOD-delivery-date-row {
+    padding: 0.65rem 0.9rem;
+    background: linear-gradient(135deg, #f0f7ff, #e5f0ff);
+    border: 1px solid #d4e5fa;
+    border-radius: 10px;
+    width: fit-content;
+}
+
+.vayvaCOD-delivery-date-icon {
+    color: #1765a8;
+    font-size: 1.25rem;
+}
+
+.vayvaCOD-delivery-date-label {
+    color: #64748b;
+    font-size: 0.7rem;
+    font-weight: 600; 
+}
+
+.vayvaCOD-delivery-date-value {
+    color: #124477;
+    font-size: 0.9rem;
+    font-weight: 700;
+}

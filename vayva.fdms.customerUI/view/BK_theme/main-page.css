@@ -22,7 +22,7 @@
 .breezeeHero {
     position: relative; isolation: isolate; min-height: 590px; padding: 48px 0 72px;
     background-color: #fff9ed;
-    background-image: linear-gradient(90deg, rgba(255,253,247,.98) 0%, rgba(255,251,240,.94) 34%, rgba(255,250,238,.24) 57%, rgba(255,250,238,0) 100%), url("/breezee-home-hero.png");
+    background-image: linear-gradient(90deg, rgba(255,253,247,.98) 0%, rgba(255,251,240,.94) 34%, rgba(255,250,238,.24) 57%, rgba(255,250,238,0) 100%), url("../images/breezee-home-hero.png");
     background-repeat: no-repeat; background-position: center, right center; background-size: cover, cover;
 }
 .breezeeHeroContent { width: min(1200px, calc(100% - 64px)); min-height: 450px; margin: 0 auto; position: relative; z-index: 1; }
@@ -170,15 +170,15 @@
 /* Mobile */
 @media (max-width: 700px) {
     .breezeeSectionShell { width: calc(100% - 28px); }
-    .breezeeHero { min-height: 0; padding: 34px 0 66px; background-image: linear-gradient(180deg,rgba(255,253,247,.98) 0%,rgba(255,251,240,.94) 55%,rgba(255,250,238,.28) 100%), url("/breezee-home-hero.png"); background-position: center, 66% bottom; background-size: cover, auto 58%; }
+    .breezeeHero { min-height: 0; padding: 34px 0 66px; background-image: linear-gradient(180deg,rgba(255,253,247,.98) 0%,rgba(255,251,240,.94) 55%,rgba(255,250,238,.28) 100%), url("../images/breezee-home-hero.png"); background-position: center, 66% bottom; background-size: cover, auto 58%; }
     .breezeeHeroContent { width: calc(100% - 34px); min-height: 0; }
     .breezeeHeroCopy { width: 100%; max-width: none; padding: 0 0 20px; }
     .breezeeHeroVisual { display: none; }
-    .breezeePill { margin-bottom: 16px; }
+    .breezeePill { margin-bottom: 30px;  margin-top:25px;}
     .breezeeEyebrow { font-size: .64rem !important; }
     .breezeeHeroTitle { font-size: 2rem !important; }
     .breezeeHeroGoldTitle { font-size: 2.85rem !important; }
-    .breezeeHeroDescription { max-width: 100%; font-size: .84rem !important; }
+    .breezeeHeroDescription { margin-top:20px; max-width: 100%; font-size: .84rem !important; }
     .breezeeVerifyCard { width: 100%; padding: 16px; }
     .breezeeBatchInputRow { align-items: stretch; flex-direction: column; }
     .breezeeBatchInput { width: 100% !important; }
@@ -349,7 +349,7 @@
 /* Mobile: one-column sections, two-column product tiles, no squeezed controls */
 @media (max-width: 700px) {
     .breezeeSectionShell { width: calc(100% - 30px); }
-    .breezeeHero { padding: 30px 0 65px; background-image: linear-gradient(180deg,rgba(255,253,247,.98) 0%,rgba(255,251,240,.95) 53%,rgba(255,250,238,.45) 100%),url("/breezee-home-hero.png"); background-position: center, center bottom; background-size: cover, auto 52%; }
+    .breezeeHero { padding: 30px 0 65px; background-image: linear-gradient(180deg,rgba(255,253,247,.98) 0%,rgba(255,251,240,.95) 53%,rgba(255,250,238,.45) 100%),url("../images/breezee-home-hero.png"); background-position: center, center bottom; background-size: cover, auto 52%; }
     .breezeeHeroContent { width: calc(100% - 32px); }
     .breezeeHeroCopy { width: 100%; max-width: none; padding: 0 0 20px; }
     .breezeeHeroVisual { display: none; }
@@ -416,4 +416,197 @@
     .breezeeLiveProductCard { width: 100%; }
     .breezeeProcessSteps { grid-template-columns: 1fr; }
     .breezeeHeroGoldTitle { font-size: 2.35rem !important; }
+}
+
+
+/* =========================================
+   PREMIUM BATCH VERIFICATION
+========================================= */
+
+.vayvaBatchSearchBox {
+    width: 100%;
+    max-width: 950px;
+    padding: 30px 36px;
+    background: rgba(255, 253, 247, 0.96);
+    border: 1px solid #eadcbd;
+    border-radius: 28px;
+    box-shadow: 0 18px 45px rgba(26, 52, 86, 0.08);
+    gap: 20px;
+}
+
+.vayvaBatchTitleRow {
+    gap: 18px;
+}
+
+.batchShieldIcon {
+    color: #bd861c;
+    font-size: 2rem;
+}
+
+.vayvaBatchTitleRow .sapMTitle {
+    color: #173b70;
+    font-size: 1.65rem;
+    font-weight: 700;
+}
+
+.batchSubtitle {
+    color: #74839a;
+    font-size: 0.95rem;
+    margin-top: 5px;
+}
+
+.batchDescription {
+    color: #68788f;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.batchInputRow {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+}
+
+.batchInputRow > .sapMFlexItem:first-child {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.batchInputRow > .sapMFlexItem:last-child {
+    flex: 0 0 auto;
+}
+
+.vayvaBatchInput {
+    width: 100%;
+}
+
+.vayvaBatchInput .sapMInputBaseContentWrapper {
+    height: 54px;
+    border: 1px solid #e5dccb !important;
+    border-radius: 14px !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+}
+
+.vayvaBatchInput .sapMInputBaseInner {
+    height: 52px;
+    padding: 0 18px;
+    color: #173b70;
+    font-size: 0.95rem;
+}
+
+.vayvaBatchSearchButton .sapMBtnInner {
+    height: 54px;
+    min-width: 145px;
+    padding: 0 24px;
+    border-radius: 14px !important;
+    background: #153e75 !important;
+    border-color: #153e75 !important;
+    box-shadow: 0 7px 18px rgba(21, 62, 117, 0.18);
+}
+
+.vayvaBatchSearchButton .sapMBtnContent,
+.vayvaBatchSearchButton .sapMBtnInner .sapMBtnIcon {
+    color: #ffffff !important;
+    font-weight: 700;
+    line-height: 52px;
+}
+
+.vayvaBatchSearchButton:hover .sapMBtnInner {
+    background: #c38c25 !important;
+    border-color: #c38c25 !important;
+}
+
+/* Common icon alignment */
+.home-icon,
+.home-icon-box,
+.benefit-icon,
+.process-icon,
+.feature-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+.home-icon-box {
+    width: 84px;
+    height: 84px;
+    border-radius: 24px;
+    background: linear-gradient(145deg, #ffe58a, #f8bd28);
+}
+
+.home-icon-box svg,
+.home-icon-box i {
+    width: 36px;
+    height: 36px;
+    display: block;
+    margin: 0;
+}
+
+/* Search button */
+.home-search-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.home-search-button svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .home-icon-box {
+        width: 64px;
+        height: 64px;
+        border-radius: 19px;
+    }
+
+    .home-icon-box svg,
+    .home-icon-box i {
+        width: 29px;
+        height: 29px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .vayvaBatchSearchBox {
+        padding: 22px 17px;
+         margin-top:40px;
+        border-radius: 20px;
+        gap: 16px;
+    }
+
+    .vayvaBatchTitleRow .sapMTitle {
+        font-size: 1.3rem;
+    }
+
+    .batchDescription {
+        font-size: 0.9rem;
+    }
+
+    .batchInputRow {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .batchInputRow > .sapMFlexItem {
+        width: 100%;
+        flex: 1 1 auto;
+    }
+
+    .vayvaBatchSearchButton,
+    .vayvaBatchSearchButton .sapMBtnInner {
+        width: 100%;
+    }
 }

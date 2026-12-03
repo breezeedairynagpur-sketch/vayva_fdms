@@ -18,6 +18,19 @@ sap.ui.define([], function () {
                 hour12: true
             });
         },
+         formatDateText: function (value) {
+    if (!value) return "";
+
+    const date = new Date(value);
+
+    if (isNaN(date.getTime())) return "";
+
+    return date.toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+    });
+},
         formatDateTime: function (value) {
     if (!value) return "";
 
@@ -37,7 +50,8 @@ sap.ui.define([], function () {
 },
          formatOrderStatus: function (sStatus) {
            
-
+            if(!sStatus)
+                return sStatus;
             var mStatus = {
                 order_placed: "Order Placed",
                 payment_pending: "Payment Pending",

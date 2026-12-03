@@ -147,13 +147,28 @@
                                         level="H4"
                                         class="maoOrderId"/>
                                 </VBox>
-
-                                <ObjectStatus
+                                <VBox alignItems="End">
+<ObjectStatus
                                     text="{
         path: 'orders>orderStatus',
         formatter: '.formatter.formatOrderStatus'
     }"
-                                    class="maoStatus"/>
+                                    class="maoStatus sapUiTinyMarginBottom"/>
+                                   
+                                    <ObjectStatus
+    text="{
+        parts: [
+            { path: 'orders>statusText' },
+            { path: 'orders>delivery_date' },
+            { path: 'orders>expected_delivery_date' }
+        ],
+        formatter: '.formatter.formatOrderPageDeliveryDate'
+    }"
+    state="{= ${orders>statusText} === 'Delivered' ? 'Success' : 'Information' }"
+    icon="{= ${orders>statusText} === 'Delivered' ? 'sap-icon://accept' : 'sap-icon://calendar' }"
+    class="vayvaOrderDeliveryDate"/>
+                                </VBox>
+                                
                             </HBox>
 
                             <HBox class="maoCardDivider"/>

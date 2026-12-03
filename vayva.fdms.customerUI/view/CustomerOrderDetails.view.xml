@@ -35,38 +35,66 @@
                     class="vayvaCOD-loaded">
 
                     <!-- ORDER HEADER -->
-                    <VBox
-                        class="sapUiSmallMarginBottom vayvaCOD-order-header">
+                   <!-- ORDER HEADER -->
+<VBox
+    class="sapUiSmallMarginBottom vayvaCOD-order-header">
 
-                        <HBox
-                            justifyContent="SpaceBetween"
-                            alignItems="Center"
-                            wrap="Wrap"
-                            class="vayvaCOD-order-header-row">
+    <HBox
+        justifyContent="SpaceBetween"
+        alignItems="Center"
+        wrap="Wrap"
+        class="vayvaCOD-order-header-row">
 
-                            <VBox class="vayvaCOD-order-title-block">
-                                <Text
-                                    text="Order Number"
-                                    class="vayvaCOD-order-label"/>
+        <VBox class="vayvaCOD-order-title-block">
 
-                                <Title
-                                    text="{detail>/order/order_number}"
-                                    level="H3"
-                                    class="vayvaCOD-order-number"/>
+            <Text
+                text="Order Number"
+                class="vayvaCOD-order-label"/>
 
-                                <Text
-                                    text="{detail>/order/orderDateText}"
-                                    class="sapUiTinyMarginTop vayvaCOD-order-date"/>
-                            </VBox>
+            <Title
+                text="{detail>/order/order_number}"
+                level="H3"
+                class="vayvaCOD-order-number"/>
 
-                            <ObjectStatus
-                                text="{detail>/order/statusText}"
-                                state="{detail>/order/statusState}"
-                                icon="{detail>/order/statusIcon}"
-                                class="vayvaCOD-order-status"/>
+            <Text
+                text="{detail>/order/orderDateText}"
+                class="sapUiTinyMarginTop vayvaCOD-order-date"/>
 
-                        </HBox>
-                    </VBox>
+            <!-- DELIVERY DATE -->
+            <HBox
+                alignItems="Center"
+                class="sapUiSmallMarginTop vayvaCOD-delivery-date-row">
+
+                <core:Icon
+                    src="sap-icon://calendar"
+                    class="vayvaCOD-delivery-date-icon"/>
+
+                <VBox class="sapUiTinyMarginBegin">
+
+                  
+ <Text
+                        text="{= ${detail>/order/statusText} === 'Delivered' ? 'Delivered On' : 'Expected Delivery' }"
+                        class="vayvaCOD-delivery-date-label"/>
+
+                    <Text
+                        text="{= ${detail>/order/statusText} === 'Delivered' ? ${detail>/order/delivery_date} : ${detail>/order/expected_delivery_date} }"
+                        class="vayvaCOD-delivery-date-value"/>
+
+                </VBox>
+
+            </HBox>
+
+        </VBox>
+
+        <ObjectStatus
+            text="{detail>/order/statusText}"
+            state="{detail>/order/statusState}"
+            icon="{detail>/order/statusIcon}"
+            class="vayvaCOD-order-status"/>
+
+    </HBox>
+
+</VBox>
 
                     <!-- ICON TAB BAR -->
                     <IconTabBar
