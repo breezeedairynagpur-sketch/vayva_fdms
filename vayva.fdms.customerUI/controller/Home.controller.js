@@ -199,18 +199,10 @@ sap.ui.define([
 		fnResetButtons: function () {
 			if (this.getSession()) {
 				this._updateLoginUI(true);
-				// this.getView().byId("idCustomerHomeProfile").setVisible(true)
-				// this.getView().byId("idCustomerHomelogin").setVisible(false)
-				// this.getView().byId("idCustomerHomeCart").setVisible(true)
-				// this.getView().byId("idCustomerHomeOrders").setVisible(true)
 				return;
 			}
 			else {
 				this._updateLoginUI(false);
-				// this.getView().byId("idCustomerHomeProfile").setVisible(false)
-				// this.getView().byId("idCustomerHomelogin").setVisible(true)
-				// this.getView().byId("idCustomerHomeCart").setVisible(true)
-				// this.getView().byId("idCustomerHomeOrders").setVisible(false)
 			}
 		},
 
@@ -289,12 +281,12 @@ sap.ui.define([
 				view.getModel("home").setProperty("/products", data.products);
 
 				const oGlobalModel = this.getOwnerComponent().getModel("globalHomeData");
-oGlobalModel.setProperty("/stores", stores);
-oGlobalModel.setProperty("/pincodes", pincodes);
-oGlobalModel.setProperty("/settings", settings);
-oGlobalModel.setProperty("/products", data.products);
+				oGlobalModel.setProperty("/stores", stores);
+				oGlobalModel.setProperty("/pincodes", pincodes);
+				oGlobalModel.setProperty("/settings", settings);
+				oGlobalModel.setProperty("/products", data.products);
 
-				
+
 				this._loadProducts();
 
 
@@ -926,7 +918,7 @@ oGlobalModel.setProperty("/products", data.products);
 			if (this._oProfilePopover) {
 				this._oProfilePopover.close();
 			}
-			
+
 			const response = await this._call("LOGOUT", {});
 
 			if (!response.success) {
@@ -1253,155 +1245,10 @@ oGlobalModel.setProperty("/products", data.products);
 		},
 
 
-onOpenCustomerProfile: function (oSource) {
-    var oView = this.getView();
-
-    // Get user session
-    var sUserData = this.getSession();
-
-    if (!sUserData) {
-        sap.m.MessageToast.show("User session not found");
-        return;
-    }
-
-    var oUser;
-
-    try {
-        // Support both { user: {...} } and direct user objects
-        oUser = sUserData.user || sUserData;
-
-        if (!oUser || typeof oUser !== "object" || Array.isArray(oUser)) {
-            sap.m.MessageToast.show("Invalid user session");
-            return;
-        }
-
-    } catch (e) {
-        sap.m.MessageToast.show("Invalid user session");
-        return;
-    }
-
-    var oModel = new sap.ui.model.json.JSONModel(oUser);
-
-    if (!this._oProfilePopover) {
-
-        this._oProfilePopover = new sap.m.ResponsivePopover({
-            title: "My Account",
-            placement: sap.m.PlacementType.Bottom,
-            contentWidth: "340px",
-            showHeader: true,
-            horizontalScrolling: false,
-            verticalScrolling: true,
-
-            content: [
-
-                // PROFILE HEADER
-                new sap.m.VBox({
-                    alignItems: "Center",
-                    items: [
-
-                        // new sap.m.Avatar({
-                        //     displaySize: "S",
-                        //     displayShape: "Circle",
-                        //     icon: "sap-icon://person-placeholder"
-                        // }).addStyleClass("vayvaProfileAvatar sapUiSmallMarginTop"),
-
-                        new sap.m.Title({
-                            text: "{/full_name}",
-                            level: "H3"
-                        }).addStyleClass("vayvaProfileName sapUiSmallMarginTop"),
-
-                        new sap.m.Text({
-                            text: "{/role}"
-                        }).addStyleClass("vayvaProfileRole")
-                    ]
-                }).addStyleClass("vayvaProfileHeader"),
-
-                // CUSTOMER INFORMATION
-                new sap.m.VBox({
-                    items: [
-
-                        new sap.m.Label({
-                            text: "EMAIL ADDRESS"
-                        }).addStyleClass("vayvaProfileLabel"),
-
-                        new sap.m.Text({
-                            text: "{/email}",
-                            wrapping: true
-                        }).addStyleClass("vayvaProfileValue"),
-
-                        new sap.m.Label({
-                            text: "MOBILE NUMBER"
-                        }).addStyleClass("vayvaProfileLabel"),
-
-                        new sap.m.Text({
-                            text: "{/mobile}"
-                        }).addStyleClass("vayvaProfileValue"),
-
-                        new sap.m.Label({
-                            text: "CUSTOMER ID"
-                        }).addStyleClass("vayvaProfileLabel"),
-
-                        new sap.m.Text({
-                            text: "{/user_code}"
-                        }).addStyleClass("vayvaProfileValue")
-
-                    ]
-                }).addStyleClass("vayvaProfileDetails"),
-
-                // PROFILE ACTIONS
-                new sap.m.VBox({
-                    items: [
-
-                        new sap.m.Button({
-                            text: "Update Address",
-                            icon: "sap-icon://addresses",
-                            type: "Default",
-                            width: "100%",
-                            press: this.onOpenAddress.bind(this)
-                        }).addStyleClass("vayvaProfileAction"),
-
-                        new sap.m.Button({
-                            text: "Change Password",
-                            icon: "sap-icon://key",
-                            type: "Default",
-                            width: "100%",
-                            press: this.onChangePassword.bind(this)
-                        }).addStyleClass("vayvaProfileAction"),
-
-                        new sap.m.Button({
-                            text: "Logout",
-                            icon: "sap-icon://log",
-                            type: "Reject",
-                            width: "100%",
-                            press: this.onLogout.bind(this)
-                        }).addStyleClass("vayvaProfileLogout")
-
-                    ]
-                }).addStyleClass("vayvaProfileActions")
-
-            ]
-
-        }).addStyleClass("vayvaCustomerProfilePopover");
-
-        this._oProfilePopover.setModel(oModel);
-        oView.addDependent(this._oProfilePopover);
-
-    } else {
-
-        this._oProfilePopover.setModel(oModel);
-
-    }
-
-    // OPEN POPOVER
-    if (this._oProfilePopover && oSource) {
-        this._oProfilePopover.openBy(oSource);
-    }
-},
-
-		onOpenCustomerProfileBK: function (oSource) {
+		onOpenCustomerProfile: function (oSource) {
 			var oView = this.getView();
 
-			// Get user details from sessionStorage
+			// Get user session
 			var sUserData = this.getSession();
 
 			if (!sUserData) {
@@ -1412,9 +1259,13 @@ onOpenCustomerProfile: function (oSource) {
 			var oUser;
 
 			try {
+				// Support both { user: {...} } and direct user objects
+				oUser = sUserData.user || sUserData;
 
-				// Support both {user:{...}} and direct user objects
-				oUser = sUserData.user || []
+				if (!oUser || typeof oUser !== "object" || Array.isArray(oUser)) {
+					sap.m.MessageToast.show("Invalid user session");
+					return;
+				}
 
 			} catch (e) {
 				sap.m.MessageToast.show("Invalid user session");
@@ -1424,69 +1275,82 @@ onOpenCustomerProfile: function (oSource) {
 			var oModel = new sap.ui.model.json.JSONModel(oUser);
 
 			if (!this._oProfilePopover) {
+
 				this._oProfilePopover = new sap.m.ResponsivePopover({
 					title: "My Account",
 					placement: sap.m.PlacementType.Bottom,
-					contentWidth: "320px",
+					contentWidth: "340px",
 					showHeader: true,
+					horizontalScrolling: false,
+					verticalScrolling: true,
+
 					content: [
+
+						// PROFILE HEADER
 						new sap.m.VBox({
 							alignItems: "Center",
 							items: [
-								new sap.m.Avatar({
-									displaySize: "M",
-									displayShape: "Circle",
-									icon: "sap-icon://person-placeholder"
-								}).addStyleClass("sapUiSmallMarginTop"),
+
+								// new sap.m.Avatar({
+								//     displaySize: "S",
+								//     displayShape: "Circle",
+								//     icon: "sap-icon://person-placeholder"
+								// }).addStyleClass("vayvaProfileAvatar sapUiSmallMarginTop"),
 
 								new sap.m.Title({
 									text: "{/full_name}",
-									level: "H4"
-								}).addStyleClass("sapUiSmallMarginTop"),
+									level: "H3"
+								}).addStyleClass("vayvaProfileName sapUiSmallMarginTop"),
 
 								new sap.m.Text({
 									text: "{/role}"
-								}).addStyleClass("profileRole")
+								}).addStyleClass("vayvaProfileRole")
 							]
-						}),
+						}).addStyleClass("vayvaProfileHeader"),
 
+						// CUSTOMER INFORMATION
 						new sap.m.VBox({
 							items: [
+
 								new sap.m.Label({
-									text: "Email Address"
-								}).addStyleClass("profileLabel"),
+									text: "EMAIL ADDRESS"
+								}).addStyleClass("vayvaProfileLabel"),
 
 								new sap.m.Text({
-									text: "{/email}"
-								}).addStyleClass("profileValue"),
+									text: "{/email}",
+									wrapping: true
+								}).addStyleClass("vayvaProfileValue"),
 
 								new sap.m.Label({
-									text: "Mobile Number"
-								}).addStyleClass("profileLabel"),
+									text: "MOBILE NUMBER"
+								}).addStyleClass("vayvaProfileLabel"),
 
 								new sap.m.Text({
 									text: "{/mobile}"
-								}).addStyleClass("profileValue"),
+								}).addStyleClass("vayvaProfileValue"),
 
 								new sap.m.Label({
-									text: "Customer ID"
-								}).addStyleClass("profileLabel"),
+									text: "CUSTOMER ID"
+								}).addStyleClass("vayvaProfileLabel"),
 
 								new sap.m.Text({
 									text: "{/user_code}"
-								}).addStyleClass("profileValue")
-							]
-						}).addStyleClass("sapUiMediumMargin"),
+								}).addStyleClass("vayvaProfileValue")
 
+							]
+						}).addStyleClass("vayvaProfileDetails"),
+
+						// PROFILE ACTIONS
 						new sap.m.VBox({
 							items: [
+
 								new sap.m.Button({
 									text: "Update Address",
 									icon: "sap-icon://addresses",
 									type: "Default",
 									width: "100%",
 									press: this.onOpenAddress.bind(this)
-								}),
+								}).addStyleClass("vayvaProfileAction"),
 
 								new sap.m.Button({
 									text: "Change Password",
@@ -1494,7 +1358,7 @@ onOpenCustomerProfile: function (oSource) {
 									type: "Default",
 									width: "100%",
 									press: this.onChangePassword.bind(this)
-								}),
+								}).addStyleClass("vayvaProfileAction"),
 
 								new sap.m.Button({
 									text: "Logout",
@@ -1502,23 +1366,30 @@ onOpenCustomerProfile: function (oSource) {
 									type: "Reject",
 									width: "100%",
 									press: this.onLogout.bind(this)
-								}).addStyleClass("sapUiTinyMarginTop")
+								}).addStyleClass("vayvaProfileLogout")
+
 							]
-						}).addStyleClass("sapUiMediumMargin")
+						}).addStyleClass("vayvaProfileActions")
+
 					]
-				});
+
+				}).addStyleClass("vayvaCustomerProfilePopover");
 
 				this._oProfilePopover.setModel(oModel);
 				oView.addDependent(this._oProfilePopover);
+
 			} else {
+
 				this._oProfilePopover.setModel(oModel);
+
 			}
 
-			// this._oProfilePopover.openBy(oEvent.getSource());
+			// OPEN POPOVER
 			if (this._oProfilePopover && oSource) {
 				this._oProfilePopover.openBy(oSource);
 			}
 		},
+ 
 
 		// change password
 
@@ -2377,81 +2248,81 @@ onOpenCustomerProfile: function (oSource) {
 		},
 
 		// Address End
-		
+
 
 		onSearchBatchReport: async function () {
-    const oInput = this.byId("batchNumberSearchInput");
+			const oInput = this.byId("batchNumberSearchInput");
 
-    const sNumber = oInput.getValue().trim();
+			const sNumber = oInput.getValue().trim();
 
-    if (!sNumber) {
-        sap.m.MessageToast.show(
-            "Please enter batch number or manufacturing number"
-        );
-        return;
-    }
+			if (!sNumber) {
+				sap.m.MessageToast.show(
+					"Please enter batch number or manufacturing number"
+				);
+				return;
+			}
 
-    try {
-        const response = await fetch(
-            "/api/batch-number-reports/lookup/" +
-            encodeURIComponent(sNumber),
-            {
-                credentials: "same-origin"
-            }
-        );
+			try {
+				const response = await fetch(
+					"/api/batch-number-reports/lookup/" +
+					encodeURIComponent(sNumber),
+					{
+						credentials: "same-origin"
+					}
+				);
 
-        const result = await response.json();
+				const result = await response.json();
 
-        if (!response.ok || !result.success) {
-            sap.m.MessageBox.warning(
-                result.message || "No report found"
-            );
-            return;
-        }
+				if (!response.ok || !result.success) {
+					sap.m.MessageBox.warning(
+						result.message || "No report found"
+					);
+					return;
+				}
 
-        const report = result.data;
+				const report = result.data;
 
-        // Optional: display report information in your UI
-        sap.m.MessageToast.show(
-            report.includes_manufacturing_details
-                ? "Lab report and manufacturing details found"
-                : "Lab report found"
-        );
+				// Optional: display report information in your UI
+				sap.m.MessageToast.show(
+					report.includes_manufacturing_details
+						? "Lab report and manufacturing details found"
+						: "Lab report found"
+				);
 
-        sap.m.URLHelper.redirect(
-            report.pdf_url,
-            true
-        );
+				sap.m.URLHelper.redirect(
+					report.pdf_url,
+					true
+				);
 
-    } catch (error) {
-        sap.m.MessageBox.error(
-            error.message || "Unable to retrieve report"
-        );
-    }
-}
+			} catch (error) {
+				sap.m.MessageBox.error(
+					error.message || "Unable to retrieve report"
+				);
+			}
+		}
 
-/* <VBox class="sapUiMediumMargin">
-
-    <Title
-        text="View Product Lab Report"
-        level="H2"/>
-
-    <Text
-        text="Enter your batch number or manufacturing number to view the laboratory report."/>
-
-    <Input
-        id="batchNumberSearchInput"
-        placeholder="Enter batch number / manufacturing number"
-        width="100%"/>
-
-    <Button
-        text="Find Report"
-        icon="sap-icon://search"
-        type="Emphasized"
-        press=".onSearchBatchReport"
-        class="sapUiSmallMarginTop"/>
-
-</VBox> */
+		/* <VBox class="sapUiMediumMargin">
+		
+			<Title
+				text="View Product Lab Report"
+				level="H2"/>
+		
+			<Text
+				text="Enter your batch number or manufacturing number to view the laboratory report."/>
+		
+			<Input
+				id="batchNumberSearchInput"
+				placeholder="Enter batch number / manufacturing number"
+				width="100%"/>
+		
+			<Button
+				text="Find Report"
+				icon="sap-icon://search"
+				type="Emphasized"
+				press=".onSearchBatchReport"
+				class="sapUiSmallMarginTop"/>
+		
+		</VBox> */
 
 
 	});
