@@ -250,6 +250,12 @@ const expectedDeliveryDateSQL =String(expectedDeliveryDate.getDate()).padStart(2
     expectedDeliveryDate.getFullYear() +
     " 00:00:00";
 
+const expectedDeliveryDateSQLParam =
+    expectedDeliveryDate.getFullYear() + "-" +
+    String(expectedDeliveryDate.getMonth() + 1).padStart(2, "0") + "-" +
+    +String(expectedDeliveryDate.getDate()).padStart(2, "0") 
+    " 00:00:00";
+
         // =========================================
         // 5. FETCH AND LOCK PRODUCTS
         // =========================================
@@ -582,7 +588,7 @@ const expectedDeliveryDateSQL =String(expectedDeliveryDate.getDate()).padStart(2
                 orderNumber,
                 customerId,
                 JSON.stringify(deliveryAddress),
-                expectedDeliveryDateSQL,
+                expectedDeliveryDate,
                 deliveryAddress.address_type || "home",
                 deliveryAddress.first_name,
                 deliveryAddress.last_name,
