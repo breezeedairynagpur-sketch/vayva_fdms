@@ -55,3 +55,32 @@ exports.getAdminCouponHistory = wrap(req => {
         req.query
     );
 });
+
+exports.validateCoupon = wrap(req => {
+    return service.validateCoupon(req.body);
+}); 
+
+// Retry Razorpay Payment
+exports.retryPayment = async (req, res) => {
+    try {
+        const result = await service.retryPayment(
+            req.body,
+            req.user?.id
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: "Payment retry initialized successfully",
+            data: result
+        });
+
+    } catch (error) {
+
+        console.error("Retry payment error:", error);
+
+        return res.status(error.statusCode || 500).json({
+            success: false,
+            message: error.message || "Unable to retry payment"
+        });
+    }
+};

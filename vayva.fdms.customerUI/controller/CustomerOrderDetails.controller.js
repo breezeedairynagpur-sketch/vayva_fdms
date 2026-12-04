@@ -19,6 +19,9 @@ sap.ui.define([
         {
 
             onInit: function () {
+                this._bRetryPaymentInProgress = false;
+this._bVerifyingRetryPayment = false;
+
 
                 this._currencyFormat =
                     NumberFormat.getCurrencyInstance({
@@ -49,6 +52,8 @@ sap.ui.define([
             },
 
             _onRouteMatched: function (oEvent) {
+                this._bRetryPaymentInProgress = false;
+this._bVerifyingRetryPayment = false;
 
                 let bLoggedIn = this.setUpdateLoginUIFlag();
                 if (!bLoggedIn) {
@@ -116,9 +121,31 @@ sap.ui.define([
                     }
 
                     var data = result.data;
-
                     var order = data.order || {};
                     var address = data.address || {};
+
+                    var isOnlinePayment =
+    String(order.payment_method || "").toLowerCase() === "online";
+
+var isPaymentPending =
+    ["payment_pending", "payment_failed"].includes(
+        String(order.order_status || "").toLowerCase()
+    );
+
+var dueAmount = Number(order.payment_due_amount || 0);
+
+order.canRetryPayment =
+    isOnlinePayment &&
+    isPaymentPending &&
+    dueAmount > 0;
+
+order.retryButtonText =
+    order.order_status === "payment_failed"
+        ? "Retry Payment"
+        : "Pay Now";
+
+
+
 
                     order.delivery_date = this.formatDateTime(order.delivery_date);
                     order.expected_delivery_date = this.formatDateTime(order.expected_delivery_date);
@@ -245,7 +272,270 @@ sap.ui.define([
 
                 }
             },
+            onRetryPayment: async function () {
 
+                if (this._bRetryPaymentInProgress) {
+                    return;
+                }
+
+                var oCustomer = this.getSession()?.user;
+
+                if (!oCustomer || !oCustomer.id) {
+                    MessageBox.error("Customer session not found.");
+                    return;
+                }
+
+                this._bRetryPaymentInProgress = true;
+                BusyIndicator.show(0);
+
+                try {
+
+                    // Step 1: Request a new Razorpay order from backend
+                    var response = await fetch(
+                        "/api/orders/retryPayment",
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "Accept": "application/json"
+                            },
+                            body: JSON.stringify({
+                                user_id: oCustomer.id,
+                                order_id: this._orderId
+                            })
+                        }
+                    );
+
+                    var result = await response.json();
+
+                    if (!response.ok || !result.success) {
+                        throw new Error(
+                            result.message || "Unable to start payment."
+                        );
+                    }
+
+                    var oPaymentData = result.data;
+
+                    if (
+                        !oPaymentData ||
+                        !oPaymentData.razorpay ||
+                        !oPaymentData.payment_transaction_id
+                    ) {
+                        throw new Error(
+                            "Payment details were not received from server."
+                        );
+                    }
+
+                    // Step 2: Open Razorpay popup
+                    BusyIndicator.hide();
+
+                    this._openOrderRazorpayCheckout(oPaymentData);
+
+                } catch (error) {
+
+                    BusyIndicator.hide();
+
+                    this._bRetryPaymentInProgress = false;
+
+                    MessageBox.error(
+                        error.message || "Unable to start payment."
+                    );
+
+                }
+            },
+
+
+            _openOrderRazorpayCheckout: function (oPaymentData) {
+
+                if (typeof window.Razorpay !== "function") {
+
+                    this._bRetryPaymentInProgress = false;
+
+                    MessageBox.error(
+                        "Razorpay Checkout is not loaded. Please refresh the page and try again."
+                    );
+
+                    return;
+                }
+
+                var oCustomer = this.getSession()?.user || {};
+                var oRazorpayData = oPaymentData.razorpay;
+
+                var that = this;
+
+                var options = {
+
+                    key: oRazorpayData.key,
+
+                    amount: oRazorpayData.amount,
+
+                    currency: oRazorpayData.currency || "INR",
+
+                    name: "Breezee Dairy Foods",
+
+                    description:
+                        "Payment for Order " +
+                        (oPaymentData.order_number || this._orderId),
+
+                    order_id: oRazorpayData.razorpay_order_id,
+
+                    prefill: {
+                        name: oCustomer.full_name || "",
+                        email: oCustomer.email || "",
+                        contact: oCustomer.mobile || oCustomer.phone || ""
+                    },
+
+                    notes: {
+                        order_id: String(this._orderId),
+                        transaction_id: String(
+                            oPaymentData.payment_transaction_id
+                        )
+                    },
+
+                    theme: {
+                        color: "#103B70"
+                    },
+
+                    handler: function (oPaymentResponse) {
+
+                        that._verifyOrderRazorpayPayment(
+                            oPaymentResponse,
+                            oPaymentData
+                        );
+                    },
+
+                    modal: {
+
+                        ondismiss: function () {
+
+                            that._bRetryPaymentInProgress = false;
+
+                            MessageBox.warning(
+                                "Payment was not completed. You can try again using the Pay Now button."
+                            );
+                        }
+                    }
+                };
+
+                try {
+
+                    var oRazorpay = new window.Razorpay(options);
+
+                    oRazorpay.on("payment.failed", function (response) {
+
+                        that._bRetryPaymentInProgress = false;
+
+                        MessageBox.error(
+                            response.error?.description ||
+                            "Payment failed. Please try again."
+                        );
+
+                    });
+
+                    oRazorpay.open();
+
+                } catch (error) {
+
+                    this._bRetryPaymentInProgress = false;
+
+                    MessageBox.error(
+                        error.message || "Unable to open Razorpay Checkout."
+                    );
+                }
+            },
+
+
+            _verifyOrderRazorpayPayment: async function (
+                oPaymentResponse,
+                oPaymentData
+            ) {
+
+                if (this._bVerifyingRetryPayment) {
+                    return;
+                }
+
+                var oCustomer = this.getSession()?.user;
+
+                if (!oCustomer || !oCustomer.id) {
+                    MessageBox.error("Customer session not found.");
+                    return;
+                }
+
+                this._bVerifyingRetryPayment = true;
+                BusyIndicator.show(0);
+
+                try {
+
+                    // Step 3: Verify payment with backend
+                    var response = await fetch(
+                        "/api/orders/verifyPayment",
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "Accept": "application/json"
+                            },
+                            body: JSON.stringify({
+
+                                user_id: oCustomer.id,
+
+                                order_id: this._orderId,
+
+                                transaction_id:
+                                    oPaymentData.payment_transaction_id,
+
+                                razorpay_order_id:
+                                    oPaymentResponse.razorpay_order_id,
+
+                                razorpay_payment_id:
+                                    oPaymentResponse.razorpay_payment_id,
+
+                                razorpay_signature:
+                                    oPaymentResponse.razorpay_signature
+
+                            })
+                        }
+                    );
+
+                    var result = await response.json();
+
+                    if (!response.ok || !result.success) {
+                        throw new Error(
+                            result.message || "Payment verification failed."
+                        );
+                    }
+
+                    BusyIndicator.hide();
+
+                    this._bVerifyingRetryPayment = false;
+                    this._bRetryPaymentInProgress = false;
+
+                    MessageBox.success(
+                        "Your payment was successful!",
+                        {
+                            title: "Payment Successful",
+                            onClose: function () {
+                                this._loadOrderDetails();
+                            }.bind(this)
+                        }
+                    );
+
+                } catch (error) {
+
+                    BusyIndicator.hide();
+
+                    this._bVerifyingRetryPayment = false;
+                    this._bRetryPaymentInProgress = false;
+
+                    MessageBox.error(
+                        error.message ||
+                        "Payment verification failed. Please refresh your order details."
+                    );
+
+                    this._loadOrderDetails();
+
+                }
+            },
             _formatCurrency: function (value) {
 
                 return this._currencyFormat.format(

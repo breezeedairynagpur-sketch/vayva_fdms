@@ -3149,6 +3149,252 @@ const assignDeliveryPerson = async (payload, manager) => {
 // =====================================================
 
 
+const retryPayment = async (payload, customerId) => {
+
+    let connection;
+
+    try {
+
+        const orderId = Number(payload?.order_id);
+        const userId = Number(customerId || payload?.user_id);
+
+        if (
+            !Number.isSafeInteger(orderId) || orderId <= 0 ||
+            !Number.isSafeInteger(userId) || userId <= 0
+        ) {
+            throwError("Valid order ID and customer ID are required");
+        }
+
+        connection = await pool.getConnection();
+
+        await connection.beginTransaction();
+
+        // =========================================
+        // 1. FETCH EXISTING ORDER
+        // =========================================
+
+        const [orders] = await connection.execute(
+            `SELECT *
+             FROM orders
+             WHERE id = ?
+               AND customer_id = ?
+             FOR UPDATE`,
+            [orderId, userId]
+        );
+
+        if (!orders.length) {
+            throwError("Order not found", 404);
+        }
+
+        const order = orders[0];
+
+        // =========================================
+        // 2. VALIDATE PAYMENT RETRY
+        // =========================================
+
+        if (
+            String(order.payment_method).toLowerCase() !== "online"
+        ) {
+            throwError(
+                "Payment retry is available only for online orders"
+            );
+        }
+
+        if (
+            !["payment_pending", "payment_failed"].includes(
+                String(order.order_status).toLowerCase()
+            )
+        ) {
+            throwError(
+                "This order is not eligible for payment retry"
+            );
+        }
+
+        if (
+            String(order.payment_status).toLowerCase() === "paid"
+        ) {
+            throwError("This order is already paid");
+        }
+
+        // =========================================
+        // 3. CALCULATE OUTSTANDING AMOUNT
+        // =========================================
+
+        const paidAmount = Number(order.paid_amount || 0);
+
+        const dueAmount = Number(
+            order.payment_due_amount != null
+                ? order.payment_due_amount
+                : Number(order.grand_total || 0) - paidAmount
+        );
+
+        if (
+            !Number.isFinite(dueAmount) ||
+            dueAmount <= 0
+        ) {
+            throwError("No outstanding payment is due");
+        }
+
+        const amountInPaise = Math.round(dueAmount * 100);
+
+        if (
+            !Number.isSafeInteger(amountInPaise) ||
+            amountInPaise <= 0
+        ) {
+            throwError("Invalid Razorpay payment amount");
+        }
+
+        // =========================================
+        // 4. GET NEXT PAYMENT ATTEMPT
+        // =========================================
+
+        const [attemptRows] = await connection.execute(
+            `SELECT COALESCE(MAX(attempt_number), 0) AS last_attempt
+             FROM payment_transactions
+             WHERE order_id = ?`,
+            [orderId]
+        );
+
+        const attemptNumber =
+            Number(attemptRows[0].last_attempt || 0) + 1;
+
+        // =========================================
+        // 5. INSERT NEW PAYMENT TRANSACTION
+        // =========================================
+
+        const [transactionResult] = await connection.execute(
+            `INSERT INTO payment_transactions (
+                order_id,
+                attempt_number,
+                gateway_name,
+                amount,
+                currency,
+                payment_method,
+                collection_type,
+                transaction_status,
+                settlement_status,
+                initiated_at
+            ) VALUES (?, ?, ?, ?, 'INR', ?, ?, ?, ?, NOW())`,
+            [
+                orderId,
+                attemptNumber,
+                "razorpay",
+                dueAmount,
+                "online",
+                "online_gateway",
+                "initiated",
+                "not_applicable"
+            ]
+        );
+
+        const transactionId = transactionResult.insertId;
+
+        // =========================================
+        // 6. CREATE RAZORPAY ORDER
+        // =========================================
+
+        const razorpayOrder = await getRazorpay().orders.create({
+
+            amount: amountInPaise,
+
+            currency: "INR",
+
+            receipt: String(
+                order.order_number || orderId
+            ).slice(0, 40),
+
+            notes: {
+                order_id: String(orderId),
+                transaction_id: String(transactionId),
+                order_number: String(order.order_number || ""),
+                attempt_number: String(attemptNumber)
+            }
+
+        });
+
+        // =========================================
+        // 7. SAVE RAZORPAY ORDER DETAILS
+        // =========================================
+
+        await connection.execute(
+            `UPDATE payment_transactions
+             SET gateway_order_id = ?,
+                 gateway_response = ?
+             WHERE id = ?
+               AND order_id = ?`,
+            [
+                razorpayOrder.id,
+                JSON.stringify(razorpayOrder),
+                transactionId,
+                orderId
+            ]
+        );
+
+        // =========================================
+        // 8. UPDATE EXISTING ORDER PAYMENT STATUS
+        // =========================================
+
+        await connection.execute(
+            `UPDATE orders
+             SET payment_status = 'initiated',
+                 payment_due_amount = ?
+             WHERE id = ?
+               AND customer_id = ?`,
+            [
+                dueAmount,
+                orderId,
+                userId
+            ]
+        );
+
+        // =========================================
+        // 9. COMMIT
+        // =========================================
+
+        await connection.commit();
+
+        // =========================================
+        // 10. RETURN CHECKOUT DETAILS
+        // =========================================
+
+        return {
+
+            order_id: orderId,
+
+            order_number: order.order_number,
+
+            payment_transaction_id: transactionId,
+
+            attempt_number: attemptNumber,
+
+            amount: dueAmount,
+
+            razorpay: {
+                key: process.env.RAZORPAY_KEY_ID,
+                razorpay_order_id: razorpayOrder.id,
+                amount: razorpayOrder.amount,
+                currency: razorpayOrder.currency
+            }
+
+        };
+
+    } catch (error) {
+
+        if (connection) {
+            await connection.rollback();
+        }
+
+        throw error;
+
+    } finally {
+
+        if (connection) {
+            connection.release();
+        }
+    }
+};
+
+
 module.exports = {
     placeOrder,
     paymentSuccess,
@@ -3162,5 +3408,5 @@ module.exports = {
     getAllOrders,
 
 
-    verifyRazorpayPayment
+    verifyRazorpayPayment,retryPayment
 };

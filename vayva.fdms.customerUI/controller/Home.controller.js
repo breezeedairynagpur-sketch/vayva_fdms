@@ -2264,79 +2264,167 @@ _removeBatchAutoFocus: function () {
 		// Address End
 
 
-		onSearchBatchReport: async function () {
-			const oInput = this.byId("batchNumberSearchInput");
-
-			const sNumber = oInput.getValue().trim();
-
-			if (!sNumber) {
-				sap.m.MessageToast.show(
-					"Please enter batch number or manufacturing number"
-				);
-				return;
-			}
-
-			try {
-				const response = await fetch(
-					"/api/batch-number-reports/lookup/" +
-					encodeURIComponent(sNumber),
-					{
-						credentials: "same-origin"
-					}
-				);
-
-				const result = await response.json();
-
-				if (!response.ok || !result.success) {
-					sap.m.MessageBox.warning(
-						result.message || "No report found"
-					);
-					return;
-				}
-
-				const report = result.data;
-
-				// Optional: display report information in your UI
-				sap.m.MessageToast.show(
-					report.includes_manufacturing_details
-						? "Lab report and manufacturing details found"
-						: "Lab report found"
-				);
-
-				sap.m.URLHelper.redirect(
-					report.pdf_url,
-					true
-				);
-
-			} catch (error) {
-				sap.m.MessageBox.error(
-					error.message || "Unable to retrieve report"
-				);
-			}
-		}
-
-		/* <VBox class="sapUiMediumMargin">
 		
-			<Title
-				text="View Product Lab Report"
-				level="H2"/>
-		
-			<Text
-				text="Enter your batch number or manufacturing number to view the laboratory report."/>
-		
-			<Input
-				id="batchNumberSearchInput"
-				placeholder="Enter batch number / manufacturing number"
-				width="100%"/>
-		
-			<Button
-				text="Find Report"
-				icon="sap-icon://search"
-				type="Emphasized"
-				press=".onSearchBatchReport"
-				class="sapUiSmallMarginTop"/>
-		
-		</VBox> */
+onSearchBatchReport: async function () {
+
+    const oInput = this.byId("batchInput");
+    const sNumber = oInput.getValue().trim();
+
+    if (!sNumber) {
+        sap.m.MessageToast.show(
+            "Please enter batch number or manufacturing number"
+        );
+        return;
+    }
+
+    try {
+
+        sap.ui.core.BusyIndicator.show(0);
+
+        const response = await fetch(
+            "/api/batch-number-reports?search=" +
+            encodeURIComponent(sNumber) +
+            "&status=active",
+            {
+                credentials: "same-origin"
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Search failed");
+        }
+
+        const aReports = result.data || [];
+
+        if (!aReports.length) {
+            sap.m.MessageBox.information(
+                "No active batch report found."
+            );
+            return;
+        }
+
+        if (aReports.length > 1) {
+            sap.m.MessageBox.information(
+                "Multiple reports found. Please refine your search."
+            );
+            return;
+        }
+
+        const oReport = aReports[0];
+
+const sBaseUrl = window.location.origin;
+
+const sBatchUrl =
+    sBaseUrl + "/" + oReport.batch_report_pdf_path;
+
+const sManufacturingUrl =
+    oReport.manufacturing_details_pdf_path
+        ? sBaseUrl + "/" + oReport.manufacturing_details_pdf_path
+        : "";
+
+const oReportModel = new sap.ui.model.json.JSONModel({
+
+    ...oReport,
+
+    includes_manufacturing_details:
+        Boolean(Number(oReport.includes_manufacturing_details)),
+
+    batchReportPdfUrl: sBatchUrl,
+
+    manufacturingDetailsPdfUrl: sManufacturingUrl,
+
+    batchReportPreviewHtml:
+        '<iframe src="' + sBatchUrl +
+        '" width="100%" height="420px" ' +
+        'style="border:1px solid #ddd;border-radius:9px;" ' +
+        'type="application/pdf"></iframe>',
+
+    manufacturingPreviewHtml:
+        sManufacturingUrl
+            ? '<iframe src="' + sManufacturingUrl +
+              '" width="100%" height="420px" ' +
+              'style="border:1px solid #ddd;border-radius:9px;" ' +
+              'type="application/pdf"></iframe>'
+            : ""
+
+});
+
+        if (!this._oBatchReportDialog) {
+
+            this._oBatchReportDialog =
+                await sap.ui.core.Fragment.load({
+                    id: this.getView().getId(),
+                    name: "vayvaFDMSCustomerUI.view.fragment.BatchReportDialog",
+                    controller: this
+                });
+
+            this.getView().addDependent(
+                this._oBatchReportDialog
+            );
+        }
+
+        this._oBatchReportDialog.setModel(
+            oReportModel,
+            "batchReport"
+        );
+
+        this._oBatchReportDialog.open();
+
+    } catch (error) {
+
+        sap.m.MessageBox.error(
+            error.message || "Unable to retrieve report"
+        );
+
+    } finally {
+
+        sap.ui.core.BusyIndicator.hide();
+
+    }
+},
+onCloseBatchReportDialog: function () {
+
+    if (this._oBatchReportDialog) {
+        this._oBatchReportDialog.close();
+    }
+
+},
+onOpenBatchReportPDF: function () {
+
+    const oReport = this._oBatchReportDialog
+        .getModel("batchReport")
+        .getData();
+
+    window.open(
+        oReport.batchReportPdfUrl,
+        "_blank",
+        "noopener"
+    );
+
+},
+
+onOpenManufacturingPDF: function () {
+
+    const oReport = this._oBatchReportDialog
+        .getModel("batchReport")
+        .getData();
+
+    if (!oReport.manufacturingDetailsPdfUrl) {
+        sap.m.MessageToast.show("PDF not available");
+        return;
+    }
+
+    window.open(
+        oReport.manufacturingDetailsPdfUrl,
+        "_blank",
+        "noopener"
+    );
+
+}
+
+ 
 
 
 	});

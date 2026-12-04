@@ -41,7 +41,7 @@
                 <!-- Home -->
                 <Button
                     visible="{appState>/isLoggedIn}"
-                    text="Home"
+                    text=""
                     type="Transparent"
                     icon="sap-icon://home"
                     press=".onCustomerHome"
@@ -59,9 +59,9 @@
                 <!-- ORDERS -->
                 <Button
                     visible="{appState>/isLoggedIn}"
-                    text="Orders"
+                    text=""
                     type="Transparent"
-                    icon="sap-icon://history"
+                    icon="sap-icon://activities"
                     press=".onCustomerOrders"
                     tooltip="View Orders"
                     class="vayvaCustomerHeaderButton vayvaCustomerOrdersButton">
@@ -75,7 +75,7 @@
 
                 <!-- CART -->
                 <Button
-                    text="Cart"
+                    text=""
                     type="Transparent"
                     icon="sap-icon://cart-4"
                     press=".onOpenCart"

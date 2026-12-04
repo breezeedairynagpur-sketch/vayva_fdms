@@ -659,6 +659,117 @@ async function getAdminCouponHistory(couponId, filters = {}) {
 }
 
 
+
+/* =========================================================
+   PUBLIC COUPON VALIDATION
+========================================================= */
+
+async function validateCoupon(data = {}) {
+
+    const couponCode = normalizeCouponCode(data.coupon_code);
+
+    const orderAmount = Number(data.order_amount);
+
+    if (!couponCode) {
+        throw new Error("Please enter coupon code");
+    }
+
+    if (!Number.isFinite(orderAmount) || orderAmount <= 0) {
+        throw new Error("Invalid order amount");
+    }
+
+    const result = rows(await query(`
+        SELECT
+            id,
+            coupon_code,
+            discount_type,
+            discount_value,
+            min_order_amount,
+            max_discount,
+            start_date,
+            expiry_date,
+            status
+
+        FROM coupons
+
+        WHERE coupon_code = ?
+
+        LIMIT 1
+    `, [couponCode]));
+
+    if (!result.length) {
+        throw new Error("Invalid coupon code");
+    }
+
+    const coupon = result[0];
+
+    if (Number(coupon.status) !== 1) {
+        throw new Error("This coupon is currently inactive");
+    }
+
+    const now = new Date();
+
+    if (coupon.start_date && new Date(coupon.start_date) > now) {
+        throw new Error("This coupon is not active yet");
+    }
+
+    if (coupon.expiry_date && new Date(coupon.expiry_date) < now) {
+        throw new Error("This coupon has expired");
+    }
+
+    if (orderAmount < Number(coupon.min_order_amount || 0)) {
+        throw new Error(
+            `Minimum order amount is ₹${coupon.min_order_amount}`
+        );
+    }
+
+    let discountAmount = 0;
+
+    if (coupon.discount_type === "percentage") {
+
+        discountAmount =
+            orderAmount * Number(coupon.discount_value) / 100;
+
+        if (coupon.max_discount !== null) {
+            discountAmount = Math.min(
+                discountAmount,
+                Number(coupon.max_discount)
+            );
+        }
+
+    } else if (coupon.discount_type === "flat") {
+
+        discountAmount = Number(coupon.discount_value);
+
+    }
+
+    discountAmount = Math.min(
+        discountAmount,
+        orderAmount
+    );
+
+    discountAmount = Number(discountAmount.toFixed(2));
+
+    return {
+        valid: true,
+
+        coupon_id: coupon.id,
+        coupon_code: coupon.coupon_code,
+
+        discount_type: coupon.discount_type,
+        discount_value: Number(coupon.discount_value),
+
+        order_amount: orderAmount,
+        discount_amount: discountAmount,
+
+        payable_amount: Number(
+            (orderAmount - discountAmount).toFixed(2)
+        ),
+
+        message: "Coupon applied successfully"
+    };
+}
+
 module.exports = {
     getAdminCoupons,
     getAdminCouponById,
@@ -666,5 +777,6 @@ module.exports = {
     updateAdminCoupon,
     toggleAdminCouponStatus,
     deleteAdminCoupon,
-    getAdminCouponHistory
+    getAdminCouponHistory,
+    validateCoupon
 };

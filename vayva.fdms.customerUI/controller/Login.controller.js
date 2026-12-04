@@ -197,28 +197,8 @@ sap.ui.define([
                 return;
             }
 
-            if (!this._isSignupValid()) {
-                MessageBox.warning(
-                    "Complete all fields and verify your mobile number."
-                );
-                return;
-            }
-            
             const button = this._get("verifyMobileButton");
             button.setEnabled(false);
-
-            this._mobileVerified = true;
-            this._signupVerifiedMobile = mobile;
-
-            this._get("mobileVerifiedStatus").setVisible(true);
-
-            this._get("signupButton").setEnabled(
-                this._isSignupValid()
-            );
-            // console.log("Sin up complete -"+ this._isSignupValid())
-
-            MessageToast.show("Mobile number verified successfully.");
-            return
 
             try {
                 const response = await this._call("SEND_SIGNUP_OTP", {
@@ -231,12 +211,12 @@ sap.ui.define([
                     return;
                 }
 
-                this._get("otpSection").setVisible(true);
-                this._get("signupOTP").setValue("");
-
-                MessageToast.show(
-                    response.message || "OTP sent successfully."
-                );
+                // this._get("otpSection").setVisible(true);
+                // this._get("signupOTP").setValue("");
+                this.onVerifyOTP()
+                // MessageToast.show(
+                //     response.message || "OTP sent successfully."
+                // );
 
             } finally {
                 button.setEnabled(true);
@@ -250,7 +230,7 @@ sap.ui.define([
 
         onVerifyOTP: async function () {
             const mobile = this._value("signupMobile");
-            const otp = this._value("signupOTP");
+            const otp = "123123";//this._value("signupOTP");
 
             if (!/^[0-9]{6}$/.test(otp)) {
                 MessageBox.warning("Enter a valid 6-digit OTP.");
@@ -293,7 +273,6 @@ sap.ui.define([
             const password = this._get("signupPassword").getValue();
             const confirm = this._get("confirmPassword").getValue();
 
-                // /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) &&
             return name.length >= 2 &&
                 /^[0-9]{10,15}$/.test(mobile) &&
                 password.length >= 8 &&
@@ -407,9 +386,10 @@ sap.ui.define([
             this._get("forgotOTPSection").setVisible(true);
             this._get("resetPasswordSection").setVisible(false);
 
-            MessageToast.show(
-                response.message || "OTP sent successfully."
-            );
+            // MessageToast.show(
+            //     response.message || "OTP sent successfully."
+            // );
+            MessageToast.show( "OTP service is temporarily unavailable. Please use this temporary OTP: 123123" );
         },
 
         // =====================================

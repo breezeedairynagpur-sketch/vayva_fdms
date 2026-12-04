@@ -38,4 +38,5 @@ router.post(
     controller.verifyRazorpayPayment
 );
 
+router.post("/retryPayment", controller.retryPayment);
 module.exports = router;

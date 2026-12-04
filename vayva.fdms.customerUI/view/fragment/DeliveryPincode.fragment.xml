@@ -7,8 +7,7 @@
         id="deliveryPincodeDialog"
         title=""
         contentWidth="480px"
-        resizable="false" 
-        stretchOnPhone="true"
+        resizable="false"  
         verticalScrolling="false"
         class="deliveryPincodeDialog vayvaPincodeDialog">
 
@@ -47,36 +46,40 @@
                 class="deliveryPincodeContent vayvaPincodeContent">
 
                 <!-- Hero Section -->
-                <HBox
-                    alignItems="Center"
-                    class="deliveryPincodeHeader vayvaPincodeHero">
-            <HBox>
-                    <VBox
-                        alignItems="Center"
-                        justifyContent="Center"
-                        class="vayvaPincodeIconCircle">
- <!-- id="idDeliveryPincodeCheckmapColor" -->
-                        <core:Icon
-                           
-                            src="sap-icon://map"
-                            class="deliveryPincodeMainIcon vayvaPincodeMainIcon"/>
+                <!-- Hero Section -->
+<HBox
+    alignItems="Center"
+    class="vayvaPincodeHero">
 
-                    </VBox>
+    <VBox
+        alignItems="Center"
+        justifyContent="Center"
+        class="vayvaPincodeIconCircle">
+
+        <core:Icon
+            src="sap-icon://map"
+            class="vayvaPincodeMainIcon"/>
+
+    </VBox>
+
+    <VBox
+        width="100%"
+        justifyContent="Center"
+        class="vayvaPincodeHeroText">
+
+        <Text
+            text="Let's get your order to your doorstep!"
+            wrapping="true"
+            class="vayvaPincodeHeading"/>
+
+        <Text
+            text="Enter your pincode to check whether fresh dairy products can be delivered to your location."
+            wrapping="true"
+            class="vayvaPincodeDescription"/>
+
+    </VBox>
+
 </HBox>
-<VBox>
-                    <Text
-                        text="Let's get your order to your doorstep!"
-                        wrapping="true"
-                        textAlign="Center"
-                        class="deliveryPincodeHeading vayvaPincodeHeading"/>
-
-                    <Text
-                        text="Enter your pincode to check whether fresh dairy products can be delivered to your location."
-                        wrapping="true"
-                        textAlign="Center"
-                        class="deliveryPincodeDescription vayvaPincodeDescription"/>
-</VBox>
-                </HBox>
 
                 <!-- Location Detection -->
                 <VBox class="vayvaPincodeLocationCard">

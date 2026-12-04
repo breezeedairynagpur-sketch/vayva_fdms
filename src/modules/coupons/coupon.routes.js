@@ -27,4 +27,7 @@ router.get("/:id/history", controller.getAdminCouponHistory);
 // DELETE
 router.delete("/:id", controller.deleteAdminCoupon);
 
+// PUBLIC COUPON VALIDATION
+router.post("/validate", controller.validateCoupon);
+
 module.exports = router;

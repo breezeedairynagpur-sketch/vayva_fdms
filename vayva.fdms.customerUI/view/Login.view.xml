@@ -410,8 +410,7 @@
                                 id="signupButton"
                                 text="Create Account"
                                 type="Emphasized"
-                                width="100%"
-                                enabled="false"
+                                width="100%"   enabled="false"
                                 press="onSignup"
                                 class="vayvaLoginPrimaryButton"/>
 

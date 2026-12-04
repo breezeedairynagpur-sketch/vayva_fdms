@@ -75,6 +75,7 @@ app.use('/api/manage-order-cash', manageOrderandCashRoutes);
 const couponRoutes = require("./modules/coupons/coupon.routes");
 
 app.use("/api/admin/coupons", couponRoutes)
+app.use("/api/public/coupons", couponRoutes)
 
 const adminEmployeeRoutes = require("./modules/adminEmployees/adminEmployee.routes");
 app.use("/api/admin/employees", adminEmployeeRoutes);

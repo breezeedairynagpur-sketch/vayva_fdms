@@ -631,3 +631,209 @@
     font-size: 0.9rem;
     font-weight: 700;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   VAYVA - COMPLETE ONLINE PAYMENT
+   Premium Navy + Gold Theme
+========================================================= */
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel {
+    border: 1px solid rgba(234, 177, 59, 0.45) !important;
+    border-left: 4px solid #EAB13B !important;
+    border-radius: 18px !important;
+    overflow: hidden;
+    background: #FFFFFF;
+    box-shadow: 0 5px 20px rgba(16, 43, 80, 0.07);
+}
+
+/* HEADER */
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .sapMPanelHdr {
+    background: #FFFDF7 !important;
+    color: #173B74 !important;
+    font-size: 16px;
+    font-weight: 800;
+    padding: 18px 20px;
+    border-bottom: 1px solid #F0E4C9 !important;
+}
+
+/* PANEL CONTENT */
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .sapMPanelContent {
+    background: #FFFFFF !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+/* INNER VBOX */
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .sapMPanelContent > .sapMFlexBox {
+    padding: 20px !important;
+}
+
+/* PAYMENT REQUIRED BADGE */
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .sapMObjStatus {
+    display: inline-flex;
+    width: fit-content;
+    padding: 7px 14px;
+    border-radius: 30px;
+    background: #FFF7E6;
+    border: 1px solid #F0D69C;
+}
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .sapMObjStatusText {
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .sapMObjStatusIcon {
+    color: #C58A16 !important;
+}
+
+/* DESCRIPTION */
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .sapMText {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* AMOUNT SECTION */
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .vayvaCOD-payment-amount-row {
+    background: #FFFDF7;
+    border: 1px solid rgba(234, 177, 59, 0.4);
+    border-radius: 13px;
+    padding: 15px;
+    margin-top: 16px;
+}
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .sapMTitle {
+    color: #173B74 !important;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+/* =========================================================
+   PAYMENT BUTTON - STRONG OVERRIDE
+========================================================= */
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .vayvaCOD-retry-payment-button.sapMBtn {
+    display: block;
+    width: 100% !important;
+    height: 48px !important;
+    margin-top: 18px;
+}
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .vayvaCOD-retry-payment-button .sapMBtnInner {
+    width: 100% !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    border-radius: 12px !important;
+    border: 1px solid #173B74 !important;
+
+    background: linear-gradient(
+        135deg,
+        #173B74,
+        #102B50
+    ) !important;
+
+    box-shadow: 0 5px 14px rgba(23, 59, 116, 0.18);
+    text-shadow: none !important;
+    transition: all 0.2s ease;
+}
+
+/* BUTTON TEXT */
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .vayvaCOD-retry-payment-button .sapMBtnContent {
+    color: #FFFFFF !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    line-height: 46px !important;
+}
+
+/* BUTTON ICON */
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .vayvaCOD-retry-payment-button .sapMBtnIcon {
+    color: #F3C45C !important;
+}
+
+/* HOVER */
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .vayvaCOD-retry-payment-button:hover .sapMBtnInner {
+    background: #071A35 !important;
+    border-color: #EAB13B !important;
+}
+
+/* ACTIVE */
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .vayvaCOD-retry-payment-button:active .sapMBtnInner {
+    background: #102B50 !important;
+}
+
+/* FOCUS */
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .vayvaCOD-retry-payment-button .sapMFocusable:focus {
+    outline: 2px solid #EAB13B;
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .vayvaCOD-page .vayvaCOD-retry-payment-panel {
+        border-radius: 14px !important;
+    }
+
+    .vayvaCOD-page .vayvaCOD-retry-payment-panel .sapMPanelHdr {
+        font-size: 14px;
+        padding: 14px 15px;
+    }
+
+    .vayvaCOD-page .vayvaCOD-retry-payment-panel .sapMPanelContent > .sapMFlexBox {
+        padding: 14px !important;
+    }
+
+    .vayvaCOD-page .vayvaCOD-retry-payment-panel .sapMText {
+        font-size: 13px;
+    }
+
+    .vayvaCOD-page .vayvaCOD-retry-payment-panel .sapMTitle {
+        font-size: 21px;
+    }
+
+    .vayvaCOD-page .vayvaCOD-retry-payment-panel .vayvaCOD-retry-payment-button.sapMBtn,
+    .vayvaCOD-page .vayvaCOD-retry-payment-panel .vayvaCOD-retry-payment-button .sapMBtnInner {
+        height: 46px !important;
+        min-height: 46px !important;
+    }
+
+    .vayvaCOD-page .vayvaCOD-retry-payment-panel .vayvaCOD-retry-payment-button .sapMBtnContent {
+        line-height: 44px !important;
+        font-size: 14px !important;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .vayvaCOD-page .vayvaCOD-retry-payment-button .sapMBtnInner {
+        transition: none;
+    }
+}

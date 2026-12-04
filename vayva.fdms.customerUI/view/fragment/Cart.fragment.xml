@@ -1,23 +1,55 @@
+
 <core:FragmentDefinition
     xmlns="sap.m"
     xmlns:core="sap.ui.core">
 
     <Dialog
         id="cartDialog"
-        title="Your Shopping Cart"
+        title=""
         contentWidth="40rem"
         contentHeight="auto"
-        stretchOnPhone="true"
+        stretchOnPhone="false"
+        resizable="false"
         class="breezeeCartDialog vayvaCartDialog">
 
-        <content>
+        <!-- PREMIUM HEADER -->
+        <customHeader>
+            <Bar class="vayvaCart-headerBar">
+                <contentLeft>
+                    <HBox
+                        alignItems="Center"
+                        justifyContent="Center"
+                        class="vayvaCart-headerIconWrap">
 
+                        <core:Icon
+                            src="sap-icon://cart"
+                            class="vayvaCart-headerIcon"/>
+                    </HBox>
+                </contentLeft>
+
+                <contentMiddle>
+                    <Title
+                        text="Your Shopping Cart"
+                        class="vayvaCart-headerTitle"/>
+                </contentMiddle>
+
+                <contentRight>
+                    <Button
+                        icon="sap-icon://decline"
+                        type="Transparent"
+                        press=".onCloseCart"
+                        class="vayvaCart-headerClose"/>
+                </contentRight>
+            </Bar>
+        </customHeader>
+
+        <content>
             <VBox
-                class="cartContent vayvaCart-content"
-                alignItems="Stretch">
+                width="100%"
+                alignItems="Stretch"
+                class="cartContent vayvaCart-content">
 
                 <!-- CART ITEMS -->
-
                 <List
                     items="{cart>/items}"
                     noDataText="Your cart is empty"
@@ -32,7 +64,6 @@
                             wrap="Wrap">
 
                             <!-- PRODUCT INFO -->
-
                             <HBox
                                 alignItems="Center"
                                 class="cartItemInfo vayvaCart-itemInfo">
@@ -52,21 +83,24 @@
                                         level="H4"
                                         class="vayvaCart-productName"/>
 
-                                    <Text
-                                        text="{cart>priceText}"
-                                        class="vayvaCart-priceText"/>
+                                    <HBox alignItems="Center" class="vayvaCart-priceRow">
+    <Text
+        text="{cart>priceText}"
+        class="vayvaCart-offerPrice"/>
+
+    <Text
+        text="{= '₹' + Number(${cart>mrp}).toFixed(2) }"
+        class="vayvaCart-mrpPrice"/>
+</HBox>
 
                                     <Text
                                         text="{cart>subtotalText}"
                                         class="cartSubtotal vayvaCart-subtotal"/>
 
                                 </VBox>
-
                             </HBox>
 
-
                             <!-- QUANTITY CONTROL -->
-
                             <HBox
                                 alignItems="Center"
                                 class="cartQuantityControl vayvaCart-quantityControl">
@@ -99,14 +133,10 @@
                             </HBox>
 
                         </HBox>
-
                     </CustomListItem>
-
                 </List>
 
-
                 <!-- CART SUMMARY -->
-
                 <VBox class="cartSummary vayvaCart-summary">
 
                     <HBox
@@ -144,12 +174,9 @@
                 </VBox>
 
             </VBox>
-
         </content>
 
-
         <!-- CONTINUE SHOPPING -->
-
         <beginButton>
             <Button
                 text="Continue Shopping"
@@ -158,13 +185,13 @@
                 class="vayvaCart-continueButton"/>
         </beginButton>
 
-
         <!-- CHECKOUT -->
-
         <endButton>
             <Button
                 text="Checkout"
                 type="Emphasized"
+                icon="sap-icon://arrow-right"
+                iconFirst="false"
                 press=".onCheckout"
                 enabled="{= ${cart>/totalQuantity} > 0 }"
                 class="vayvaCart-checkoutButton"/>

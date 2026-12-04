@@ -4,8 +4,9 @@ sap.ui.define([
     "sap/ui/model/json/JSONModel",
     "sap/m/MessageToast",
     "sap/m/MessageBox",
-    "vayvaFDMSCustomerUI/util/MapHelper"
-], function (BaseController, JSONModel, MessageToast, MessageBox, MapHelper) {
+    "vayvaFDMSCustomerUI/util/MapHelper",
+    'sap/ui/core/BusyIndicator'
+], function (BaseController, JSONModel, MessageToast, MessageBox, MapHelper,BusyIndicator) {
     "use strict";
 
     return BaseController.extend("vayvaFDMSCustomerUI.controller.customerCheckout", {
@@ -216,9 +217,10 @@ sap.ui.define([
                 pincode: sPinCode
 
             };
+            var that = this
 
             return new Promise(function (resolve, reject) {
-
+                BusyIndicator.show()
                 $.ajax({
 
                     url: "/api/customers/checkout/getCheckoutItems",
@@ -232,6 +234,7 @@ sap.ui.define([
                     data: JSON.stringify(oPayload),
 
                     success: function (oResponse) {
+                        BusyIndicator.hide()
 
                         // Ignore outdated requests first.
                         if (iRequestId !== that._iCheckoutRequest) {
@@ -273,6 +276,7 @@ sap.ui.define([
                         }
 
                         var oData = oResponse.data || {};
+                        that._setPlaceOrderButtonEnabled(true)
 
                         var oCartModel = that.getView()
                             .getModel("cart");
@@ -361,6 +365,7 @@ sap.ui.define([
                     },
 
                     error: function (xhr) {
+                        BusyIndicator.hide()
 
                         if (iRequestId !== that._iCheckoutRequest) {
                             resolve(null);
@@ -690,6 +695,38 @@ sap.ui.define([
         // APPLY COUPON
         // =========================================================
 
+       
+ validateCoupon: async function (payload) {
+ var oModel = this.getView().getModel("checkout");
+    const response = await fetch(
+        "api/public/coupons/validate",
+        {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(payload),
+
+            credentials: "include"
+        }
+    );
+
+    const result = await response.json();
+    if(!response.ok || !result.success){
+        oModel.setProperty("/couponCode","");
+        // await this._refreshCheckoutSummary("");
+        MessageBox.warning( result.message || "Invalid Coupon Code!.");
+ 
+        // throw new Error(
+        //     result.message || "Unable to validate coupon"
+        // );
+    }
+
+    return result.data;
+},
+
         onApplyCoupon: async function () {
 
             var oModel = this.getView()
@@ -714,6 +751,21 @@ sap.ui.define([
 
             try {
 
+                // STEP 1: VALIDATE COUPON
+               let fOrderAmount=  oModel.getProperty("/total");
+        var oValidation = await this.validateCoupon({
+            coupon_code: sCouponCode,
+            order_amount: fOrderAmount
+        });
+
+        if (!oValidation.valid) {
+              oModel.setProperty(
+                "/couponCode",""
+            );
+            // throw new Error("Invalid coupon");
+        }
+
+        // STEP 2: USE YOUR EXISTING METHOD 
                 var oResult = await this._refreshCheckoutSummary(
                     sCouponCode
                 );
@@ -727,8 +779,14 @@ sap.ui.define([
                 );
 
             } catch (error) {
+                 oModel.setProperty(
+                "/couponCode",""
+            );
+            
+        oModel.setProperty("/couponCode","");
+        await this._refreshCheckoutSummary("");
 
-                MessageBox.error(
+                MessageToast.show(
                     typeof error === "string"
                         ? error
                         : "Unable to apply coupon"
@@ -743,8 +801,7 @@ sap.ui.define([
 
         _validateAddress: function () {
 
-            var oModel = this.getView()
-                .getModel("checkout");
+            var oModel = this.getView().getModel("checkout");
 
             var oAddress = oModel.getProperty("/address") || {};
 
@@ -1365,10 +1422,10 @@ sap.ui.define([
                             "/step",
                             2
                         );
-
-                        MessageBox.warning(
-                            "Payment was not completed. Your order is still awaiting payment. Please check My Orders to retry payment."
-                        );
+                        that._showPaymentPendingMessage()
+                        // MessageBox.warning(
+                        //     "Payment was not completed. Your order is still awaiting payment. Please check My Orders to retry payment."
+                        // );
                     }
                 }
             };
@@ -1399,10 +1456,12 @@ sap.ui.define([
                             2
                         );
 
-                        MessageBox.error(
-                            oResponse.error?.description ||
-                            "Payment failed. Your order is still available in My Orders."
-                        );
+                        // MessageBox.error(
+                        //     oResponse.error?.description ||
+                        //     "Payment failed. Your order is still available in My Orders."
+                        // );
+                        MessageToast.show( oResponse.error?.description ||"Payment failed. Your order is still available in My Orders.")
+                         that._showPaymentPendingMessage()
                     }
                 );
 
@@ -1419,9 +1478,10 @@ sap.ui.define([
 
                 this._setPlaceOrderButtonEnabled(false);
 
-                MessageBox.error(
-                    "Unable to open Razorpay Checkout. Your order is saved. Please check My Orders."
-                );
+                // MessageBox.error(
+                //     "Unable to open Razorpay Checkout. Your order is saved. Please check My Orders."
+                // );
+                that._showPaymentPendingMessage()
             }
         },
 
@@ -1585,6 +1645,7 @@ sap.ui.define([
                         xhr.responseJSON?.message ||
                         "Payment verification could not be completed. If money was deducted, please contact support before retrying."
                     );
+                    that._showPaymentPendingMessage();
                 }
             });
         },
@@ -1707,8 +1768,37 @@ sap.ui.define([
             this.getOwnerComponent()
                 .getRouter()
                 .navTo("home");
-        }
+        },
+        _showPaymentPendingMessage: function (sMessage) {
 
+    this._bSubmittingOrder = false;
+    this._bVerifyingPayment = false;
+
+    this._setPlaceOrderButtonEnabled(false);
+
+    MessageBox.warning(
+        sMessage ||
+        "Your payment is not confirmed yet. Please visit My Orders to retry payment or check your payment status.",
+        {
+            title: "Payment Not Confirmed",
+            actions: [
+                "Go to My Orders",
+                MessageBox.Action.CLOSE
+            ],
+            emphasizedAction: "Go to My Orders",
+
+            onClose: function (sAction) {
+
+                if (sAction === "Go to My Orders") {
+                    this.getOwnerComponent()
+                        .getRouter()
+                        .navTo("customerOrders");
+                }
+
+            }.bind(this)
+        }
+    );
+},
     });
 
 });

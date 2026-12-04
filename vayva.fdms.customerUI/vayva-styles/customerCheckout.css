@@ -864,3 +864,478 @@
     font-weight: 800 !important;
     text-shadow: 0 1px 1px rgba(0,0,0,0.08);
 }
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   VAYVA CHECKOUT - PREMIUM UI ENHANCEMENTS
+========================================================= */
+
+/* MAIN PAGE SPACING */
+
+.vayvaCheckout-page .vayvaCheckout-container {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+/* STEP INDICATOR */
+
+.vayvaCheckout-page .vayvaCheckout-steps {
+    gap: 30px;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(16, 43, 80, 0.07);
+}
+
+.vayvaCheckout-page .vayvaCheckout-step-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: normal;
+    box-shadow: 0 3px 9px rgba(23, 59, 116, 0.12);
+}
+
+/* CARD ENHANCEMENT */
+
+.vayvaCheckout-page .vayvaCheckout-card {
+    border-radius: 20px;
+    box-shadow: 0 8px 28px rgba(16, 43, 80, 0.065);
+    transition: box-shadow .2s ease;
+}
+
+.vayvaCheckout-page .vayvaCheckout-address-card {
+    border-top: 4px solid var(--vayvaCheckout-primary);
+}
+
+.vayvaCheckout-page .vayvaCheckout-summary-card {
+    border-top: 4px solid var(--vayvaCheckout-gold);
+}
+
+/* ALL PRIMARY BUTTONS */
+
+.vayvaCheckout-page .vayvaCheckout-primary-button .sapMBtnInner {
+    min-height: 48px !important;
+    height: 48px !important;
+    border-radius: 12px !important;
+    border: 1px solid #173B74 !important;
+    background: linear-gradient(135deg, #173B74, #24569A) !important;
+    box-shadow: 0 5px 14px rgba(23, 59, 116, .20);
+    transition: all .2s ease;
+}
+
+.vayvaCheckout-page .vayvaCheckout-primary-button .sapMBtnContent,
+.vayvaCheckout-page .vayvaCheckout-primary-button .sapMBtnIcon {
+    color: #FFFFFF !important;
+    font-weight: 800 !important;
+    line-height: 46px !important;
+}
+
+.vayvaCheckout-page .vayvaCheckout-primary-button:hover .sapMBtnInner {
+    background: linear-gradient(135deg, #102B50, #173B74) !important;
+    box-shadow: 0 7px 18px rgba(23, 59, 116, .25);
+    transform: translateY(-1px);
+}
+
+.vayvaCheckout-page .vayvaCheckout-primary-button:active .sapMBtnInner {
+    transform: scale(.98);
+}
+
+/* MAP BUTTON */
+
+.vayvaCheckout-page .vayvaCheckout-map-select {
+    margin-top: 18px;
+}
+
+.vayvaCheckout-page .vayvaCheckout-map-select .sapMBtnInner {
+    min-height: 50px !important;
+    height: 50px !important;
+    border-radius: 12px !important;
+}
+
+.vayvaCheckout-page .vayvaCheckout-map-select .sapMBtnContent,
+.vayvaCheckout-page .vayvaCheckout-map-select .sapMBtnIcon {
+    line-height: 48px !important;
+}
+
+/* COUPON INPUT */
+
+.vayvaCheckout-page .vayvaCheckout-coupon-box {
+    padding: 12px;
+    gap: 10px;
+    border-radius: 14px;
+    background: #FFFCF3;
+}
+
+.vayvaCheckout-page .vayvaCheckout-coupon-input .sapMInputBaseContentWrapper {
+    min-height: 42px;
+    border-radius: 10px;
+}
+
+.vayvaCheckout-page .vayvaCheckout-coupon-apply .sapMBtnInner {
+    min-height: 42px !important;
+    height: 42px !important;
+    padding: 0 20px !important;
+    border-radius: 10px !important;
+    background: linear-gradient(135deg, #EAB13B, #D69A20) !important;
+    border: 1px solid #D69A20 !important;
+}
+
+.vayvaCheckout-page .vayvaCheckout-coupon-apply .sapMBtnContent {
+    color: #102B50 !important;
+    font-weight: 800 !important;
+    line-height: 40px !important;
+}
+
+/* FORM INPUTS */
+
+.vayvaCheckout-page .vayvaCheckout-form .sapMInputBaseContentWrapper {
+    min-height: 44px;
+    border-radius: 10px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.vayvaCheckout-page .vayvaCheckout-form .sapMInputBaseInner {
+    height: 42px;
+    padding: 0 12px;
+}
+
+.vayvaCheckout-page .vayvaCheckout-form .sapMTextAreaInner {
+    padding: 10px 12px;
+    min-height: 75px;
+}
+
+/* SECTION HEADINGS */
+
+.vayvaCheckout-page .vayvaCheckout-section-title {
+    font-size: 1.05rem;
+    margin-top: 22px;
+}
+
+.vayvaCheckout-page .vayvaCheckout-card-header {
+    padding-bottom: 20px;
+}
+
+/* PRODUCT LIST */
+
+.vayvaCheckout-page .vayvaCheckout-product-list {
+    border-radius: 14px;
+    margin-top: 18px;
+}
+
+.vayvaCheckout-page .vayvaCheckout-product-item {
+    min-height: 82px;
+    padding: 16px;
+    gap: 12px;
+}
+
+.vayvaCheckout-page .vayvaCheckout-product-name {
+    font-size: 14px;
+    font-weight: 800;
+    color: #173B74;
+}
+
+.vayvaCheckout-page .vayvaCheckout-product-total {
+    font-size: 15px;
+    font-weight: 900;
+    color: #173B74;
+}
+
+/* PRICE BREAKDOWN */
+
+.vayvaCheckout-page .vayvaCheckout-price-row {
+    min-height: 42px;
+    align-items: center;
+}
+
+.vayvaCheckout-page .vayvaCheckout-discount-row .sapMText:last-child {
+    color: #168653 !important;
+    font-weight: 800;
+}
+
+/* GRAND TOTAL */
+
+.vayvaCheckout-page .vayvaCheckout-grand-total {
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid #EBCB7E;
+    box-shadow: 0 5px 15px rgba(234, 177, 59, .09);
+}
+
+.vayvaCheckout-page .vayvaCheckout-total-value {
+    font-size: 1.8rem !important;
+}
+
+/* PAYMENT METHOD CARDS */
+
+.vayvaCheckout-page .vayvaCheckout-payment-section {
+    padding: 20px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    box-shadow: 0 4px 15px rgba(16, 43, 80, .04);
+}
+
+.vayvaCheckout-page .vayvaCheckout-payment-group .sapMRb {
+    min-height: 52px;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    margin: 9px 0;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    background: #F8FAFD;
+    transition: all .2s ease;
+}
+
+.vayvaCheckout-page .vayvaCheckout-payment-group .sapMRbSel {
+    background: #FFF9E9;
+    border: 1.5px solid #EAB13B;
+    box-shadow: 0 3px 10px rgba(234, 177, 59, .10);
+}
+
+.vayvaCheckout-page .vayvaCheckout-payment-group .sapMRbB {
+    border-color: #173B74;
+}
+
+.vayvaCheckout-page .vayvaCheckout-payment-group .sapMRbBInn {
+    background: #173B74;
+}
+
+/* PLACE ORDER BUTTON */
+
+.vayvaCheckout-page .vayvaCheckout-place-order {
+    margin-top: 24px;
+}
+
+.vayvaCheckout-page .vayvaCheckout-place-order .sapMBtnInner {
+    min-height: 54px !important;
+    height: 54px !important;
+    border-radius: 13px !important;
+    background: linear-gradient(120deg, #102B50, #24569A) !important;
+    box-shadow: 0 7px 18px rgba(16, 43, 80, .22);
+}
+
+.vayvaCheckout-page .vayvaCheckout-place-order .sapMBtnContent,
+.vayvaCheckout-page .vayvaCheckout-place-order .sapMBtnIcon {
+    font-size: 15px !important;
+    line-height: 52px !important;
+    font-weight: 800 !important;
+}
+
+/* SAVE ADDRESS */
+
+.vayvaCheckout-page .vayvaCheckout-save-address {
+    padding: 15px;
+    border-radius: 12px;
+    background: #FFFCF3;
+}
+
+/* DELIVERY ESTIMATE */
+
+.vayvaCheckout-page .vayvaDeliveryEstimate {
+    border-radius: 14px;
+    padding: 17px 20px;
+}
+
+/* SECURITY INFO */
+
+.vayvaCheckout-page .vayvaCheckout-secure-info {
+    padding: 10px 0 0;
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+    .vayvaCheckout-page .vayvaCheckout-container {
+        padding: 16px;
+    }
+
+    .vayvaCheckout-page .vayvaCheckout-main-layout {
+        flex-direction: column;
+    }
+
+    .vayvaCheckout-page .vayvaCheckout-address-section,
+    .vayvaCheckout-page .vayvaCheckout-summary-section {
+        flex: 1 1 100%;
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .vayvaCheckout-page .vayvaCheckout-container {
+        padding: 9px;
+    }
+
+    .vayvaCheckout-page .vayvaCheckout-steps {
+        padding: 14px;
+        gap: 20px;
+    }
+
+    .vayvaCheckout-page .vayvaCheckout-card {
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .vayvaCheckout-page .vayvaCheckout-card-header {
+        align-items: flex-start;
+    }
+
+    .vayvaCheckout-page .vayvaCheckout-heading-content .sapMTitle {
+        font-size: 1.15rem;
+    }
+
+    .vayvaCheckout-page .vayvaCheckout-primary-button,
+    .vayvaCheckout-page .vayvaCheckout-place-order {
+        width: 100%;
+    }
+
+    .vayvaCheckout-page .vayvaCheckout-coupon-box {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .vayvaCheckout-page .vayvaCheckout-coupon-input {
+        flex: 1 1 0;
+    }
+
+    .vayvaCheckout-page .vayvaCheckout-coupon-apply {
+        flex: 0 0 auto;
+    }
+
+    .vayvaCheckout-page .vayvaCheckout-payment-section {
+        padding: 14px;
+    }
+
+    .vayvaCheckout-page .vayvaCheckout-grand-total {
+        padding: 15px;
+    }
+
+    .vayvaCheckout-page .vayvaCheckout-total-value {
+        font-size: 1.45rem !important;
+    }
+
+    .vayvaCheckout-page .vayvaCheckout-product-item {
+        padding: 13px 9px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+    .vayvaCheckout-page .vayvaCheckout-coupon-box {
+        flex-wrap: wrap;
+    }
+
+    .vayvaCheckout-page .vayvaCheckout-coupon-input {
+        flex: 1 1 100%;
+    }
+
+    .vayvaCheckout-page .vayvaCheckout-coupon-apply {
+        width: 100%;
+    }
+}
+
+
+
+/* =========================================================
+   COUPON - FIXED INPUT + APPLY BUTTON ALIGNMENT
+========================================================= */
+
+.vayvaCheckout-page .vayvaCheckout-coupon-box {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch !important;
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+    width: 100%;
+    padding: 10px !important;
+    box-sizing: border-box;
+    background: #FFFCF3;
+    border: 1px dashed #EAB13B;
+    border-radius: 12px;
+}
+
+/* COUPON INPUT */
+
+.vayvaCheckout-page .vayvaCheckout-coupon-input {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+}
+
+.vayvaCheckout-page .vayvaCheckout-coupon-input .sapMInputBaseContentWrapper {
+    height: 46px !important;
+    min-height: 46px !important;
+    box-sizing: border-box !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 9px !important;
+    background: #FFFFFF !important;
+}
+
+.vayvaCheckout-page .vayvaCheckout-coupon-input .sapMInputBaseInner {
+    height: 44px !important;
+    line-height: 44px !important;
+    padding: 0 12px !important;
+    box-sizing: border-box !important;
+}
+
+/* APPLY BUTTON */
+
+.vayvaCheckout-page .vayvaCheckout-coupon-apply {
+    flex: 0 0 100px !important;
+    width: 100px !important;
+    min-width: 100px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.vayvaCheckout-page .vayvaCheckout-coupon-apply .sapMBtnInner {
+    width: 100% !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    padding: 0 12px !important;
+    box-sizing: border-box !important;
+    border-radius: 9px !important;
+    background: linear-gradient(135deg, #173B74, #24569A) !important;
+    border: 1px solid #173B74 !important;
+    box-shadow: 0 3px 9px rgba(23, 59, 116, .16);
+}
+
+.vayvaCheckout-page .vayvaCheckout-coupon-apply .sapMBtnContent {
+    color: #FFFFFF !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    line-height: 44px !important;
+    white-space: nowrap !important;
+}
+
+.vayvaCheckout-page .vayvaCheckout-coupon-apply:hover .sapMBtnInner {
+    background: #102B50 !important;
+}
+
+/* MOBILE */
+
+@media (max-width: 380px) {
+    .vayvaCheckout-page .vayvaCheckout-coupon-box {
+        flex-wrap: nowrap !important;
+        gap: 6px !important;
+        padding: 8px !important;
+    }
+
+    .vayvaCheckout-page .vayvaCheckout-coupon-apply {
+        flex-basis: 82px !important;
+        width: 82px !important;
+        min-width: 82px !important;
+    }
+
+    .vayvaCheckout-page .vayvaCheckout-coupon-apply .sapMBtnInner {
+        padding: 0 6px !important;
+    }
+}

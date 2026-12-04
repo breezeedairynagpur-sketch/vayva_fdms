@@ -507,6 +507,14 @@
 
                         </VBox>
 
+                         <HBox visible="{= ${checkout>/order/payment_status} === 'initiated' }"
+                                justifyContent="SpaceBetween"
+                                class="vayvaCheckout-success-detail-row">
+
+                                <Text text=" If your payment is not confirmed yet. Please visit My Orders to retry payment or check your payment status."/>
+
+                            </HBox>
+
                         <!-- VIEW ORDERS -->
                         <Button
                             text="View My Orders"

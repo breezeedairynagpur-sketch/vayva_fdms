@@ -96,6 +96,44 @@
 
 </VBox>
 
+    <!-- RETRY / COMPLETE ONLINE PAYMENT -->
+<Panel
+    headerText="Complete Your Payment"
+    visible="{detail>/order/canRetryPayment}"
+    class="sapUiSmallMarginBottom vayvaCOD-panel vayvaCOD-retry-payment-panel">
+
+    <VBox class="sapUiSmallMargin">
+
+        <ObjectStatus
+            text="Payment Required - Your order is awaiting payment. Complete the payment below to place your order."
+            state="Warning"
+            icon="sap-icon://alert"/>
+ 
+
+        <HBox
+            justifyContent="SpaceBetween"
+            alignItems="Center"
+            class="sapUiSmallMarginTop">
+
+            <Text text="Amount to Pay"/>
+
+            <Title
+                text="{detail>/order/dueText}"
+                level="H3"/>
+        </HBox>
+
+        <Button
+            text="{detail>/order/retryButtonText}"
+            icon="sap-icon://money-bills"
+            type="Emphasized"
+            width="100%"
+            press=".onRetryPayment"
+            class="sapUiSmallMarginTop vayvaCOD-retry-payment-button"/>
+
+    </VBox>
+</Panel>
+
+
                     <!-- ICON TAB BAR -->
                     <IconTabBar
                         id="orderDetailsTabs"
@@ -114,6 +152,7 @@
 
                                 <content>
 
+                                
                                     <!-- ORDER INFORMATION -->
                                     <Panel
                                         headerText="Order Information"
