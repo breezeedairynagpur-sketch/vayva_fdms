@@ -72,3 +72,9 @@ jrgqtVoLZjJO
 
 
 npm install multer
+
+
+npm install razorpay
+
+
+4100 2800 0000 1007

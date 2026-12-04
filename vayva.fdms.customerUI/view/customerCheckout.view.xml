@@ -403,6 +403,7 @@
                                     icon="sap-icon://accept"
                                     type="Emphasized"
                                     width="100%"
+                                   
                                     press=".onSubmitOrder"
                                     class="checkoutPrimaryButton vayvaCheckout-primary-button vayvaCheckout-place-order"/>
 

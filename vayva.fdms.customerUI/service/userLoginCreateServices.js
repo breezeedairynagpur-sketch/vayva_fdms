@@ -1,5 +1,5 @@
-
-sap.ui.define([], function () {
+sap.ui.define(["vayvaFDMSCustomerUI/util/Util",
+    'sap/ui/core/BusyIndicator'], function (Util,BusyIndicator) {
     "use strict";
 
     const BASE_URL = "/api/auth";
@@ -17,6 +17,7 @@ sap.ui.define([], function () {
     };
 
     async function execute(api, params) {
+        
         const endpoint = ENDPOINTS[api];
 
         if (!endpoint) {
@@ -25,7 +26,7 @@ sap.ui.define([], function () {
                 message: "Invalid authentication API: " + api
             };
         }
-
+BusyIndicator.show()
         try {
             const response = await fetch(BASE_URL + endpoint, {
                 method: "POST",
@@ -37,6 +38,7 @@ sap.ui.define([], function () {
             });
 
             const result = await response.json();
+             BusyIndicator.hide()
 
             if (!response.ok) {
                 return {
@@ -49,6 +51,7 @@ sap.ui.define([], function () {
             return result;
 
         } catch (error) {
+             BusyIndicator.hide()
             console.error("Authentication API Error:", error);
 
             return {

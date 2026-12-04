@@ -197,6 +197,43 @@ const assignDeliveryPerson = async (req, res) => {
         });
     }
 };
+
+
+
+// =====================================================
+// RAZORPAY PAYMENT VERIFICATION
+// =====================================================
+
+const verifyRazorpayPayment = async (req, res) => {
+
+    try {
+
+        const result = await service.verifyRazorpayPayment(
+            req.body,
+    req.body?.user_id
+
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: "Razorpay payment verified successfully",
+            data: result
+        });
+
+    } catch (error) {
+
+        console.error(
+            "Razorpay payment verification error:",
+            error
+        );
+
+        return res.status(error.statusCode || 500).json({
+            success: false,
+            message: error.message ||
+                "Razorpay payment verification failed"
+        });
+    }
+};
 module.exports = {
     placeOrder,
     paymentSuccess,
@@ -207,5 +244,6 @@ module.exports = {
      // NEW MANAGER SERVICES
     updateOrderStatus,
     assignDeliveryPerson,
-    getAllOrders
+    getAllOrders,
+    verifyRazorpayPayment
 };

@@ -1,12 +1,13 @@
-
-sap.ui.define([], function () {
-    "use strict";
+sap.ui.define(["vayvaFDMSCustomerUI/util/Util",
+    'sap/ui/core/BusyIndicator'], function (Util,BusyIndicator) {
+    "use strict"; 
 
     var API_BASE_URL = window.location.origin;
 
     return {
 
         getProducts: async function () {
+            BusyIndicator.show()
             var response = await fetch(
                 API_BASE_URL + "/api/public/products",
                 {
@@ -19,6 +20,7 @@ sap.ui.define([], function () {
             );
 
             var result = await response.json();
+            BusyIndicator.hide()
 
             if (!response.ok || !result.success) {
                 throw new Error(

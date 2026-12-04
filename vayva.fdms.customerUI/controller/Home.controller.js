@@ -12,7 +12,8 @@ sap.ui.define([
 	"vayvaFDMSCustomerUI/service/PublicProductService",
 	"vayvaFDMSCustomerUI/util/Util",
 	"vayvaFDMSCustomerUI/util/PublicDetailsUtil",
-	"vayvaFDMSCustomerUI/model/formatter"
+	"vayvaFDMSCustomerUI/model/formatter",
+    'sap/ui/core/BusyIndicator'
 ], function (BaseController, Device,
 	Controller,
 	Fragment,
@@ -23,7 +24,7 @@ sap.ui.define([
 	PublicHomeService,
 	PublicProductService,
 	Util,
-	PublicDetailsUtil, formatter
+	PublicDetailsUtil, formatter,BusyIndicator
 ) {
 	"use strict";
 

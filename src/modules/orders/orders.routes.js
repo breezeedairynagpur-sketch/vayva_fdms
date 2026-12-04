@@ -28,4 +28,14 @@ router.put(
     controller.assignDeliveryPerson
 );
 
+
+// =====================================================
+// RAZORPAY PAYMENT
+// =====================================================
+
+router.post(
+    "/verifyPayment",
+    controller.verifyRazorpayPayment
+);
+
 module.exports = router;

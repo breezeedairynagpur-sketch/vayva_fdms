@@ -14,6 +14,281 @@ const generateOrderNumber = () => {
     return `ORD${Date.now().toString().slice(-5)}${crypto.randomBytes(1).toString("hex").toUpperCase()}`;
 };
 
+
+
+
+// Payment Start 
+const Razorpay = require("razorpay");
+
+const getRazorpay = () => {
+    if (
+        !process.env.RAZORPAY_KEY_ID ||
+        !process.env.RAZORPAY_KEY_SECRET
+    ) {
+        throwError("Razorpay API credentials are not configured", 500);
+    }
+
+    return new Razorpay({
+        key_id: process.env.RAZORPAY_KEY_ID,
+        key_secret: process.env.RAZORPAY_KEY_SECRET
+    });
+};
+
+const verifyRazorpayPayment = async (payload,customerId) => {
+
+    const {
+        order_id,
+        transaction_id,
+        razorpay_order_id,
+        razorpay_payment_id,
+        razorpay_signature
+    } = payload;
+
+    if (
+        !order_id ||
+        !transaction_id ||
+        !razorpay_order_id ||
+        !razorpay_payment_id ||
+        !razorpay_signature
+    ) {
+        throwError("All Razorpay payment details are required");
+    }
+
+    const secret = process.env.RAZORPAY_KEY_SECRET;
+
+    if (!secret) {
+        throwError("Razorpay secret is not configured", 500);
+    }
+
+    // STEP 1: VERIFY RAZORPAY SIGNATURE
+    if (!customerId) {
+    throwError("Customer ID is required", 401);
+}
+
+
+    const expectedSignature = crypto
+        .createHmac("sha256", secret)
+        .update(`${razorpay_order_id}|${razorpay_payment_id}`)
+        .digest("hex");
+
+    const providedBuffer = Buffer.from(razorpay_signature, "hex");
+    const expectedBuffer = Buffer.from(expectedSignature, "hex");
+
+    if (
+        providedBuffer.length !== expectedBuffer.length ||
+        !crypto.timingSafeEqual(providedBuffer, expectedBuffer)
+    ) {
+        throwError("Invalid Razorpay payment signature", 401);
+    }
+
+    // STEP 2: FETCH PAYMENT FROM RAZORPAY
+
+    const razorpay = getRazorpay();
+
+    const gatewayPayment = await razorpay.payments.fetch(
+        razorpay_payment_id
+    );
+
+    if (
+        gatewayPayment.order_id !== razorpay_order_id
+    ) {
+        throwError("Razorpay payment order mismatch", 400);
+    }
+
+    const connection = await pool.getConnection();
+
+    try {
+
+        await connection.beginTransaction();
+
+        // STEP 3: LOCK PAYMENT TRANSACTION
+
+        const [transactions] = await connection.execute(
+    `SELECT *
+     FROM payment_transactions
+     WHERE id = ?
+       AND order_id = ?
+     FOR UPDATE`,
+    [transaction_id, order_id]
+);
+
+if (!transactions.length) {
+    throwError("Payment transaction not found", 404);
+}
+
+const transaction = transactions[0];
+
+        if (transaction.gateway_order_id !== razorpay_order_id) {
+            throwError("Razorpay order ID does not match", 400);
+        }
+
+        // IDEMPOTENCY CHECK
+
+        if (transaction.transaction_status === "success") {
+
+            if (
+                transaction.gateway_payment_id === razorpay_payment_id
+            ) {
+                await connection.commit();
+
+                return {
+                    order_id,
+                    transaction_id,
+                    payment_status: "paid",
+                    message: "Payment already verified"
+                };
+            }
+
+            throwError("This transaction has already been completed");
+        }
+
+        if (transaction.transaction_status !== "initiated") {
+            throwError("This payment transaction cannot be completed");
+        }
+
+        // STEP 4: VERIFY PAYMENT AMOUNT AND STATUS
+
+        const expectedAmount = Math.round(
+            Number(transaction.amount) * 100
+        );
+
+        if (
+            Number(gatewayPayment.amount) !== expectedAmount ||
+            gatewayPayment.currency !== "INR"
+        ) {
+            throwError("Razorpay payment amount mismatch");
+        }
+
+        if (gatewayPayment.status !== "captured") {
+            throwError(
+                "Payment is not captured yet. Please try again later."
+            );
+        }
+
+        // STEP 5: LOCK ORDER
+
+        const [orders] = await connection.execute(
+    `SELECT *
+     FROM orders
+     WHERE id = ?
+       AND customer_id = ?
+     FOR UPDATE`,
+    [order_id, customerId]
+);
+
+if (!orders.length) {
+    throwError("Order not found or access denied", 404);
+}
+ 
+        const order = orders[0];
+
+        if (order.payment_status === "paid") {
+            throwError("Order is already paid");
+        }
+
+        if (order.order_status !== "payment_pending") {
+            throwError("Order is not awaiting online payment");
+        }
+
+        // STEP 6: UPDATE PAYMENT TRANSACTION
+
+        await connection.execute(
+            `UPDATE payment_transactions
+             SET gateway_payment_id = ?,
+                 gateway_signature = ?,
+                 gateway_response = ?,
+                 transaction_status = 'success',
+                 completed_at = NOW()
+             WHERE id = ?`,
+            [
+                razorpay_payment_id,
+                razorpay_signature,
+                JSON.stringify(gatewayPayment),
+                transaction_id
+            ]
+        );
+
+        // STEP 7: UPDATE ORDER
+
+        await connection.execute(
+            `UPDATE orders
+             SET order_status = 'order_placed',
+                 payment_status = 'paid',
+                 paid_amount = grand_total,
+                 payment_received_amount = grand_total,
+                 payment_due_amount = 0,
+                 cod_amount = 0,
+                 payment_completed_at = NOW(),
+                 payment_reference = ?,
+                 payment_collection_status = 'not_applicable'
+             WHERE id = ?`,
+            [razorpay_payment_id, order_id]
+        );
+
+        // STEP 8: INSERT ORDER HISTORY
+
+        await connection.execute(
+            `INSERT INTO order_status_history (
+                order_id,
+                old_status,
+                new_status,
+                changed_by_role,
+                reason
+             ) VALUES (?, ?, 'order_placed', 'system', ?)`,
+            [
+                order_id,
+                order.order_status,
+                "Razorpay payment successfully verified"
+            ]
+        );
+
+        await connection.commit();
+
+        return {
+            order_id,
+            transaction_id,
+            razorpay_payment_id,
+            order_status: "order_placed",
+            payment_status: "paid",
+            paid_amount: Number(transaction.amount)
+        };
+
+    } catch (error) {
+
+        await connection.rollback();
+        throw error;
+
+    } finally {
+
+        connection.release();
+    }
+};
+
+// Payment End
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // VALIDATE ADDRESS
 const validateAddress = (address) => {
     if (!address.contact_mobile || !address.address_line1) {
@@ -250,11 +525,7 @@ const expectedDeliveryDateSQL =String(expectedDeliveryDate.getDate()).padStart(2
     expectedDeliveryDate.getFullYear() +
     " 00:00:00";
 
-const expectedDeliveryDateSQLParam =
-    expectedDeliveryDate.getFullYear() + "-" +
-    String(expectedDeliveryDate.getMonth() + 1).padStart(2, "0") + "-" +
-    +String(expectedDeliveryDate.getDate()).padStart(2, "0") 
-    " 00:00:00";
+
 
         // =========================================
         // 5. FETCH AND LOCK PRODUCTS
@@ -691,32 +962,72 @@ const expectedDeliveryDateSQLParam =
         // 16. INSERT PAYMENT TRANSACTION
         // =========================================
 
-        const [transactionResult] = await connection.execute(
-            `INSERT INTO payment_transactions (
-                order_id,
-                attempt_number,
-                amount,
-                currency,
-                payment_method,
-                collection_type,
-                transaction_status,
-                settlement_status,
-                initiated_at
-            ) VALUES (?, 1, ?, 'INR', ?, NULL, ?, ?, NOW())`,
-            [
-                orderId,
-                grandTotal,
-                payment_type,
-                payment_type === "cod"
-                    ? "pending"
-                    : "initiated",
-                payment_type === "cod"
-                    ? "pending"
-                    : "not_applicable"
-            ]
-        );
+       const [transactionResult] = await connection.execute(
+    `INSERT INTO payment_transactions (
+        order_id,
+        attempt_number,
+        gateway_name,
+        amount,
+        currency,
+        payment_method,
+        collection_type,
+        transaction_status,
+        settlement_status,
+        initiated_at
+    ) VALUES (?, 1, ?, ?, 'INR', ?, ?, ?, ?, NOW())`,
+    [
+        orderId,
+        payment_type === "online" ? "razorpay" : null,
+        grandTotal,
+        payment_type,
+        payment_type === "online" ? "online_gateway" : null,
+        payment_type === "cod" ? "pending" : "initiated",
+        payment_type === "cod" ? "pending" : "not_applicable"
+    ]
+);
 
-        const transactionId = transactionResult.insertId;
+const transactionId = transactionResult.insertId;
+
+let razorpayOrder = null;
+
+// =========================================
+// CREATE RAZORPAY ORDER
+// =========================================
+
+if (payment_type === "online") {
+
+    const amountInPaise = Math.round(grandTotal * 100);
+
+    if (!Number.isSafeInteger(amountInPaise) || amountInPaise <= 0) {
+        throwError("Invalid Razorpay payment amount");
+    }
+
+    razorpayOrder = await getRazorpay().orders.create({
+        amount: amountInPaise,
+        currency: "INR",
+        receipt: String(orderNumber).slice(0, 40),
+
+        notes: {
+            order_id: String(orderId),
+            transaction_id: String(transactionId),
+            order_number: String(orderNumber)
+        }
+    });
+
+    await connection.execute(
+        `UPDATE payment_transactions
+         SET gateway_order_id = ?,
+             gateway_response = ?
+         WHERE id = ? AND order_id = ?`,
+        [
+            razorpayOrder.id,
+            JSON.stringify(razorpayOrder),
+            transactionId,
+            orderId
+        ]
+    );
+}
+ 
 
         // =========================================
         // 17. COMMIT
@@ -781,7 +1092,19 @@ delivery_location: {
                 payment_due_amount: grandTotal,
 
                 payment_transaction_id: transactionId,
-                payment_url: paymentUrl,
+                payment_url2: paymentUrl,
+                payment_transaction_id: transactionId,
+
+payment_url: null,
+
+razorpay: razorpayOrder
+    ? {
+        key: process.env.RAZORPAY_KEY_ID,
+        razorpay_order_id: razorpayOrder.id,
+        amount: razorpayOrder.amount,
+        currency: razorpayOrder.currency
+    }
+    : null,
 
                 items: orderItems,
                 address: deliveryAddress
@@ -2836,5 +3159,8 @@ module.exports = {
      // NEW
     updateOrderStatus,
     assignDeliveryPerson,
-    getAllOrders
+    getAllOrders,
+
+
+    verifyRazorpayPayment
 };
