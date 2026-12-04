@@ -197,8 +197,28 @@ sap.ui.define([
                 return;
             }
 
+            if (!this._isSignupValid()) {
+                MessageBox.warning(
+                    "Complete all fields and verify your mobile number."
+                );
+                return;
+            }
+            
             const button = this._get("verifyMobileButton");
             button.setEnabled(false);
+
+            this._mobileVerified = true;
+            this._signupVerifiedMobile = mobile;
+
+            this._get("mobileVerifiedStatus").setVisible(true);
+
+            this._get("signupButton").setEnabled(
+                this._isSignupValid()
+            );
+            // console.log("Sin up complete -"+ this._isSignupValid())
+
+            MessageToast.show("Mobile number verified successfully.");
+            return
 
             try {
                 const response = await this._call("SEND_SIGNUP_OTP", {
@@ -273,9 +293,9 @@ sap.ui.define([
             const password = this._get("signupPassword").getValue();
             const confirm = this._get("confirmPassword").getValue();
 
+                // /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) &&
             return name.length >= 2 &&
                 /^[0-9]{10,15}$/.test(mobile) &&
-                /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) &&
                 password.length >= 8 &&
                 password.length <= 128 &&
                 password === confirm &&

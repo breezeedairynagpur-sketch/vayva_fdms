@@ -314,7 +314,8 @@
 
                                 <Input
                                     id="signupMobile"
-                                    width="100%"
+                                    width="100%" 
+                                maxLength="10"
                                     type="Tel"
                                     placeholder="Enter mobile number"
                                     liveChange="onMobileChange"
@@ -371,7 +372,7 @@
 
                             <Label
                                 text="Email Address"
-                                required="true"
+                                
                                 class="vayvaLoginLabel vayvaLoginLabelGap"/>
 
                             <Input
