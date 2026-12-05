@@ -407,14 +407,15 @@ const placeOrder = async (payload) => {
         // =========================================
 
         const [OrderedUserDetailRows] = await connection.execute(
-            `SELECT * FROM users
-             WHERE id IN (${customerId})
-               AND status ='active'`,
-            customerId
+            `SELECT *
+            FROM users
+            WHERE id = ?
+            AND status = 'active'`,
+            [customerId]
         );
 
         if (!OrderedUserDetailRows.length) {
-            throwError("User Details not found.", 500);
+            throwError("User Details not found.", 404);
         }
 
         const OrderedUserDetail = OrderedUserDetailRows[0];
