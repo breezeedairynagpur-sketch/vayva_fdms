@@ -47,7 +47,7 @@
                         <!-- CATEGORY -->
                         <core:Title text="Category Information"/>
 
-                        <Label text="Category Name" required="true"/>
+                        <Label text="Category Name" class="vayvaAdminDisplayProductTextLabelHighlight" required="true"/>
                         <Input value="{form>/category_name}"/>
 
                         <Label text="Category Slug" required="true"/>
@@ -59,7 +59,7 @@
                         <!-- BASIC PRODUCT -->
                         <core:Title text="Basic Product Information"/>
 
-                        <Label text="Product Name" required="true"/>
+                        <Label text="Product Name" class="vayvaAdminDisplayProductTextLabelHighlight" required="true"/>
                         <Input value="{form>/product_name}"/>
 
                         <Label text="Product Code" required="true"/>
@@ -154,7 +154,7 @@
                         <!-- DESCRIPTIONS -->
                         <core:Title text="Product Descriptions"/>
 
-                        <Label text="Short Description"/>
+                        <Label text="Short Description" class="vayvaAdminDisplayProductTextLabelHighlight"/>
                         <TextArea
                             value="{form>/short_description}"
                             rows="2"
@@ -192,43 +192,114 @@
                     </form:SimpleForm>
 
                     <!-- IMAGE UPLOAD -->
-                    <VBox class="vayvaProductUploadSection">
+                    <!-- ================================================= -->
+<!-- PRODUCT IMAGE MANAGEMENT                         -->
+<!-- ================================================= -->
 
-                        <HBox
-                            alignItems="Center"
-                            class="vayvaProductUploadHeading">
+<VBox class="vayvaProductUploadSection">
 
-                            <core:Icon
-                                src="sap-icon://picture"
-                                size="1.2rem"/>
+    <HBox
+        alignItems="Center"
+        class="vayvaProductUploadHeading">
 
-                            <Title
-                                text="Product Images"
-                                level="H4"/>
+        <core:Icon
+            src="sap-icon://picture"
+            size="1.2rem"/>
 
-                        </HBox>
+        <Title
+            text="Product Images"
+            level="H4"/>
 
-                        <Text
-                            text="Upload product images in JPG, JPEG, PNG or WEBP format. Maximum 5 MB per image."
-                            wrapping="true"
-                            class="vayvaProductUploadHint"/>
+    </HBox>
 
-                        <unified:FileUploader
-                            id="productImageUploader"
-                            multiple="true"
-                            maximumFileSize="5"
-                            fileType="jpg,jpeg,png,webp"
-                            change=".onImageSelection"
-                            placeholder="Select product images"
-                            buttonText="Browse Images"
-                            class="vayvaProductUploader"/>
+    <Text
+        text="Manage existing product images and upload additional images."
+        wrapping="true"
+        class="vayvaProductUploadHint"/>
 
-                        <Text
-                            text="{products>/selectedImagesText}"
-                            wrapping="true"
-                            class="vayvaProductSelectedImages"/>
+    <!-- EXISTING IMAGES -->
 
-                    </VBox>
+    <Title
+        text="Existing Images"
+        level="H5"
+        class="sapUiSmallMarginTop"/>
+
+    <Text
+        text="Select an image as primary or remove unwanted images."
+        wrapping="true"/>
+
+    <FlexBox
+        wrap="Wrap"
+        alignItems="Start"
+        items="{products>/existingImages}"
+        class="vayvaProductExistingImages">
+
+        <VBox
+            width="145px"
+            class="vayvaProductImageCard"
+            alignItems="Center">
+
+            <Image
+                src="{= '/' + ${products>image_path} }"
+                width="125px"
+                height="110px"
+                densityAware="false"
+                decorative="false"
+                alt="{products>image_alt}"
+                class="vayvaProductExistingImage"/>
+
+            <ObjectStatus
+                text="Primary Image"
+                state="Success"
+                visible="{= ${products>is_primary} === 1 || ${products>is_primary} === true }"/>
+
+            <Button
+                text="Set Primary"
+                icon="sap-icon://favorite"
+                type="Transparent"
+                visible="{= ${products>is_primary} !== 1 &amp;&amp; ${products>is_primary} !== true }"
+                press=".onSetPrimaryProductImage"/>
+
+            <Button
+                text="Remove"
+                icon="sap-icon://delete"
+                type="Reject"
+                press=".onRemoveProductImage"/>
+
+        </VBox>
+
+    </FlexBox>
+
+    <!-- NO EXISTING IMAGES -->
+
+    <Text
+        text="No product images available."
+        visible="{= !${products>/existingImages}.length }"
+        class="sapUiSmallMarginTop"/>
+
+    <!-- ADD NEW IMAGES -->
+
+    <Title
+        text="Add New Images"
+        level="H5"
+        class="sapUiMediumMarginTop"/>
+
+    <unified:FileUploader
+        id="productImageUploader"
+        multiple="true"
+        maximumFileSize="5"
+        fileType="jpg,jpeg,png,webp"
+        change=".onImageSelection"
+        placeholder="Select product images"
+        buttonText="Browse Images"
+        class="vayvaProductUploader"/>
+
+    <Text
+        text="{products>/selectedImagesText}"
+        wrapping="true"
+        class="vayvaProductSelectedImages"/>
+
+</VBox>
 
                 </VBox>
             </ScrollContainer>

@@ -471,3 +471,78 @@
     text-decoration: line-through !important;
     font-weight: 500 !important;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+/* =====================================================
+   MOBILE CART - FIXED HEADER & FOOTER
+===================================================== */
+
+@media (max-width: 600px) {
+
+    /* Main dialog */
+    .vayvaCartDialog.sapMDialog {
+        height: 85dvh !important;
+        max-height: 85dvh !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+    }
+
+    /* Dialog section */
+    .vayvaCartDialog .sapMDialogSection {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        height: 0 !important;
+        overflow: hidden !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    /* Header remains fixed */
+    .vayvaCartDialog .sapMDialogTitleGroup,
+    .vayvaCartDialog .sapMDialogHeader {
+        flex: 0 0 auto !important;
+    }
+
+    .vayvaCartDialog .vayvaCart-headerBar {
+        flex-shrink: 0 !important;
+    }
+
+    /* Scrollable content */
+    .vayvaCartDialog .sapMDialogScrollCont {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        height: 100% !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    .vayvaCartDialog .vayvaCart-content {
+        min-height: min-content !important;
+        padding: 12px !important;
+    }
+
+    /* Footer stays visible */
+    .vayvaCartDialog .sapMDialogFooter {
+        flex: 0 0 auto !important;
+        position: relative !important;
+        z-index: 5 !important;
+        background: #FAFBFD !important;
+        border-top: 1px solid var(--vc-border) !important;
+    }
+
+    .vayvaCartDialog .sapMDialogFooter .sapMBar {
+        min-height: 54px !important;
+    }
+}

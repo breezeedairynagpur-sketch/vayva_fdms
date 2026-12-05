@@ -2558,9 +2558,48 @@
 
 
 
+/* =========================================================
+   VAYVA TECHNOLOGIES - CLICKABLE BRAND LINK
+========================================================= */
 
+.breezeeVayvaTitleLink.sapMLnk {
+    margin: 0 !important;
+    font-family: inherit !important;
+    font-size: 15px !important;
+    font-style: italic !important;
+    font-weight: 950 !important;
+    letter-spacing: 1.4px !important;
+    text-transform: uppercase;
+    text-decoration: none !important;
 
- 
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #9fffae,
+        #bdffb9,
+        #9fffae,
+        #ffffff
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent !important;
+
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.breezeeVayvaTitleLink.sapMLnk:hover {
+    opacity: 0.8;
+    text-decoration: none !important;
+}
+
+.breezeeVayvaTitleLink.sapMLnk:focus {
+    outline: none !important;
+}
+
+  
 
 .breezeeVayvaOverline {
     justify-content: center;
@@ -3063,3 +3102,325 @@
         min-height: 165px !important;
     }
 }
+
+
+
+
+
+/* =====================================================
+   BREEZEE DAIRY FOODS
+   PREMIUM HOMEPAGE PRODUCT SECTION
+===================================================== */
+
+.vayvaProducts-section {
+    width: 100%;
+    padding: 55px 5%;
+    box-sizing: border-box;
+    background: #fff;
+}
+
+/* HEADER */
+
+.vayvaProducts-header {
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.vayvaProducts-overline {
+    color: #d69a19;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 7px;
+}
+
+.vayvaProducts-title {
+    color: #103b70 !important;
+    font-size: 29px !important;
+    font-weight: 800 !important;
+    margin: 0 !important;
+}
+
+.vayvaProducts-subtitle {
+    color: #788495;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.vayvaProducts-viewAll {
+    color: #103b70 !important;
+    font-weight: 700;
+}
+
+/* PRODUCT GRID */
+
+.vayvaProducts-grid {
+    width: 100%;
+    gap: 20px;
+}
+
+/* PRODUCT CARD */
+
+.vayvaProduct-card {
+    width: calc(25% - 15px) !important;
+    min-width: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #edf0f4;
+    border-radius: 13px;
+    box-shadow: 0 5px 20px rgba(16, 59, 112, 0.06);
+    transition: transform .25s ease, box-shadow .25s ease;
+    box-sizing: border-box;
+}
+
+.vayvaProduct-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(16, 59, 112, 0.13);
+}
+
+/* IMAGE AREA */
+
+.vayvaProduct-imageContainer {
+    width: 100%;
+    height: 205px;
+    padding: 12px;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.vayvaProduct-image {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center;
+}
+
+/* DETAILS */
+
+.vayvaProduct-details {
+    padding: 15px;
+    gap: 7px;
+    box-sizing: border-box;
+}
+
+.vayvaProduct-category {
+    color: #d49a24;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.vayvaProduct-name {
+    color: #103b70 !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    margin: 0 !important;
+}
+
+.vayvaProduct-description {
+    color: #7b8491;
+    font-size: 12px;
+    line-height: 1.5;
+    min-height: 30px;
+}
+
+.vayvaProduct-priceRow {
+    gap: 9px;
+    margin-top: 5px;
+}
+
+.vayvaProduct-price .sapMObjectNumberText,
+.vayvaProduct-price .sapMObjectNumberUnit {
+    color: #103b70 !important;
+    font-size: 18px !important;
+    font-weight: 800 !important;
+}
+
+.vayvaProduct-mrp {
+    color: #9aa2ad;
+    font-size: 12px;
+    text-decoration: line-through;
+}
+
+.vayvaProduct-unit {
+    color: #87909d;
+    font-size: 11px;
+}
+
+/* ADD TO CART */
+
+.vayvaProduct-addButton {
+    margin-top: 9px;
+}
+
+.vayvaProduct-addButton .sapMBtnInner {
+    height: 39px !important;
+    border-radius: 7px !important;
+    background: #103b70 !important;
+    border-color: #103b70 !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+}
+
+.vayvaProduct-addButton .sapMBtnIcon {
+    color: #fff !important;
+}
+
+/* LAPTOP */
+
+@media (max-width: 1200px) {
+    .vayvaProduct-card {
+        width: calc(33.333% - 14px) !important;
+    }
+
+    .vayvaProduct-imageContainer {
+        height: 180px;
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+    .vayvaProducts-section {
+        padding: 35px 4%;
+    }
+
+    .vayvaProduct-card {
+        width: calc(50% - 10px) !important;
+    }
+
+    .vayvaProduct-imageContainer {
+        height: 165px;
+    }
+
+    .vayvaProducts-title {
+        font-size: 23px !important;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    .vayvaProducts-section {
+        padding: 28px 12px;
+    }
+
+    .vayvaProducts-header {
+        align-items: flex-start;
+    }
+
+    .vayvaProducts-title {
+        font-size: 20px !important;
+    }
+
+    .vayvaProducts-subtitle {
+        font-size: 11px;
+    }
+
+    .vayvaProducts-viewAll .sapMBtnInner {
+        font-size: 11px;
+        padding: 0 5px;
+    }
+
+    .vayvaProducts-grid {
+        gap: 10px;
+    }
+
+    .vayvaProduct-card {
+        width: calc(50% - 5px) !important;
+        border-radius: 9px;
+    }
+
+    .vayvaProduct-imageContainer {
+        height: 140px;
+        padding: 8px;
+    }
+
+    .vayvaProduct-details {
+        padding: 10px;
+        gap: 5px;
+    }
+
+    .vayvaProduct-name {
+        font-size: 13px !important;
+    }
+
+    .vayvaProduct-price .sapMObjectNumberText,
+    .vayvaProduct-price .sapMObjectNumberUnit {
+        font-size: 15px !important;
+    }
+
+    .vayvaProduct-addButton .sapMBtnInner {
+        height: 35px !important;
+        font-size: 11px !important;
+    }
+}
+
+
+
+
+/* =========================================
+   PRODUCT IMAGE GALLERY
+========================================= */
+
+.vayvaProduct-imageContainer {
+    width: 100%;
+    height: 205px;
+    position: relative;
+    overflow: hidden;
+    padding: 10px;
+    background: #f8fafc;
+    box-sizing: border-box;
+}
+
+.vayvaProduct-imageCarousel {
+    width: 100%;
+    height: 100%;
+}
+
+.vayvaProduct-imagePage {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.vayvaProduct-image {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center;
+}
+
+/* Carousel indicators */
+
+.vayvaProduct-imageCarousel .sapMCrslControls {
+    height: 20px;
+}
+
+.vayvaProduct-imageCarousel .sapMCrslControlsBottom {
+    background: transparent;
+}
+
+@media (max-width: 1200px) {
+    .vayvaProduct-imageContainer {
+        height: 180px;
+    }
+}
+
+@media (max-width: 768px) {
+    .vayvaProduct-imageContainer {
+        height: 165px;
+    }
+}
+
+@media (max-width: 480px) {
+    .vayvaProduct-imageContainer {
+        height: 140px;
+        padding: 7px;
+    }
+}
+

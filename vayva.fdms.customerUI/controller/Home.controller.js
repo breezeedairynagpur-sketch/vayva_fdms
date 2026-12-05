@@ -450,82 +450,7 @@ _removeBatchAutoFocus: function () {
 				view.byId("productLoading").setVisible(false);
 			}
 		},
-		_loadProductsBK: async function () {
-			var view = this.getView();
-
-			view.byId("productLoading").setVisible(true);
-			view.byId("productError").setVisible(false);
-			view.byId("emptyProducts").setVisible(false);
-
-			try {
-				var data = await PublicProductService.getProducts();
-
-				var products = (data.products || []).map(function (product) {
-
-					var sellingPrice = Number(product.selling_price || 0);
-					var mrp = Number(product.mrp || sellingPrice);
-
-					var discount = mrp > sellingPrice
-						? Math.round((mrp - sellingPrice) / mrp * 100)
-						: 0;
-
-					var cartItem = this._cart.find(function (item) {
-						return Number(item.product_id) === Number(product.id);
-					});
-
-					var image = product.primary_image ||
-						(product.images && product.images.length
-							? product.images[0].image_path
-							: "");
-
-					return Object.assign({}, product, {
-
-						imageUrl: PublicProductService.getImageUrl(image),
-
-						selling_price: sellingPrice,
-						mrp: mrp,
-
-						selling_priceText: this._currency(sellingPrice),
-						mrpText: this._currency(mrp),
-
-						hasDiscount: discount > 0,
-						discountText: discount > 0
-							? discount + "% OFF"
-							: "",
-
-						is_offer: Util.settingEnabled(product.is_offer),
-						is_featured: Util.settingEnabled(product.is_featured),
-
-						cartQuantity: cartItem ? cartItem.quantity : 0
-
-					});
-
-				}.bind(this));
-
-				view.getModel("products").setProperty(
-					"/products",
-					products
-				);
-
-				view.byId("productCount").setText(
-					products.length + " Products Available"
-				);
-
-				view.byId("emptyProducts").setVisible(
-					products.length === 0
-				);
-
-			} catch (error) {
-				view.byId("productError").setText(
-					error.message || "Failed to load products."
-				);
-
-				view.byId("productError").setVisible(true);
-
-			} finally {
-				view.byId("productLoading").setVisible(false);
-			}
-		},
+		 
 
 		// ====================================
 		// CART STORAGE
@@ -541,20 +466,22 @@ _removeBatchAutoFocus: function () {
 		},
 
 		_updateCheckoutModelCart: function () {
+			 var oHomeModel = this.getView().getModel("home");
 
-			var oProductsModel = this.getView().getModel("products");
+    if (!oHomeModel) {
+        return;
+    } 
+
+			var aProducts = oHomeModel.getProperty("/products") || [];
 			var oCheckoutModel = this.getView().getModel("checkoutModelCart");
 
-			if (!oProductsModel) {
-				return;
-			}
+			 
 
 			if (!oCheckoutModel) {
 				oCheckoutModel = new JSONModel([]);
 				this.getView().setModel(oCheckoutModel, "checkoutModelCart");
 			}
 
-			var aProducts = oProductsModel.getData()?.products;
 			var aCheckoutCart = [];
 
 			this._cart.forEach(function (oCartItem) {
@@ -577,122 +504,8 @@ _removeBatchAutoFocus: function () {
 			oCheckoutModel.refresh(true);
 		},
 
-		_saveCart: function () {
-			try {
-				localStorage.setItem(
-					CART_STORAGE_KEY,
-					JSON.stringify(this._cart)
-				);
-				this._updateCheckoutModelCart();
-			} catch (e) {
-				// Storage unavailable: cart still works in memory.
-			}
-
-			this._refreshCartModel();
-			this._refreshProductQuantities();
-		},
-
-		// ====================================
-		// ADD PRODUCT
-		// ====================================
-		_addProductToCart: function (event) {
-
-			this.onAddProductItems(event);
-			return
-		},
-
-
-		onAddProductItems: function (event) {
-			var context = event.getSource().getBindingContext("products");
-			var product = context.getObject();
-
-			this._addToCart(product);
-
-			MessageToast.show(product.product_name + " added to cart");
-		},
-
-		onIncreaseProduct: function (event) {
-			var product = event.getSource()
-				.getBindingContext("products")
-				.getObject();
-
-			this._addToCart(product);
-		},
-
-		_addToCart: function (product) {
-			var existing = this._cart.find(function (item) {
-				return Number(item.product_id) === Number(product.id);
-			});
-
-			if (existing) {
-				existing.quantity += 1;
-			} else {
-				this._cart.push({
-					product_id: product.id,
-					product_name: product.product_name,
-					product_code: product.product_code,
-					price: Number(product.selling_price),
-					mrp: Number(product.mrp || product.selling_price),
-					quantity: 1,
-					imageUrl: product.imageUrl
-				});
-			}
-
-			this._saveCart();
-		},
-
-
-		// ====================================
-		// DECREASE FROM PRODUCT CARD
-		// ====================================
-		onDecreaseProduct: function (event) {
-			var product = event.getSource()
-				.getBindingContext("products")
-				.getObject();
-
-			this._decreaseCart(product.id);
-		},
-
-		_decreaseCart: function (productId) {
-			var item = this._cart.find(function (cartItem) {
-				return Number(cartItem.product_id) === Number(productId);
-			});
-
-			if (!item) {
-				return;
-			}
-
-			item.quantity -= 1;
-
-			if (item.quantity <= 0) {
-				this._cart = this._cart.filter(function (cartItem) {
-					return Number(cartItem.product_id) !== Number(productId);
-				});
-			}
-
-			this._saveCart();
-		},
-
-		// ====================================
-		// REFRESH PRODUCT QUANTITIES
-		// ====================================
-		_refreshProductQuantities: function () {
-			var productsModel = this.getView().getModel("products");
-			var products = productsModel.getProperty("/products") || [];
-
-			products.forEach(function (product) {
-				var cartItem = this._cart.find(function (item) {
-					return Number(item.product_id) === Number(product.id);
-				});
-
-				product.cartQuantity = cartItem
-					? cartItem.quantity
-					: 0;
-			}, this);
-
-			productsModel.refresh(true);
-		},
-
+		 
+ 
 		// ====================================
 		// CART MODEL
 		// ====================================
@@ -742,46 +555,7 @@ _removeBatchAutoFocus: function () {
 				this._cartDialog.close();
 			}
 		},
-
-		// ====================================
-		// CART ITEM CONTROLS
-		// ====================================
-		onCartIncrease: function (event) {
-			var item = event.getSource()
-				.getBindingContext("cart")
-				.getObject();
-
-			var product = this._cart.find(function (cartItem) {
-				return Number(cartItem.product_id) === Number(item.product_id);
-			});
-
-			if (product) {
-				product.quantity += 1;
-				this._saveCart();
-			}
-		},
-
-		onCartDecrease: function (event) {
-			var item = event.getSource()
-				.getBindingContext("cart")
-				.getObject();
-
-			this._decreaseCart(item.product_id);
-		},
-
-		onCartRemove: function (event) {
-			var item = event.getSource()
-				.getBindingContext("cart")
-				.getObject();
-
-			this._cart = this._cart.filter(function (cartItem) {
-				return Number(cartItem.product_id) !== Number(item.product_id);
-			});
-
-			this._saveCart();
-
-			MessageToast.show("Product removed");
-		},
+  
 
 		// ====================================
 		// CHECKOUT
@@ -1012,25 +786,7 @@ _removeBatchAutoFocus: function () {
 
 
 
-		// new logic
-		onAddProduct: function (oEvent) {
-
-			var oProduct = oEvent.getSource()
-				.getBindingContext("products")
-				.getObject();
-
-			// Store the product for later addition after pincode verification
-			this._pendingCartProduct = oProduct;
-
-			// Reuse already verified pincode
-			if (this._verifiedPincode) {
-				this._addProductToCart(oEvent);
-				return;
-			}
-
-			// No verified pincode, ask customer to verify
-			this._openPincodeDialog();
-		},
+		 
 
 		_openPincodeDialog: async function () {
 
@@ -1154,6 +910,11 @@ _removeBatchAutoFocus: function () {
 			sap.m.MessageToast.show(
 				"Delivery available in " + (oPincode.area_name || sPincode)
 			);
+
+			if( this._pendingCartProduct){
+				this._addHomeProductToCarts( this._pendingCartProduct)
+				this._pendingCartProduct = null;
+			}
 			// this.byId("idDeliveryPincodeCheckmapColor").setColor("#008000")
 
 			setTimeout(() => {
@@ -2422,7 +2183,226 @@ onOpenManufacturingPDF: function () {
         "noopener"
     );
 
-}
+},
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+// ============================================
+// NEW HOMEPAGE PRODUCT CART FUNCTIONS
+// MODEL: home
+// ============================================
+
+
+// ADD TO CART BUTTON
+onHomeAddProduct: function (oEvent) {
+
+    var oContext = oEvent.getSource()
+        .getBindingContext("home");
+
+    if (!oContext) {
+        MessageToast.show("Product not available");
+        return;
+    }
+	
+    var oProduct = oContext.getObject();
+
+    // Save product for pincode verification
+    this._pendingCartProduct = oProduct;
+
+ // Ask for delivery pincode
+    // Already verified
+    if (!this._verifiedPincode) {
+    	this._openPincodeDialog();
+		return;
+	}
+
+
+
+        this._addHomeProductToCarts(oProduct);
+
+        this._pendingCartProduct = null;
+
+        MessageToast.show(
+            oProduct.product_name + " added to cart"
+        );
+
+     
+    
+
+   
+},
+
+
+// INCREASE QUANTITY BUTTON
+onIncreaseHomeProduct: function (oEvent) {
+
+    var oContext = oEvent.getSource()
+        .getBindingContext("home");
+
+    if (!oContext) {
+        return;
+    }
+
+    var oProduct = oContext.getObject();
+
+    this._addHomeProductToCarts(oProduct);
+},
+
+
+// DECREASE QUANTITY BUTTON
+onDecreaseHomeProduct: function (oEvent) {
+
+    var oContext = oEvent.getSource()
+        .getBindingContext("home");
+
+    if (!oContext) {
+        return;
+    }
+
+    var oProduct = oContext.getObject();
+
+    this._decreaseHomeProductQuantity(oProduct.id);
+},
+
+
+// ============================================
+// ADD PRODUCT TO CART
+// ============================================
+
+_addHomeProductToCarts: function (oProduct) {
+
+    if (!oProduct || !oProduct.id) {
+        return;
+    }
+
+    var oExisting = this._cart.find(function (oItem) {
+        return Number(oItem.product_id) === Number(oProduct.id);
+    });
+
+    if (oExisting) {
+
+        oExisting.quantity += 1;
+
+    } else {
+
+        this._cart.push({
+            product_id: oProduct.id,
+            product_name: oProduct.product_name,
+            product_code: oProduct.product_code,
+            price: Number(oProduct.selling_price || 0),
+            mrp: Number(oProduct.mrp || oProduct.selling_price || 0),
+            quantity: 1,
+            imageUrl: oProduct.imageUrl || ""
+        });
+
+    }
+
+    this._saveHomeCarts();
+},
+
+
+// ============================================
+// DECREASE PRODUCT QUANTITY
+// ============================================
+
+_decreaseHomeProductQuantity: function (iProductId) {
+
+    var oExisting = this._cart.find(function (oItem) {
+        return Number(oItem.product_id) === Number(iProductId);
+    });
+
+    if (!oExisting) {
+        return;
+    }
+
+    oExisting.quantity -= 1;
+
+    if (oExisting.quantity <= 0) {
+
+        this._cart = this._cart.filter(function (oItem) {
+            return Number(oItem.product_id) !== Number(iProductId);
+        });
+
+    }
+
+    this._saveHomeCarts();
+},
+
+
+// ============================================
+// SAVE CART AND REFRESH ALL MODELS
+// ============================================
+
+_saveHomeCarts: function () {
+
+    try {
+
+        localStorage.setItem(
+            CART_STORAGE_KEY,
+            JSON.stringify(this._cart)
+        );
+
+    } catch (error) {
+
+        console.warn("Unable to save cart:", error);
+
+    }
+
+    this._refreshHomeProductQuantities();
+
+    this._refreshCartModel();
+
+    this._updateCheckoutModelCart();
+},
+
+
+// ============================================
+// REFRESH NEW HOME PRODUCT GRID
+// ============================================
+
+_refreshHomeProductQuantities: function () {
+
+    var oHomeModel = this.getView().getModel("home");
+
+    if (!oHomeModel) {
+        return;
+    }
+
+    var aProducts = oHomeModel.getProperty("/products") || [];
+
+    aProducts.forEach(function (oProduct) {
+
+        var oCartItem = this._cart.find(function (oItem) {
+
+            return Number(oItem.product_id) === Number(oProduct.id);
+
+        });
+
+        oProduct.cartQuantity = oCartItem
+            ? Number(oCartItem.quantity)
+            : 0;
+
+    }, this);
+
+    oHomeModel.setProperty("/products", aProducts);
+
+    oHomeModel.refresh(true);
+},
+
+
 
  
 

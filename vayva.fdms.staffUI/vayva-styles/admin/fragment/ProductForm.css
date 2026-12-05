@@ -228,3 +228,27 @@
     }
 
 }
+
+
+.vayvaAdminDisplayProductTextLabelHighlight  span{
+    color: #ff0000 !important;
+    font-weight: 600 !important;
+}
+.vayvaProductExistingImages {
+    gap: 14px;
+    margin-top: 12px;
+}
+
+.vayvaProductImageCard {
+    padding: 10px;
+    border: 1px solid #dce5ed;
+    border-radius: 10px;
+    background: #ffffff;
+    gap: 6px;
+}
+
+.vayvaProductExistingImage {
+    object-fit: contain;
+    border-radius: 7px;
+    background: #f5f7fa;
+}

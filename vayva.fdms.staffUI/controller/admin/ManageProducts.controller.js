@@ -185,6 +185,7 @@ sap.ui.define([
 
         _loadProducts: async function () {
             var model = this.getView().getModel("products");
+                model.setProperty("/items", []);
 
             var searchField = this.byId("productsSearch");
             var search = searchField ? searchField.getValue() : "";
@@ -355,6 +356,12 @@ sap.ui.define([
         // =====================================================
 
         onCreateProduct: async function () {
+         
+
+this.getView()
+    .getModel("products")
+    .setProperty("/existingImages", []);
+
             this._selectedProductId = null;
             this._selectedImages = [];
 
@@ -409,49 +416,215 @@ sap.ui.define([
         // EDIT
         // =====================================================
 
-        onEditProduct: async function (event) {
-            var context = event.getSource()
-                .getBindingContext("products");
+      onEditProduct: async function (event) {
+    var context = event.getSource()
+        .getBindingContext("products");
 
-            var row = context.getObject();
+    var row = context.getObject();
 
-            this._selectedProductId = row.id;
-            this._selectedImages = [];
+    this._selectedProductId = row.id;
+    this._selectedImages = [];
 
-            try {
-                BusyIndicator.show()
-                var result = await this._apiRequest(
-                    this.API_URL + "/" + row.id
-                );
-                BusyIndicator.hide()
-                var product = result.data;
+    try {
+        BusyIndicator.show();
 
-                if (!product) {
-                    throw new Error("Product not found");
+        var result = await this._apiRequest(
+            this.API_URL + "/" + row.id
+        );
+
+        var product = result.data;
+
+        if (!product) {
+            throw new Error("Product not found");
+        }
+
+        this._normalizeProduct(product);
+
+        // Existing product images
+        var existingImages = Array.isArray(product.images)
+            ? product.images
+            : [];
+
+        // Form data
+        this.getView()
+            .getModel("form")
+            .setData(product);
+
+        // Dialog model
+        var model = this.getView().getModel("products");
+
+        model.setProperty(
+            "/existingImages",
+            existingImages
+        );
+
+        model.setProperty(
+            "/dialogTitle",
+            "Edit Product"
+        );
+
+        model.setProperty(
+            "/selectedImagesText",
+            "No new images selected"
+        );
+
+        var dialog = await this._openFragment("ProductForm");
+
+        BusyIndicator.hide();
+        dialog.open();
+
+    } catch (error) {
+        BusyIndicator.hide();
+
+        MessageBox.error(
+            "Unable to load product: " + error.message
+        );
+    }
+},
+// =====================================================
+// REMOVE EXISTING PRODUCT IMAGE
+// =====================================================
+
+onRemoveProductImage: function (event) {
+
+    var context = event.getSource()
+        .getBindingContext("products");
+
+    var image = context.getObject();
+
+    var productId = this._selectedProductId;
+
+    MessageBox.confirm(
+        "Are you sure you want to remove this product image?",
+        {
+            title: "Remove Product Image",
+
+            actions: [
+                MessageBox.Action.DELETE,
+                MessageBox.Action.CANCEL
+            ],
+
+            emphasizedAction: MessageBox.Action.DELETE,
+
+            onClose: async function (action) {
+
+                if (action !== MessageBox.Action.DELETE) {
+                    return;
                 }
 
-                this._normalizeProduct(product);
+                try {
+                    BusyIndicator.show();
 
-                this.getView().getModel("form").setData(product);
+                    await this._apiRequest(
+                        this.API_URL + "/" +
+                        productId +
+                        "/images/" +
+                        image.id,
+                        {
+                            method: "DELETE"
+                        }
+                    );
 
-                var model = this.getView().getModel("products");
+                    // Reload product images
+                    var result = await this._apiRequest(
+                        this.API_URL + "/" + productId
+                    );
 
-                model.setProperty("/dialogTitle", "Edit Product");
-                model.setProperty(
-                    "/selectedImagesText",
-                    "No new images selected"
-                );
+                    var images = result.data.images || [];
 
-                var dialog = await this._openFragment("ProductForm");
+                    // Ensure a primary image exists
+                    if (
+                        images.length &&
+                        !images.some(function (item) {
+                            return Number(item.is_primary) === 1;
+                        })
+                    ) {
+                        await this._apiRequest(
+                            this.API_URL + "/" +
+                            productId +
+                            "/images/" +
+                            images[0].id +
+                            "/primary",
+                            {
+                                method: "PATCH"
+                            }
+                        );
 
-                dialog.open();
+                        images[0].is_primary = 1;
+                    }
 
-            } catch (error) {
-                MessageBox.error(
-                    "Unable to load product: " + error.message
-                );
+                    this.getView()
+                        .getModel("products")
+                        .setProperty("/existingImages", images);
+
+                    MessageToast.show(
+                        "Product image removed successfully"
+                    );
+
+                } catch (error) {
+
+                    MessageBox.error(
+                        "Unable to remove image: " + error.message
+                    );
+
+                } finally {
+                    BusyIndicator.hide();
+                }
+
+            }.bind(this)
+        }
+    );
+},
+// =====================================================
+// SET PRIMARY PRODUCT IMAGE
+// =====================================================
+
+onSetPrimaryProductImage: async function (event) {
+
+    var image = event.getSource()
+        .getBindingContext("products")
+        .getObject();
+
+    try {
+
+        BusyIndicator.show();
+
+        await this._apiRequest(
+            this.API_URL + "/" +
+            this._selectedProductId +
+            "/images/" +
+            image.id +
+            "/primary",
+            {
+                method: "PATCH"
             }
-        },
+        );
+
+        var result = await this._apiRequest(
+            this.API_URL + "/" + this._selectedProductId
+        );
+
+        this.getView()
+            .getModel("products")
+            .setProperty(
+                "/existingImages",
+                result.data.images || []
+            );
+
+        MessageToast.show(
+            "Primary image updated successfully"
+        );
+
+    } catch (error) {
+
+        MessageBox.error(
+            "Unable to update primary image: " + error.message
+        );
+
+    } finally {
+        BusyIndicator.hide();
+    }
+},
 
         // =====================================================
         // IMAGE SELECTION

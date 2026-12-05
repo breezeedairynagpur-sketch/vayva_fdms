@@ -8,6 +8,8 @@
         title=""
         contentWidth="40rem"
         contentHeight="auto"
+    verticalScrolling="true"
+    horizontalScrolling="false"
         stretchOnPhone="false"
         resizable="false"
         class="breezeeCartDialog vayvaCartDialog">
