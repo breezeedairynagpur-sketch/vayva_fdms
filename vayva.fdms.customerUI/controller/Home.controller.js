@@ -163,7 +163,34 @@ _removeBatchAutoFocus: function () {
 
 
 
-			await this._loadHome();
+			// await this._loadHome();
+
+			// pre load 
+			// =========================================
+// SHOW GLOBAL LOADING SCREEN
+// =========================================
+
+var oLoadingModel = this.getOwnerComponent().getModel("loading");
+
+if (oLoadingModel) {
+    oLoadingModel.setProperty("/visible", true);
+    oLoadingModel.setProperty("/text", "Loading homepage...");
+}
+
+try {
+
+    await this._loadHome();
+
+} finally {
+
+    // HIDE LOADING SCREEN AFTER SUCCESS OR FAILURE
+    if (oLoadingModel) {
+        oLoadingModel.setProperty("/visible", false);
+    }
+
+}
+
+			// pre load end
 			// this._loadProducts();
 
 
@@ -304,7 +331,7 @@ _removeBatchAutoFocus: function () {
 				this._loadProducts();
 
 
-				this._applySettings(settings);
+				// this._applySettings(settings);
 
 				this.checkDefaultPincodetoOpenDialog();
 
@@ -315,6 +342,14 @@ _removeBatchAutoFocus: function () {
 				// 	error.message || "Failed to load homepage data."
 				// );
 				// view.byId("homeError").setVisible(true);
+				console.error("Home API Error:", error);
+
+    MessageBox.error(
+        error.message || "Unable to load Breezee Dairy Foods homepage. Please check your internet connection or try again.",
+        {
+            title: "Unable to Load Homepage"
+        }
+    );
 			}
 		},
 
@@ -323,29 +358,7 @@ _removeBatchAutoFocus: function () {
 		// ====================================
 		_applySettings: function (settings) {
 			var view = this.getView();
-
-			view.byId("minimumOrder").setText(
-				"Minimum order: " +
-				Util.formatCurrency(settings.minimum_order_amount)
-			);
-
-			view.byId("maximumOrder").setText(
-				"Maximum order: " +
-				Util.formatCurrency(settings.maximum_order_amount)
-			);
-
-			view.byId("deliveryCharge").setText(
-				"Standard delivery charge: " +
-				Util.formatCurrency(settings.standard_delivery_charge)
-			);
-
-			view.byId("freeDelivery").setText(
-				Util.settingEnabled(settings.free_delivery_enabled)
-					? "Free delivery on orders of " +
-					Util.formatCurrency(settings.free_delivery_minimum) +
-					" or more"
-					: "Free delivery not currently offered"
-			);
+ 
 
 			var paymentMethods = [];
 
@@ -357,18 +370,9 @@ _removeBatchAutoFocus: function () {
 				paymentMethods.push("Online Payment");
 			}
 
-			view.byId("paymentOptions").setText(
-				"Payment options: " +
-				(paymentMethods.length
-					? paymentMethods.join(" • ")
-					: "Unavailable")
-			);
+			 
 
-			view.byId("ordersStatus").setText(
-				Util.settingEnabled(settings.orders_enabled)
-					? "Online ordering is currently enabled"
-					: "Online ordering is currently unavailable"
-			);
+			 
 		},
 
 		// ====================================
@@ -450,6 +454,7 @@ _removeBatchAutoFocus: function () {
 			var oCartModel = sap.ui.getCore().getModel("checkOutCart");
 
     if (oCartModel) {
+		this._saveHomeCarts()
         return oCartModel.getData() || [];
     }
 

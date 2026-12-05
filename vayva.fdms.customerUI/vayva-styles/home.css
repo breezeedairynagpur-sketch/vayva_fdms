@@ -126,3 +126,74 @@
 .vayvaCustomerProfilePopover .vayvaProfileLogout .sapMBtnIcon {
     color: #FFFFFF !important;
 }
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   GLOBAL BREEZEE LOADING SCREEN
+========================================= */
+
+.vayvaAppRoot {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.vayvaCustomerAppShell {
+    width: 100%;
+    height: 100%;
+}
+
+.vayvaGlobalLoading {
+    position: fixed !important;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 99999;
+    background: linear-gradient(
+        135deg,
+        #FFF8E6 0%,
+        #FCE7B2 50%,
+        #FFF3D6 100%
+    );
+}
+
+.vayvaLoadingLogo {
+    object-fit: contain;
+    margin-bottom: 18px;
+}
+
+.vayvaLoadingTitle {
+    color: #103b70 !important;
+    font-weight: 700 !important;
+    margin-bottom: 6px;
+}
+
+.vayvaLoadingText {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin-bottom: 18px;
+}
+
+.vayvaLoadingIndicator {
+    margin-top: 8px;
+}
+
+
+
+
+
+
+
+
+
+ 
+ 

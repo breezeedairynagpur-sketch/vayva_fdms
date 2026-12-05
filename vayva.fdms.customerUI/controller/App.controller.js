@@ -12,7 +12,7 @@ sap.ui.define([
 	'sap/ui/Device',
 	'sap/ui/core/syncStyleClass',
 	'sap/m/library',
-	"sap/ui/core/EventBus"
+	"sap/ui/core/EventBus","sap/ui/model/json/JSONModel"
 ], function(
 	BaseController,
 	ResponsivePopover,
@@ -26,7 +26,7 @@ sap.ui.define([
 	MessageToast,
 	Device,
 	syncStyleClass,
-	mobileLibrary,EventBus
+	mobileLibrary,EventBus,JSONModel
 ) {
 	"use strict";
 
@@ -45,6 +45,17 @@ sap.ui.define([
 
 		onInit: function() {
 			this.getView().addStyleClass(this.getOwnerComponent().getContentDensityClass());
+			// GLOBAL LOADING MODEL
+    var oLoadingModel = this.getOwnerComponent().getModel("loading");
+
+    if (!oLoadingModel) {
+        oLoadingModel = new JSONModel({
+            visible: false,
+            text: "Loading, please wait..."
+        });
+
+        this.getOwnerComponent().setModel(oLoadingModel, "loading");
+    }
   
 			Device.media.attachHandler(this._handleWindowResize, this);
 			this.getRouter().attachRouteMatched(this.onRouteChange.bind(this));

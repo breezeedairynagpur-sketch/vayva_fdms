@@ -67,7 +67,7 @@
 
                                     <Input
                                         id="batchInput"
-                                        placeholder="Enter Batch/Manuf. Details..."
+                                        placeholder="Enter Batch / Manufacturer No..."
                                         maxLength="100"
                                         width="100%"
                                         class="vayvaBatchInput"

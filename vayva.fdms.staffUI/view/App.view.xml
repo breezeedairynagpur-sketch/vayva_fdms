@@ -28,7 +28,7 @@
     class="vayvaMobileMenuButton"/>
 
                     <Image
-                        src="https://breezeedairyfarm.onrender.com/logo.png"
+                        src="../images/logo.png"
                         densityAware="false"
                         decorative="false"
                         alt="Breezee Dairy Farm Logo"

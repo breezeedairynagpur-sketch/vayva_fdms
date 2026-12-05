@@ -20,7 +20,7 @@
                     class="vayvaCustomerBrand">
 
                     <Image
-                        src="https://breezeedairyfarm.onrender.com/logo.png"
+                        src="../images/logo.png"
                         densityAware="false"
                         decorative="false"
                         alt="Breezee Dairy Farm Logo"
@@ -137,5 +137,55 @@
         </tnt:mainContents>
 
     </tnt:ToolPage>
+     <!-- GLOBAL LOADING OVERLAY -->
+        <VBox
+            visible="{loading>/visible}"
+            class="vayvaGlobalLoading"
+            alignItems="Center"
+            justifyContent="Center">
+
+            <Image
+                src="../images/logo.png"
+                width="150px"
+                densityAware="false"
+                decorative="false"
+                alt="Breezee Dairy"
+                class="vayvaLoadingLogo"/>
+
+            <Title
+                text="Breezee Dairy"
+                level="H3"
+                class="vayvaLoadingTitle"/>
+
+            <Text
+                text="{loading>/text}"
+                class="vayvaLoadingText"/>
+
+            <BusyIndicator
+                size="2rem"
+                visible="true"
+                class="vayvaLoadingIndicator"/>
+
+                 <VBox
+        class="vayvaLoadingSignature"
+        alignItems="Center"
+        justifyContent="Center">
+
+        <HBox
+            alignItems="Center"
+            class="vayvaLoadingOverline">
+            <Text text="Powered By"/>
+        </HBox>
+
+        <Link
+            text="VAYVA TECHNOLOGIES"
+            href="https://vayvatechnologies.github.io/"
+            target="_blank"
+            class="vayvaLoadingTitleLink"/>
+
+
+    </VBox>
+
+        </VBox>
 
 </mvc:View>
