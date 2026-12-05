@@ -403,6 +403,23 @@ const placeOrder = async (payload) => {
         await connection.beginTransaction();
 
         // =========================================
+        // 2.1 User Details
+        // =========================================
+
+        const [OrderedUserDetailRows] = await connection.execute(
+            `SELECT * FROM users
+             WHERE id IN (${placeholders})
+               AND status ='active'
+             FOR UPDATE`,
+            customerId
+        );
+
+        if (!OrderedUserDetailRows.length) {
+            throwError("User Details not found.", 500);
+        }
+
+        const OrderedUserDetail = OrderedUserDetailRows[0];
+        // =========================================
         // 3. FETCH SITE SETTINGS
         // =========================================
 
@@ -861,9 +878,9 @@ const expectedDeliveryDateSQL =String(expectedDeliveryDate.getDate()).padStart(2
                 JSON.stringify(deliveryAddress),
                 expectedDeliveryDate,
                 deliveryAddress.address_type || "home",
-                deliveryAddress.first_name,
-                deliveryAddress.last_name,
-                deliveryAddress.contact_name,
+                OrderedUserDetail.full_name,
+                "",
+                OrderedUserDetail.full_name+"-"+OrderedUserDetail.mobile,
                 deliveryAddress.contact_mobile,
                 deliveryAddress.alternative_mobile,
                 deliveryAddress.address_line1,
