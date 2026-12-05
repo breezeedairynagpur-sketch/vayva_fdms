@@ -408,9 +408,8 @@ const placeOrder = async (payload) => {
 
         const [OrderedUserDetailRows] = await connection.execute(
             `SELECT * FROM users
-             WHERE id IN (${placeholders})
-               AND status ='active'
-             FOR UPDATE`,
+             WHERE id IN (${customerId})
+               AND status ='active'`,
             customerId
         );
 
