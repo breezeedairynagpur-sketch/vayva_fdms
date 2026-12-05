@@ -447,6 +447,13 @@ _removeBatchAutoFocus: function () {
 		// CART STORAGE
 		// ====================================
 		_loadCart: function () {
+			var oCartModel = sap.ui.getCore().getModel("checkOutCart");
+
+    if (oCartModel) {
+        return oCartModel.getData() || [];
+    }
+
+
 			return [];
 			try {
 				var stored = localStorage.getItem(CART_STORAGE_KEY);

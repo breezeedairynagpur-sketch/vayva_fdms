@@ -525,7 +525,127 @@ sap.ui.define([
         // SELECT DELIVERY LOCATION
         // =========================================================
 
-        onSelectDeliveryLocation: function () {
+        // =========================================================
+// SELECT DELIVERY LOCATION
+// =========================================================
+
+onSelectDeliveryLocation: function () {
+
+    var that = this;
+
+    if (!navigator.geolocation) {
+        MessageBox.error(
+            "Location services are not supported by your browser."
+        );
+        return;
+    }
+
+    BusyIndicator.show(0);
+
+    MapHelper.getCurrentLocation(
+
+        // SUCCESS: Current location received
+        function (oLocation) {
+
+            BusyIndicator.hide();
+
+            that._openDeliveryMap(
+                oLocation.latitude,
+                oLocation.longitude,
+                oLocation.accuracy,
+                oLocation.source
+            );
+        },
+
+        // ERROR: Permission denied or location unavailable
+        function (oError) {
+
+            BusyIndicator.hide();
+
+            console.error("Location error:", oError);
+
+            if (oError && oError.code === 1) {
+
+                MessageBox.warning(
+    "Selecting your delivery location on the map is mandatory to place an order. You have blocked location access for Breezee Dairy Foods. Please enable Location permission in your browser settings and try again.",
+    {
+        title: "Delivery Location Required"
+    }
+);
+
+                return;
+            }
+
+            if (oError && oError.code === 3) {
+
+                MessageBox.warning(
+                    "Location request timed out. Please check your device location settings and try again."
+                );
+
+                return;
+            }
+
+            if (oError && oError.code === 2) {
+
+                MessageBox.warning(
+                    "Your current location is unavailable. Please enable your device location services and try again."
+                );
+
+                return;
+            }
+
+            MessageBox.error(
+                "Unable to detect your current location. Please try again."
+            );
+        }
+    );
+},
+getCurrentLocation: function (fnSuccess, fnError) {
+
+    if (!navigator.geolocation) {
+
+        if (fnError) {
+            fnError({
+                code: 0,
+                message: "Geolocation not supported"
+            });
+        }
+
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+
+        function (position) {
+
+            fnSuccess({
+
+                latitude: position.coords.latitude,
+
+                longitude: position.coords.longitude,
+
+                accuracy: position.coords.accuracy,
+
+                source: "gps"
+
+            });
+        },
+
+        function (error) {
+
+            if (fnError) {
+                fnError(error);
+            }
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 15000,
+            maximumAge: 0
+        }
+    );
+},
+        onSelectDeliveryLocationBK: function () {
 
             var that = this;
 
@@ -842,20 +962,6 @@ sap.ui.define([
 
                 return false;
             }
-
-            if (
-                !/^[0-9]{6}$/.test(
-                    String(oAddress.pincode)
-                )
-            ) {
-
-                MessageBox.warning(
-                    "Please enter a valid 6 digit pincode"
-                );
-
-                return false;
-            }
-
             var fLatitude = Number(oAddress.latitude);
             var fLongitude = Number(oAddress.longitude);
 
@@ -886,6 +992,22 @@ sap.ui.define([
 
                 return false;
             }
+
+
+            if (
+                !/^[0-9]{6}$/.test(
+                    String(oAddress.pincode)
+                )
+            ) {
+
+                MessageBox.warning(
+                    "Please enter a valid 6 digit pincode"
+                );
+
+                return false;
+            }
+
+            
 
             return true;
         },
