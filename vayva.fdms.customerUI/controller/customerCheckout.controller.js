@@ -567,7 +567,7 @@ onSelectDeliveryLocation: function () {
             if (oError && oError.code === 1) {
 
                 MessageBox.warning(
-    "Selecting your delivery location on the map is mandatory to place an order. You have blocked location access for Breezee Dairy Foods. Please enable Location permission in your browser settings and try again.",
+    "Selecting your delivery location on the map is mandatory to place an order. You have blocked location access for Breezee Dairy Farms. Please enable Location permission in your browser settings and try again.",
     {
         title: "Delivery Location Required"
     }
@@ -1487,7 +1487,7 @@ getCurrentLocation: function (fnSuccess, fnError) {
 
                 currency: oRazorpay.currency,
 
-                name: "Breezee Dairy Foods",
+                name: "Breezee Dairy Farms",
 
                 description:
                     "Order Payment - " + oOrder.order_number,

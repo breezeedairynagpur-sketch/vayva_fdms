@@ -1257,7 +1257,7 @@ sap.ui.define([
 
                 currency: oRazorpay.currency,
 
-                name: "Breezee Dairy Foods",
+                name: "Breezee Dairy Farms",
 
                 description: "Order Payment - " + oOrder.order_number,
 

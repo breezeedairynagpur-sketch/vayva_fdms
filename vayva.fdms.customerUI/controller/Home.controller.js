@@ -349,7 +349,7 @@ try {
 				console.error("Home API Error:", error);
 
     MessageBox.error(
-        error.message || "Unable to load Breezee Dairy Foods homepage. Please check your internet connection or try again.",
+        error.message || "Unable to load Breezee Dairy Farms homepage. Please check your internet connection or try again.",
         {
             title: "Unable to Load Homepage"
         }

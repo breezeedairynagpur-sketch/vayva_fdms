@@ -39,7 +39,7 @@
                                 class="breezeeHeroGoldTitle"/>
 
                             <Text
-                                text="At Breezee Dairy Foods, we believe quality should be transparent. Use your batch number to access available quality information and lab reports, and learn more about the purity, safety and freshness of every batch."
+                                text="At Breezee Dairy Farms, we believe quality should be transparent. Use your batch number to access available quality information and lab reports, and learn more about the purity, safety and freshness of every batch."
                                 class="breezeeHeroDescription"/>
 
                             <!-- BATCH VERIFICATION -->
@@ -130,7 +130,7 @@
                         <Text text="OUR HERITAGE" class="breezeeSectionEyebrow"/>
                         <Title text="Why Breezee Dairy?" level="H1" class="breezeeSectionTitle"/>
                         <Text
-                            text="Breezee Dairy Foods is South India's traditional dairy brand, delivering quality dairy products with care, consistency and a heritage spanning more than seven decades."
+                            text="Breezee Dairy Farms is South India's traditional dairy brand, delivering quality dairy products with care, consistency and a heritage spanning more than seven decades."
                             class="breezeeSectionIntro"/>
                     </VBox>
 
@@ -528,7 +528,7 @@
                     <HBox class="breezeeFooterMain" alignItems="Center" justifyContent="SpaceBetween" wrap="Wrap">
                         <VBox class="breezeeFooterBrand">
                             <Title text="Breezee" level="H2"/>
-                            <Text text="Dairy Foods"/>
+                            <Text text="Dairy Farms"/>
                         </VBox>
 
                         <Text

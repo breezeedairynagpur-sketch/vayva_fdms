@@ -371,7 +371,7 @@ order.retryButtonText =
 
                     currency: oRazorpayData.currency || "INR",
 
-                    name: "Breezee Dairy Foods",
+                    name: "Breezee Dairy Farms",
 
                     description:
                         "Payment for Order " +

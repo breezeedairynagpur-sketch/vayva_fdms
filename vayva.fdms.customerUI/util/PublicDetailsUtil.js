@@ -3,7 +3,7 @@ sap.ui.define([], function () {
     "use strict";
 
     var DEFAULTS = {
-        app_name: "Breezee Dairy Foods",
+        app_name: "Breezee Dairy Farms",
         app_logo: "",
         app_description: "Pure dairy products crafted with tradition and care.",
         app_tagline: "Experience the Taste of Pure Tradition",
