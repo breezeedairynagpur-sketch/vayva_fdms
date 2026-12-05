@@ -47,6 +47,12 @@ _removeBatchAutoFocus: function () {
 },
 		onInit: function () {
     this._removeBatchAutoFocus();
+
+	
+			this.OnInitCall();
+
+
+			
 			// Router pattern matched
 			var oRouter = this.getOwnerComponent().getRouter();
 			oRouter.getRoute("home").attachPatternMatched(this._onRouteMatched, this);
@@ -231,8 +237,6 @@ try {
 
 			// Your logic when Login route is matched
 
-
-			this.OnInitCall();
 
 			this.fnResetButtons()
 
