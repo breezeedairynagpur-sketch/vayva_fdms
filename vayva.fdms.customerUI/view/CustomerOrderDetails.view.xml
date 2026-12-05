@@ -262,6 +262,19 @@
                                                     text="{detail>/order/deliveryText}"
                                                     class="vayvaCOD-value"/>
                                             </HBox>
+                                            <HBox
+                                                justifyContent="SpaceBetween"
+                                                class="sapUiTinyMarginTop vayvaCOD-price-row">
+
+                                                <Text
+                                                    text="COD Delivery Fee"
+                                                    class="vayvaCOD-label"/>
+
+                                                <Text
+                                                    text="{detail>/order/cod_charge}"
+                                                    class="vayvaCOD-value"/>
+                                            </HBox>
+                                           
 
                                             <core:HTML
                                                 content="&lt;hr/&gt;"
