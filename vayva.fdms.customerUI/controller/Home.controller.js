@@ -2399,7 +2399,53 @@ _refreshHomeProductQuantities: function () {
 
     oHomeModel.refresh(true);
 },
+// ============================================
+// REMOVE PRODUCT COMPLETELY FROM CART
+// ============================================
 
+onRemoveHomeProduct: function (oEvent) {
+
+    var oContext = oEvent.getSource()
+        .getBindingContext("home");
+
+    if (!oContext) {
+        MessageToast.show("Product not available");
+        return;
+    }
+
+    var oProduct = oContext.getObject();
+
+    MessageBox.confirm(
+        "Remove " + oProduct.product_name + " from your cart?",
+        {
+            title: "Remove Product",
+            actions: [
+                MessageBox.Action.DELETE,
+                MessageBox.Action.CANCEL
+            ],
+            emphasizedAction: MessageBox.Action.DELETE,
+
+            onClose: function (sAction) {
+
+                if (sAction !== MessageBox.Action.DELETE) {
+                    return;
+                }
+
+                this._cart = this._cart.filter(function (oItem) {
+                    return Number(oItem.product_id) !== Number(oProduct.id);
+                });
+
+                // Save and refresh all cart models
+                this._saveHomeCarts();
+
+                MessageToast.show(
+                    oProduct.product_name + " removed from cart"
+                );
+
+            }.bind(this)
+        }
+    );
+},
 
 
  
