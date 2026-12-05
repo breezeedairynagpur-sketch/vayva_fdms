@@ -34,10 +34,10 @@ const getCheckoutItems = async (payload) => {
         const deliveryPincode = String(pincode || "").trim();
 
         if (!/^[0-9]{6}$/.test(deliveryPincode)) {
-            throw {
-                statusCode: 400,
-                message: "Please enter a valid 6-digit delivery pincode"
-            };
+            // throw {
+            //     statusCode: 400,
+            //     message: "Please enter a valid 6-digit delivery pincode"
+            // };
         }
 
 
@@ -407,7 +407,8 @@ const getCheckoutItems = async (payload) => {
     // =================================
 // CHECK PINCODE SERVICEABILITY
 // =================================
-
+let pincodeDetails = [];
+if(deliveryPincode){
 const [pincodeRows] = await pool.execute(
     `SELECT
         id,
@@ -428,7 +429,7 @@ const [pincodeRows] = await pool.execute(
 if (!pincodeRows.length) {
     throw {
         statusCode: 400,
-        message: "Sorry! We currently do not deliver to this pincode."
+        message: "Sorry! We currently do not deliver to this pincode.Please Check avaiable pincode areas."
     };
 }
 
@@ -442,14 +443,17 @@ if (!Number(pincodeDetails.delivery_available)) {
             "Delivery is currently unavailable at this location."
     };
 }
-
+}
 // =================================
 // ESTIMATED DELIVERY DATE
 // =================================
-
-const estimatedDeliveryDays = Number(
+let   estimatedDeliveryDays =1;
+if(pincodeDetails.length!==0){
+  estimatedDeliveryDays = Number(
     pincodeDetails.estimated_delivery_days
 );
+} 
+
 
 const estimatedDeliveryDate = new Date();
 

@@ -376,10 +376,7 @@ _removeBatchAutoFocus: function () {
 		// ====================================
 		_loadProducts: async function () {
 			var view = this.getView();
-
-			view.byId("productLoading").setVisible(true);
-			view.byId("productError").setVisible(false);
-			view.byId("emptyProducts").setVisible(false);
+   
 
 			try {
 				var data = view.getModel("home").getProperty("/products");
@@ -431,23 +428,17 @@ _removeBatchAutoFocus: function () {
 					products
 				);
 
-				view.byId("productCount").setText(
-					products.length + " Products Available"
-				);
+				 
 
-				view.byId("emptyProducts").setVisible(
-					products.length === 0
-				);
+				 
 
 			} catch (error) {
-				view.byId("productError").setText(
-					error.message || "Failed to load products."
-				);
+				 
 
-				view.byId("productError").setVisible(true);
+				 
 
 			} finally {
-				view.byId("productLoading").setVisible(false);
+			 
 			}
 		},
 		 
