@@ -2399,54 +2399,95 @@ _refreshHomeProductQuantities: function () {
 
     oHomeModel.refresh(true);
 },
+
+
 // ============================================
-// REMOVE PRODUCT COMPLETELY FROM CART
+// INCREASE CART ITEM QUANTITY
 // ============================================
 
-onRemoveHomeProduct: function (oEvent) {
+onIncreaseCartItem: function (oEvent) {
 
-    var oContext = oEvent.getSource()
-        .getBindingContext("home");
+    var oContext = oEvent.getSource().getBindingContext("cart");
 
     if (!oContext) {
-        MessageToast.show("Product not available");
         return;
     }
 
-    var oProduct = oContext.getObject();
+    var oItem = oContext.getObject();
 
-    MessageBox.confirm(
-        "Remove " + oProduct.product_name + " from your cart?",
-        {
-            title: "Remove Product",
-            actions: [
-                MessageBox.Action.DELETE,
-                MessageBox.Action.CANCEL
-            ],
-            emphasizedAction: MessageBox.Action.DELETE,
+    var oCartItem = this._cart.find(function (oItemInCart) {
+        return Number(oItemInCart.product_id) === Number(oItem.product_id);
+    });
 
-            onClose: function (sAction) {
+    if (!oCartItem) {
+        return;
+    }
 
-                if (sAction !== MessageBox.Action.DELETE) {
-                    return;
-                }
+    oCartItem.quantity += 1;
 
-                this._cart = this._cart.filter(function (oItem) {
-                    return Number(oItem.product_id) !== Number(oProduct.id);
-                });
-
-                // Save and refresh all cart models
-                this._saveHomeCarts();
-
-                MessageToast.show(
-                    oProduct.product_name + " removed from cart"
-                );
-
-            }.bind(this)
-        }
-    );
+    this._saveHomeCarts();
 },
 
+
+// ============================================
+// DECREASE CART ITEM QUANTITY
+// ============================================
+
+onDecreaseCartItem: function (oEvent) {
+
+    var oContext = oEvent.getSource().getBindingContext("cart");
+
+    if (!oContext) {
+        return;
+    }
+
+    var oItem = oContext.getObject();
+
+    var oCartItem = this._cart.find(function (oItemInCart) {
+        return Number(oItemInCart.product_id) === Number(oItem.product_id);
+    });
+
+    if (!oCartItem) {
+        return;
+    }
+
+    oCartItem.quantity -= 1;
+
+    // Remove automatically when quantity reaches zero
+    if (oCartItem.quantity <= 0) {
+        this._cart = this._cart.filter(function (oItemInCart) {
+            return Number(oItemInCart.product_id) !== Number(oItem.product_id);
+        });
+    }
+
+    this._saveHomeCarts();
+},
+
+
+// ============================================
+// REMOVE CART ITEM COMPLETELY
+// ============================================
+
+onRemoveCartItem: function (oEvent) {
+
+    var oContext = oEvent.getSource().getBindingContext("cart");
+
+    if (!oContext) {
+        return;
+    }
+
+    var oItem = oContext.getObject();
+
+    this._cart = this._cart.filter(function (oItemInCart) {
+        return Number(oItemInCart.product_id) !== Number(oItem.product_id);
+    });
+
+    this._saveHomeCarts();
+
+    MessageToast.show(
+        oItem.product_name + " removed from cart"
+    );
+},
 
  
 

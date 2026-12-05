@@ -110,7 +110,7 @@
                                 <Button
                                     icon="sap-icon://less"
                                     type="Transparent"
-                                    press=".onDecreaseHomeProduct"
+                                    press=".onDecreaseCartItem"
                                     tooltip="Decrease quantity"
                                     class="vayvaCart-quantityButton"/>
 
@@ -121,14 +121,14 @@
                                 <Button
                                     icon="sap-icon://add"
                                     type="Transparent"
-                                    press=".onIncreaseHomeProduct"
+                                    press=".onIncreaseCartItem"
                                     tooltip="Increase quantity"
                                     class="vayvaCart-quantityButton"/>
 
                                 <Button
                                     icon="sap-icon://delete"
                                     type="Transparent"
-                                    press=".onRemoveHomeProduct"
+                                    press=".onRemoveCartItem"
                                     tooltip="Remove item"
                                     class="cartRemoveButton vayvaCart-removeButton"/>
 
